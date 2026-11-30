@@ -1,12 +1,19 @@
 # Loving Hands — secure application foundation
 
-This replaces the browser-only prototype with a Node.js/Express app and Postgres-backed identities, sessions, balances, financial requests and audit events. The repository is public; do not commit secrets, customer information, payment evidence, or production database exports.
+Node.js/Express with Postgres-backed identities, database sessions, server-side wallet balances and an append-only ledger/audit trail. The original HTML was shared as a design reference; the visual redesign and remaining product sections are separate later phases. Never commit secrets, customer information, payment evidence, or production database exports.
 
-## Important launch boundary
+## Phase 1 — Core Money (review branch)
 
-This is a secure starting implementation, **not a completed or independently audited financial platform**. The first release currently implements email verification, password/recovery-PIN authentication, database sessions, referral codes (code capture only), server-side balances, deposit requests with staff decisions, withdrawal holds/refunds, role checks and an owner-readable audit log. Email OTP uses Resend; it delivers email globally, including Zimbabwe and South Africa, subject to your sender/domain verification and recipient mail provider.
+The `phase-1-core-money` branch adds:
 
-Do **not** accept customer funds or advertise investments, guaranteed returns, commissions, airtime/sending-money fulfillment, paid tasks, job/CV/connect charges, adverts or paid video until those product flows are implemented, tested, legally reviewed and supported by operational controls. Referral payouts, fee disclosure, KYC/AML, privacy/retention, dispute handling and financial licensing are not implemented. User file uploads and encrypted backups are not implemented. MFA is not yet implemented. The current UI includes a minimal staff request screen; owner agent management, suspend/delete/unblock, staff MFA and complete notification policy still need implementation. Customer-facing balances should not be treated as redeemable until the ledger and reconciliation process are independently reviewed.
+- Postgres-backed deposit requests ($5 minimum) and manual staff approval/rejection. Provider transaction references are unique per provider to reduce duplicate-credit risk.
+- Server-side withdrawal eligibility (Monday-Friday, 10:00-16:00, `Africa/Harare` by default), $2.50 minimum, 10% fee, and a required previously-approved deposit.
+- Atomic withdrawal holds; staff rejection releases the hold through a refund ledger entry; approval records settlement without debiting twice.
+- An append-only ledger trigger that maintains the cached account balance from ledger entries and blocks entries that would make the balance negative.
+- Append-only audit records for customer requests and every successful staff decision. Staff decisions do not send customer notifications.
+- Wallet activity and transaction status display from the server. No balance calculation or approval is trusted to the browser.
+
+This is a Phase 1 review build, **not an authorization to accept real money**. The design-reference page sections, proof-file upload/storage, referral earnings, send-money, airtime, tasks, ads, videos, jobs, investments, full owner/agent management, MFA, encrypted backups and independent audit are not yet implemented. Use test users and payment references only until all required features, legal review and reconciliation are complete. Manual review currently receives a transaction reference; it does not accept or store an uploaded receipt.
 
 ## Local development
 
@@ -27,35 +34,22 @@ Open http://localhost:3000. OTP email requires a real Resend API key and a sende
 
 ## Render deployment
 
-1. Push this repository to GitHub. In Render choose **New + → PostgreSQL**, create a database in a supported region, and keep it private.
-2. In Render choose **New + → Web Service**, connect `lovinghands-app/LovingHands666`, select the branch, set runtime **Node**, build command `npm install`, start command `npm start`, and choose a paid Starter instance for persistent production service. Free instances can sleep and are not an appropriate starting point for money-related account services.
-3. Set environment variables in the Render service dashboard (never in GitHub):
-   - `NODE_ENV` = `production`
-   - `DATABASE_URL` = Render PostgreSQL **Internal Database URL** (use the dashboard's “Add from database” selector if available)
-   - `SESSION_SECRET` = generate a unique random 48+ byte value; do not reuse it
-   - `RESEND_API_KEY` = secret API key created in Resend
-   - `MAIL_FROM` = sender using a domain verified with Resend
-   - `BUSINESS_TIMEZONE` = `Africa/Harare` (change only after confirming company policy)
-4. Deploy and wait for `/api/health` to return `{"ok":true}`. The app creates its initial tables at startup. Confirm HTTPS and test registration/OTP, sign-in, session persistence, deposit request, staff authorization and approval/refund using test accounts only.
-5. Create the first Owner from the Render service **Shell**: run `npm run owner:create`. Enter the owner email/phone and choose a unique password of at least 16 characters and a unique four-digit recovery PIN. The script does not print passwords and refuses to create another Owner if one exists. Use a password manager; do not share credentials in chat or commit them. Create the Owner only after checking deployment access and email delivery.
-6. Configure a verified sender in Resend before requesting OTPs. Resend is an email API; it works independently of Zimbabwe/South Africa SMS carrier coverage. SMS is not configured in this release.
+1. In Render choose **New + → PostgreSQL**, create a private database in a supported region.
+2. Choose **New + → Web Service**, connect `lovinghands-app/LovingHands666`, select `phase-1-core-money` for review (do not deploy `main` for this phase), runtime **Node**, build command `npm install`, start command `npm start`.
+3. Set in the service Environment panel: `NODE_ENV=production`, `DATABASE_URL` to the Render database **Internal Database URL**, `SESSION_SECRET` to a unique random 48+ byte value, `RESEND_API_KEY` to a Resend API key, `MAIL_FROM` to a verified sender, and `BUSINESS_TIMEZONE=Africa/Harare`.
+4. Deploy and wait for `/api/health` to return `{"ok":true}`. Database schema updates run at startup. Verify with test accounts only.
+5. Create the first Owner from the Render Web Service **Shell** using `npm run owner:create`. Use a unique password of at least 16 characters, a distinct recovery PIN and a password manager. Credentials are not stored in code. Enable MFA before any production financial use; MFA is not included in this phase.
 
-## Security and operations before real launch
+## Core money routes
 
-- Use a verified custom domain and enable account MFA; this starter does not yet implement MFA.
-- Configure automated encrypted database backups, test restoration, alerts, and access review. Render database backup availability depends on the plan; do not treat an app-level export as an encrypted backup.
-- Add file scanning/storage before accepting payment proof, adverts or video uploads. Do not store upload data URLs in Postgres.
-- Require independent security review and a staged test of concurrent deposits, reversals, withdrawals, and audit/ledger reconciliation.
-- Obtain legal and accounting review for financial products, investment claims, referral compensation, money transfer and customer data processing in every operating jurisdiction.
-- Keep support phone numbers in controlled environment/configuration, not arbitrary client input. Do not send secrets, recovery PINs or OTPs over WhatsApp.
+- `GET /api/wallet` — current server-recorded balance, recent ledger and request statuses.
+- `POST /api/deposits` — amount, method and unique transaction reference.
+- `POST /api/withdrawals` — amount and payout method; server checks eligibility and holds funds.
+- Staff: `GET /api/requests`, `POST /api/requests/:id/decision` (`approve` / `reject`).
+- Owner: `GET /api/staff/audit`.
 
-## Current endpoints
+All state-changing calls require the session CSRF token from `GET /api/csrf`. All monetary values are validated to at most two decimal places. The application does not execute payments or send payout funds.
 
-- `GET /api/health`, `GET /api/csrf`
-- `POST /api/auth/request-otp`, `/api/auth/register`, `/api/auth/login`, `/api/auth/recover`, `/api/auth/logout`
-- `GET /api/me`
-- `POST /api/deposits`, `/api/withdrawals`
-- Staff: `GET /api/requests`, `POST /api/requests/:id/decision`
-- Owner: `GET /api/staff/audit`
+## Before real launch
 
-All state-changing API calls require the session CSRF token returned by `/api/csrf`.
+Confirm database backup/restore and ledger reconciliation; configure MFA, monitoring, rate limits and upload scanning/storage; complete the remaining requested features; and obtain independent security, legal, accounting and jurisdiction-specific financial-product review. Keep customer funds and production payment data out of this review deployment.
