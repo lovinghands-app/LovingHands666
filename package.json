@@ -1,0 +1,21 @@
+{
+  "name": "loving-hands-secure-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secure customer and staff portal for Loving Hands Staffing and Business Solutions",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check scripts/create-owner.js",
+    "owner:create": "node scripts/create-owner.js"
+  },
+  "dependencies": {
+    "connect-pg-simple": "^10.0.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1"
+  }
+}

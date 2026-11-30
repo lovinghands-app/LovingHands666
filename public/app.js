@@ -1,0 +1,20 @@
+let csrfToken='';let user=null;let logoTaps=0;let logoTimer;
+const $=s=>document.querySelector(s);const message=(text,error=false)=>{const e=$('#message');e.textContent=text;e.className='show'+(error?' error':'');};
+async function refreshCsrf(){const r=await fetch('/api/csrf');csrfToken=(await r.json()).token;}
+async function api(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfToken},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Request failed.');await refreshCsrf();return d;}
+const formData=f=>Object.fromEntries(new FormData(f).entries());
+function showAccount(u){user=u;$('#auth').hidden=true;$('#account').hidden=false;$('#staff').hidden=!['owner','agent'].includes(u.role);$('#accountInfo').textContent=`${u.name} · ${u.phone} · Referral code ${u.referralCode}`;$('#balance').textContent='$'+Number(u.balance).toFixed(2);}
+function showAuth(){user=null;$('#account').hidden=true;$('#staff').hidden=true;$('#auth').hidden=false;}
+async function init(){await refreshCsrf();try{const r=await fetch('/api/me');if(r.ok)showAccount((await r.json()).user);}catch{}}
+$('.tabs').addEventListener('click',e=>{const tab=e.target.dataset.tab;if(!tab)return;for(const f of ['login','register','recover'])$('#'+f+'Form').hidden=f!==tab;});
+$('#sendOtp').onclick=async()=>{try{await api('/api/auth/request-otp',{email:$('#registerForm [name=email]').value});message('If that email can receive mail, a verification code has been sent.');}catch(e){message(e.message,true);}};
+$('#loginForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/api/auth/login',formData(e.target));showAccount(d.user);message('Signed in.');}catch(x){message(x.message,true);}};
+$('#registerForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/api/auth/register',formData(e.target));showAccount(d.user);message('Account created.');}catch(x){message(x.message,true);}};
+$('#recoverForm').onsubmit=async e=>{e.preventDefault();try{await api('/api/auth/recover',formData(e.target));message('Password reset. Please sign in.');$('.tabs [data-tab=login]').click();}catch(x){message(x.message,true);}};
+$('#depositForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/api/deposits',formData(e.target));message(d.message);}catch(x){message(x.message,true);}};
+$('#withdrawForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/api/withdrawals',formData(e.target));message(d.message);const r=await fetch('/api/me');if(r.ok)showAccount((await r.json()).user);}catch(x){message(x.message,true);}};
+$('#logout').onclick=async()=>{try{await api('/api/auth/logout');showAuth();message('Signed out.');}catch(e){message(e.message,true);}};
+$('#loadRequests').onclick=async()=>{try{const r=await fetch('/api/requests');if(!r.ok)throw Error('Staff authorization required.');const d=await r.json();$('#requests').replaceChildren(...d.requests.map(x=>{const a=document.createElement('article');a.textContent=`#${x.id} ${x.kind} $${x.amount} · ${x.method} · ${x.name} (${x.phone}) · Tx ${x.transaction_reference||'—'} `;for(const decision of ['approve','reject']){const b=document.createElement('button');b.textContent=decision;b.onclick=async()=>{try{await api(`/api/requests/${x.id}/decision`,{decision});a.remove();message('Decision recorded.');}catch(e){message(e.message,true);}};a.append(' ',b);}return a;}));}catch(e){message(e.message,true);}};
+$('#loadAudit').onclick=async()=>{try{const r=await fetch('/api/staff/audit');if(!r.ok)throw Error('Owner authorization required.');$('#audit').textContent=JSON.stringify((await r.json()).events,null,2);}catch(e){message(e.message,true);}};
+$('#brand').onclick=()=>{logoTaps++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoTaps=0,1800);if(logoTaps>=5){logoTaps=0;if(!user||!['owner','agent'].includes(user.role))return message('Staff access denied.',true);$('#staff').hidden=false;$('#staff').scrollIntoView({behavior:'smooth'});}};
+init().catch(()=>message('Could not connect to the service. Please try again later.',true));
