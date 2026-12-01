@@ -125,6 +125,91 @@ app.post('/api/auth/recover', async (req, res) => {
 app.post('/api/auth/logout', requireAuth, (req, res) => req.session.destroy(() => { res.clearCookie('lh.sid'); res.json({ ok: true }); }));
 app.get('/api/me', requireAuth, (req, res) => res.json({ user: safeUser(req.account) }));
 
+// Anti-cheat: device time check. If device time is more than 5 minutes off server time, or goes backwards, auto-block.
+app.post('/api/auth/check-time', requireAuth, async (req, res) => {
+  try {
+    const deviceTime = Number(req.body.deviceTime || 0);
+    const serverTime = Date.now();
+    const diff = Math.abs(serverTime - deviceTime);
+    const prev = Number(req.body.prevTime || 0);
+    const wentBackwards = prev && deviceTime < prev - 60000;
+    if (!deviceTime || diff > 5 * 60 * 1000 || wentBackwards) {
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        await client.query('UPDATE users SET suspended=true WHERE id=$1', [req.account.id]);
+        await audit(client, req.account, 'account.blocked', 'user', req.account.id, { reason: wentBackwards ? 'Date/time reversed' : 'Date/time tampered - clock off by more than 5 minutes', deviceTime, serverTime });
+        await client.query('COMMIT');
+        req.session.destroy(() => {});
+        return res.status(403).json({ error: 'Account blocked for date/time tampering. Wait for Owner to unblock.' });
+      } catch (e) { await client.query('ROLLBACK'); throw e; } finally { client.release(); }
+    }
+    res.json({ ok: true, serverTime });
+  } catch (e) { res.status(500).json({ error: 'Time check failed.' }); }
+});
+
+// Owner Controls: Blocked users, Unlock (Owner only + secret), Delete Admin/Agent/User, Reset
+app.get('/api/staff/blocked', ownerOnly, async (_req, res) => {
+  const result = await pool.query("SELECT id,name,phone,role,suspended FROM users WHERE suspended=true ORDER BY id DESC LIMIT 200");
+  const reasons = await pool.query("SELECT entity_id, details, created_at FROM audit_events WHERE action='account.blocked' ORDER BY id DESC LIMIT 200");
+  const users = result.rows.map(u => {
+    const r = reasons.rows.find(x => String(x.entity_id) === String(u.id));
+    return { ...u, blockedReason: r ? (JSON.parse(r.details || '{}').reason || 'Blocked') : 'Blocked', blockedAt: r ? r.created_at : null };
+  });
+  res.json({ users });
+});
+app.post('/api/staff/users/:id/unlock', ownerOnly, async (req, res) => {
+  if (String(req.body.secretCode || '') !== 'Bandile2021') return res.status(403).json({ error: 'Owner secret code required.' });
+  const id = Number(req.params.id);
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('UPDATE users SET suspended=false WHERE id=$1', [id]);
+    await audit(client, req.account, 'account.unblocked', 'user', id, { by: 'owner' });
+    await client.query('COMMIT');
+    res.json({ ok: true });
+  } catch (e) { await client.query('ROLLBACK'); throw e; } finally { client.release(); }
+});
+app.delete('/api/staff/users/:id', ownerOnly, async (req, res) => {
+  const id = Number(req.params.id);
+  if (id === req.account.id) return res.status(400).json({ error: 'Owner cannot delete own account.' });
+  const target = await pool.query('SELECT id, role FROM users WHERE id=$1', [id]);
+  if (!target.rowCount) return res.status(404).json({ error: 'Account not found.' });
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('DELETE FROM users WHERE id=$1', [id]);
+    await audit(client, req.account, 'account.deleted', 'user', id, { deletedRole: target.rows[0].role });
+    await client.query('COMMIT');
+    res.json({ ok: true });
+  } catch (e) { await client.query('ROLLBACK'); throw e; } finally { client.release(); }
+});
+app.post('/api/staff/users/:id/reset', ownerOnly, async (req, res) => {
+  const id = Number(req.params.id);
+  if (id === req.account.id) return res.status(400).json({ error: 'Owner cannot reset own account.' });
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('UPDATE users SET balance=0, has_deposit=false WHERE id=$1', [id]);
+    await audit(client, req.account, 'account.reset', 'user', id, {});
+    await client.query('COMMIT');
+    res.json({ ok: true });
+  } catch (e) { await client.query('ROLLBACK'); throw e; } finally { client.release(); }
+});
+app.post('/api/staff/block', staffOnly, async (req, res) => {
+  // Agent can report fake proof -> auto-block, but only Owner can unblock
+  const { userId, reason } = req.body;
+  if (!userId) return res.status(400).json({ error: 'User required.' });
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('UPDATE users SET suspended=true WHERE id=$1', [Number(userId)]);
+    await audit(client, req.account, 'account.blocked', 'user', Number(userId), { reason: String(reason || 'Fake proof') });
+    await client.query('COMMIT');
+    res.json({ ok: true });
+  } catch (e) { await client.query('ROLLBACK'); throw e; } finally { client.release(); }
+});
+
 // Core money routes are isolated so monetary operations can be reviewed and tested as a unit.
 require('./lib/core-money')({ app, pool, requireAuth, staffOnly, audit });
 app.get('/api/staff/audit', ownerOnly, async (_req, res) => { const result = await pool.query('SELECT created_at,actor_role,action,entity_type,entity_id,details FROM audit_events ORDER BY id DESC LIMIT 200'); res.json({ events: result.rows }); });
