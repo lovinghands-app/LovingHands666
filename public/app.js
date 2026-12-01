@@ -1,34 +1,15 @@
-let csrfToken='';let user=null;let logoTaps=0;let logoTimer;let lastDeviceTime=Date.now();
-const $=s=>document.querySelector(s);
-const message=(t,e=false)=>{const el=$('#message');if(!el)return;el.textContent=t;el.className='show'+(e?' error':'');};
-async function refreshCsrf(){const r=await fetch('/api/csrf');if(!r.ok) throw new Error('Could not initialize secure request token.');csrfToken=(await r.json()).token;}
-async function api(u,b){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfToken},body:JSON.stringify(b)});const d=await r.json().catch(()=>({}));if(!r.ok) throw new Error(d.error||'Request failed.');return d;}
-async function apiDelete(u){const r=await fetch(u,{method:'DELETE',headers:{'X-CSRF-Token':csrfToken}});const d=await r.json().catch(()=>({}));if(!r.ok) throw new Error(d.error||'Request failed.');return d;}
-async function checkTime(){try{const now=Date.now();const d=await api('/api/auth/check-time',{deviceTime:now,prevTime:lastDeviceTime});lastDeviceTime=now;return d;}catch(e){if(String(e.message).includes('blocked')||String(e.message).includes('tampering')){message(e.message,true);showAuth();}throw e;}}
-const formData=f=>Object.fromEntries(new FormData(f).entries());
-function showAccount(a){user=a;$('#auth').hidden=true;$('#account').hidden=false;$('#staff').hidden=!['owner','agent','admin'].includes(a.role);$('#ownerTools').hidden=a.role!=='owner';$('#accountInfo').textContent=`${a.name} · ${a.phone} · ${a.role}`;loadWallet().catch(e=>message(e.message,true));checkTime().catch(()=>{});}
-function showAuth(){user=null;$('#account').hidden=true;$('#staff').hidden=true;$('#auth').hidden=false;}
-async function init(){await refreshCsrf();try{const r=await fetch('/api/me');if(r.ok) showAccount((await r.json()).user);}catch{}}
-$('.tabs')?.addEventListener('click',e=>{const t=e.target.dataset.tab;if(!t)return;for(const f of ['login','register','recover']) $('#'+f+'Form').hidden=f!==t;});
-$('#loginForm')?.addEventListener('submit',async e=>{e.preventDefault();try{const d=await api('/api/auth/login',formData(e.target));showAccount(d.user);message('Signed in.');}catch(er){message(er.message,true);}});
-$('#registerForm')?.addEventListener('submit',async e=>{e.preventDefault();try{const d=await api('/api/auth/register',formData(e.target));showAccount(d.user);message('Account created.');}catch(er){message(er.message,true);}});
-$('#recoverForm')?.addEventListener('submit',async e=>{e.preventDefault();try{await api('/api/auth/recover',formData(e.target));message('Password reset. Please sign in.');$('.tabs [data-tab=login]')?.click();}catch(er){message(er.message,true);}});
-async function loadWallet(){if(!user||!$('#balance'))return;const r=await fetch('/api/wallet');const d=await r.json();if(!r.ok) throw new Error(d.error||'Unable to load wallet.');$('#balance').textContent='$'+Number(d.balance||0).toFixed(2);}
-$('#refreshWallet')?.addEventListener('click',()=>loadWallet().catch(e=>message(e.message,true)));
-$('#depositForm')?.addEventListener('submit',async e=>{e.preventDefault();try{await checkTime();const d=await api('/api/deposits',formData(e.target));message(d.message);e.target.reset();await loadWallet();}catch(er){message(er.message,true);}});
-$('#withdrawForm')?.addEventListener('submit',async e=>{e.preventDefault();try{await checkTime();const d=await api('/api/withdrawals',formData(e.target));message(d.message);e.target.reset();await loadWallet();}catch(er){message(er.message,true);}});
-$('#logout')?.addEventListener('click',async()=>{try{await api('/api/auth/logout',{});showAuth();message('Signed out.');}catch(er){message(er.message,true);}});
-function actionButton(l,a){const b=document.createElement('button');b.type='button';b.textContent=l;b.addEventListener('click',async()=>{try{await a();}catch(er){message(er.message,true);}});return b;}
-async function loadRequests(){const r=await fetch('/api/requests');const d=await r.json();if(!r.ok) throw new Error(d.error||'Staff authorization required.');const c=$('#requests');c.replaceChildren();for(const req of d.requests||[]){const row=document.createElement('div');row.className='request';const p=document.createElement('p');p.textContent=`#${req.id} · ${req.kind} · ${req.name||''} · ${req.phone||''} · $${req.amount} · ${req.method} · ${req.status}`;row.append(p);if(['agent','admin'].includes(user?.role)&&req.kind==='deposit'&&req.status==='pending'){row.append(actionButton('Submit checked proof to Owner',async()=>{await api(`/api/requests/${req.id}/review`,{});await loadRequests();}));}if(['agent','admin'].includes(user?.role)&&req.kind==='deposit'&&req.status==='agent_reviewed'){row.append(actionButton('Credit user - proof approved',async()=>{await api(`/api/requests/${req.id}/credit`,{});await loadRequests();}));}if(user?.role==='owner'&&(req.status==='agent_reviewed'||req.kind==='withdrawal'&&req.status==='pending')){for(const dec of ['approve','reject']) row.append(actionButton(dec,async()=>{await api(`/api/requests/${req.id}/decision`,{decision:dec});await loadRequests();}));}if(['agent','admin'].includes(user?.role)&&req.kind==='deposit'&&req.status==='pending'){row.append(actionButton('Report fake proof - Block user',async()=>{await api('/api/staff/block',{userId:req.userId||req.user_id,reason:'Fake proof'});await loadRequests();}));}c.append(row);}}
-$('#loadRequests')?.addEventListener('click',()=>loadRequests().catch(e=>message(e.message,true)));
-$('#staffForm')?.addEventListener('submit',async e=>{e.preventDefault();try{const d=formData(e.target);await api('/api/staff/users',d);e.target.reset();await loadStaff();message('Staff account created.');}catch(er){message(er.message,true);}});
-async function loadStaff(){const r=await fetch('/api/staff/users');const d=await r.json();if(!r.ok) throw new Error(d.error||'Owner authorization required.');const root=$('#staffUsers');root.replaceChildren();for(const s of d.users||[]){const row=document.createElement('div');const l=document.createElement('span');l.textContent=`${s.name} · ${s.phone} · ${s.role} · ${s.suspended?'Disabled':'Active'}`;row.append(l,actionButton(s.suspended?'Enable':'Disable',async()=>{await api(`/api/staff/users/${s.id}/${s.suspended?'enable':'disable'}`,{});await loadStaff();}));if(user?.role==='owner'){row.append(actionButton('Delete',async()=>{if(!confirm(`Delete ${s.name} (${s.role}) forever?`))return;await apiDelete(`/api/staff/users/${s.id}`);await loadStaff();}));}root.append(row);}}
-$('#loadStaff')?.addEventListener('click',()=>loadStaff().catch(e=>message(e.message,true)));
-async function loadBlocked(){const r=await fetch('/api/staff/blocked');const d=await r.json();if(!r.ok) throw new Error(d.error||'Owner authorization required.');const root=$('#blockedUsers');if(!root)return;root.replaceChildren();if(!d.users||!d.users.length){const p=document.createElement('p');p.textContent='No blocked users.';root.append(p);return;}for(const u of d.users){const row=document.createElement('div');const l=document.createElement('span');l.textContent=`ID ${u.id} · ${u.name} · ${u.phone} · ${u.role} · Reason: ${u.blockedReason||'Blocked'}`;row.append(l);root.append(row);}}
-$('#loadBlocked')?.addEventListener('click',()=>loadBlocked().catch(e=>message(e.message,true)));
-$('#unlockForm')?.addEventListener('submit',async e=>{e.preventDefault();try{const d=formData(e.target);await api(`/api/staff/users/${d.userId}/unlock`,{secretCode:d.secretCode});e.target.reset();await loadBlocked();message('User unlocked.');}catch(er){message(er.message,true);}});
-$('#deleteForm')?.addEventListener('submit',async e=>{e.preventDefault();try{const d=formData(e.target);if(!confirm(`Delete user ID ${d.userId} forever?`))return;await apiDelete(`/api/staff/users/${d.userId}`);e.target.reset();await loadBlocked().catch(()=>{});await loadStaff().catch(()=>{});message('Account deleted.');}catch(er){message(er.message,true);}});
-$('#resetForm')?.addEventListener('submit',async e=>{e.preventDefault();try{const d=formData(e.target);await api(`/api/staff/users/${d.userId}/reset`,{});e.target.reset();message('User reset.');}catch(er){message(er.message,true);}});
-$('#loadAudit')?.addEventListener('click',async()=>{try{const r=await fetch('/api/staff/audit');const d=await r.json();if(!r.ok) throw new Error(d.error||'Owner authorization required.');$('#audit').textContent=JSON.stringify(d.events||d,null,2);}catch(er){message(er.message,true);}});
-$('#brand')?.addEventListener('click',()=>{logoTaps++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoTaps=0,1800);if(logoTaps>=5){logoTaps=0;if(!user||!['owner','agent','admin'].includes(user.role))return;const t=$('#ownerTools');if(t) t.hidden=!t.hidden;}});
-init().catch(()=>message('Could not connect to the service. Please try again later.',true));
+// Auto referral link - no typing
+function setupReferral(){
+  const params=new URLSearchParams(location.search);
+  const ref=params.get('ref')||params.get('referral');
+  if(ref){ const inp=document.querySelector('#registerForm input[name="referralCode"]'); if(inp) inp.value=ref.toUpperCase(); document.querySelector('.tabs [data-tab="register"]')?.click(); }
+  if(user?.referralCode){
+    const link=location.origin+'/?ref='+user.referralCode;
+    const box=$('#referralLink'); if(box) box.value=link;
+    const txt=$('#referralCodeText'); if(txt) txt.textContent=user.referralCode;
+  }
+}
+$('#copyReferral')?.addEventListener('click',async()=>{ const v=$('#referralLink')?.value||''; try{ await navigator.clipboard.writeText(v); message('Referral link copied.'); }catch{ const el=$('#referralLink'); el?.select(); document.execCommand('copy'); message('Referral link copied.'); }});
+const _oldShowAccount=showAccount;
+showAccount=function(a){ _oldShowAccount(a); setupReferral(); };
+setupReferral();
