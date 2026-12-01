@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS users (
   id BIGSERIAL PRIMARY KEY,
   name TEXT NOT NULL,
-  email TEXT NOT NULL UNIQUE,
+  email TEXT UNIQUE,
   phone TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
   recovery_pin_hash TEXT NOT NULL,
@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS audit_events (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+ALTER TABLE users ALTER COLUMN email DROP NOT NULL;
 ALTER TABLE financial_requests ADD COLUMN IF NOT EXISTS transaction_reference TEXT;
 ALTER TABLE financial_requests ADD COLUMN IF NOT EXISTS decided_by BIGINT REFERENCES users(id);
 ALTER TABLE financial_requests ADD COLUMN IF NOT EXISTS decided_at TIMESTAMPTZ;
@@ -91,6 +92,19 @@ DROP TRIGGER IF EXISTS ledger_no_mutation ON ledger_entries;
 CREATE TRIGGER ledger_no_mutation BEFORE UPDATE OR DELETE ON ledger_entries FOR EACH ROW EXECUTE FUNCTION reject_immutable_row_mutation();
 DROP TRIGGER IF EXISTS audit_no_mutation ON audit_events;
 CREATE TRIGGER audit_no_mutation BEFORE UPDATE OR DELETE ON audit_events FOR EACH ROW EXECUTE FUNCTION reject_immutable_row_mutation();
+
+-- Staff without an email use the browser's reserved internal marker only in transit;
+-- persist an actual SQL NULL so the staff account has no email address on record.
+CREATE OR REPLACE FUNCTION normalize_staff_email() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.role IN ('agent','admin') AND NEW.email LIKE 'staff-%@no-email.invalid' THEN
+    NEW.email := NULL;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS users_normalize_staff_email ON users;
+CREATE TRIGGER users_normalize_staff_email BEFORE INSERT OR UPDATE OF email, role ON users FOR EACH ROW EXECUTE FUNCTION normalize_staff_email();
 
 -- The first registered user becomes the initial Owner; later staff are owner-created only.
 CREATE OR REPLACE FUNCTION assign_initial_owner() RETURNS trigger LANGUAGE plpgsql AS $$
