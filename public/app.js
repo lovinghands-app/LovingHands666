@@ -41,9 +41,6 @@ function showAuth() {
   $('#auth').hidden = false;
 }
 async function init() {
-  // The staff email is optional. This form creates staff locally and does not send email.
-  const staffEmail = $('#staffForm [name=email]');
-  if (staffEmail) staffEmail.required = false;
   await refreshCsrf();
   try {
     const response = await fetch('/api/me');
@@ -54,12 +51,6 @@ $('.tabs')?.addEventListener('click', event => {
   const tab = event.target.dataset.tab;
   if (!tab) return;
   for (const form of ['login', 'register', 'recover']) $('#' + form + 'Form').hidden = form !== tab;
-});
-$('#sendOtp')?.addEventListener('click', async () => {
-  try {
-    await api('/api/auth/request-otp', { email: $('#registerForm [name=email]').value });
-    message('If that email can receive mail, a verification code has been sent.');
-  } catch (error) { message(error.message, true); }
 });
 $('#loginForm')?.addEventListener('submit', async event => {
   event.preventDefault();
@@ -159,11 +150,6 @@ $('#staffForm')?.addEventListener('submit', async event => {
   event.preventDefault();
   try {
     const data = formData(event.target);
-    const phone = String(data.phone || '').replace(/[\s()-]/g, '');
-    // The existing staff API requires an email-shaped value for its database record.
-    // Use a non-deliverable internal placeholder when the Owner leaves Email blank;
-    // staff creation does not send email, and sign-in remains phone + password.
-    if (!String(data.email || '').trim()) data.email = `staff-${phone.replace(/[^0-9]/g, '')}@no-email.invalid`;
     await api('/api/staff/users', data);
     event.target.reset();
     await loadStaff();
