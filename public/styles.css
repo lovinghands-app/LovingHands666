@@ -1,57 +1,15 @@
-.hidden{display:none!important}
-body{margin:0;font-family:system-ui,sans-serif;background:#FFFBEB;color:#111827;font-size:15px;line-height:1.5;font-weight:600}
-.top{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:95px}
-.card{background:#fff;border-radius:16px;padding:16px;margin:12px;border:1px solid #F3E8B8}
-.btn{background:#065F46;color:#fff;border:0;border-radius:999px;padding:13px;width:100%;font-weight:800;font-size:15px;cursor:pointer;display:block;text-align:center}
-.btn-gold{background:linear-gradient(135deg,#D4AF37,#F5D67A);color:#111}
-.btn-grey{background:#EFEFEF;color:#111}
-.btn-outline{background:#fff;color:#065F46;border:2px solid #065F46}
-.btn-wa{background:#25D366;color:#fff}
-.btn-red{background:#DC2626;color:#fff}
-.btn-dark{background:#111827;color:#fff}
-.btn:disabled{opacity:.6}
-input,select,textarea{width:100%;padding:12px;border:1.5px solid #E5E7EB;border-radius:12px;margin:6px 0;font-size:15px;font-weight:600;font-family:inherit;background:#fff}
-.small{color:#6B7280;font-size:13px;font-weight:600}
-.center{text-align:center}
-.err{color:#DC2626;font-size:13px;font-weight:700;min-height:18px}
-.ok{color:#065F46;font-size:13px;font-weight:700}
-.pill{background:#ECFDF5;color:#065F46;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
-.pill-gold{background:#FEF3C7;color:#92400E;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
-.task{display:flex;gap:12px;background:#fff;border-radius:16px;padding:12px;margin:12px;align-items:center;border:1px solid #EDEFF2}
-.task img{width:72px;height:72px;border-radius:12px;object-fit:cover;background:#065F46}
-.task .mid{flex:1}
-.task .name{font-weight:800;font-size:15px}
-.view{background:#065F46;color:#fff;border:0;border-radius:999px;padding:10px 0;width:96px;font-weight:800}
-.viewed{background:#9AA3AF;color:#fff;border:0;border-radius:999px;padding:10px 0;width:96px;font-weight:800}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #EDEFF2;display:none;padding:8px 0;z-index:50}
-.nav.show{display:flex}
-.nav button{flex:1;background:none;border:0;font-size:11px;font-weight:700;color:#888}
-.nav button.on{color:#065F46}
-.refBox{background:#ECFDF5;border:1.5px dashed #065F46;border-radius:14px;padding:14px;text-align:center}
-.refLink{font-size:16px;font-weight:900;color:#065F46;word-break:break-all}
-.lux{background:linear-gradient(135deg,#065F46,#0B8A4A,#D4AF37);color:#fff;border-radius:16px;padding:16px;margin:12px;text-align:center}
-.calcBox{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:12px;margin:10px 0}
-.histItem{border-bottom:1px solid #EDEFF2;padding:10px 0}
-.bigImg{width:100%;height:190px;object-fit:cover;border-radius:14px;background:#065F46}
-.splashWrap{background:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
-.splashLogo{width:330px;height:330px;max-width:88vw;object-fit:contain;border-radius:50%;display:block;margin:0 auto;box-shadow:0 0 0 6px #EAF6F0,0 0 0 10px #F5D67A,0 20px 40px rgba(0,0,0,0.12)}
-.splashLoadingBold{font-size:36px;font-weight:900;letter-spacing:1px;margin:28px 0 0;background:linear-gradient(135deg,#065F46,#0B8A4A,#D4AF37,#F5D67A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
-.splashSubBold{font-size:18px;font-weight:800;color:#065F46;margin:8px 0 0}
-.splashNum{font-size:64px;font-weight:900;color:#0FA35A;margin:14px 0 0}
-.splashDots{color:#0B8A4A;letter-spacing:10px;font-size:20px}
-.splashTag{font-weight:900;letter-spacing:3px;color:#C9A227;font-size:14px;margin-top:12px}
-.welcomeGold{font-size:34px;font-weight:900;margin:14px 0 0;background:linear-gradient(135deg,#065F46,#0B8A4A,#D4AF37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
-.loadingText{font-size:17px;font-weight:800;color:#065F46;margin:6px 0 0}
-.pwWrap{position:relative}
-.pwWrap input{padding-right:48px}
-.eyeBtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:18px;cursor:pointer;padding:6px}
-.userRow{border:1px solid #EDEFF2;border-radius:14px;padding:12px;margin:10px 0}
-.adPack{border:2px solid #EDEFF2;border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}
-.adPack.sel{border-color:#065F46;background:#ECFDF5}
-.chatBox{background:#F0FDF4;border:1.5px solid #065F46;border-radius:14px;padding:12px;margin:10px 0}
-.backupBox{background:#FFFBEB;border:2px dashed #D4AF37;border-radius:14px;padding:12px;margin:10px 0;word-break:break-all;font-size:12px}
-.installBar{position:fixed;left:50%;transform:translateX(-50%);bottom:68px;width:calc(100% - 24px);max-width:456px;background:#111827;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;z-index:200}
-a:focus,button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #D4AF37;outline-offset:2px}
-.skipLink{position:absolute;left:-9999px;top:0;background:#111827;color:#fff;padding:10px 14px;border-radius:0 0 12px 0;z-index:999}
-.skipLink:focus{left:0}
-.trustCard{background:#fff;border:2px solid #F3E8B8;border-radius:16px;padding:16px;margin:12px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0A1931;color:#fff}
+.top{max-width:520px;margin:0 auto;padding:14px}.lux{background:linear-gradient(135deg,#0A1931,#3B0A5E);border:2px solid #F5D67A;border-radius:16px;padding:16px;text-align:center}.lux b{font-size:17px;color:#fff}.lux p{margin:6px 0;font-size:13px;color:#F5D67A}
+.card{background:#fff;color:#0A1931;border-radius:16px;padding:16px;margin:14px 0;border:2px solid #3B0A5E}.card h1,.card h2{color:#0A1931}.card h2{font-size:18px}
+input,select{width:100%;padding:13px;margin:8px 0;border:2px solid #3B0A5E;border-radius:10px;font-size:15px;background:#fff;color:#0A1931}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;background:#3B0A5E;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:8px 0}.btn-gold{background:#F5D67A;color:#0A1931}.btn-grey{background:#E6E6E6;color:#0A1931}.btn-dark{background:#0A1931;color:#fff}.btn-red{background:#C0392B;color:#fff}
+.tabs{display:flex;gap:8px}.tabBtn{flex:1;background:#E6E6E6;color:#0A1931;border:none;padding:11px;border-radius:10px;font-weight:bold;cursor:pointer}.tabBtn.active{background:#3B0A5E;color:#fff}
+.small{font-size:13px;line-height:1.5}.center{text-align:center}.ok{color:#0A7A3A}.policyBox{background:#F7F7F7;border:1px solid #ddd;border-radius:10px;padding:12px;font-size:13px;line-height:1.5;color:#0A1931}
+.trustCard{border-color:#F5D67A}
+/* SPLASH */
+.splashWrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#0A1931,#3B0A5E);text-align:center;padding:20px}
+.splashLogo{width:150px!important;height:150px!important;border-radius:50%;background:radial-gradient(circle at 30% 30%,#3B0A5E,#0A1931);border:4px solid #F5D67A;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #0A1931,0 0 0 6px #F5D67A,0 10px 20px rgba(0,0,0,.3)}
+.logoInner{text-align:center}.logoBolt{font-size:34px;color:#F5D67A}.logoText{font-size:13px;font-weight:900;color:#fff;letter-spacing:1px}.logoSub{font-size:7px;color:#F5D67A;font-weight:bold;margin-top:4px}
+.splashLoadingBold{font-size:22px;font-weight:900;color:#fff}.splashNum{font-size:22px!important;font-weight:900;color:#F5D67A;line-height:1}.splashDots{color:#F5D67A;letter-spacing:6px}.splashTag{color:#F5D67A;font-weight:900;letter-spacing:1px;font-size:12px}
+.taskRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #E6E6E6;border-radius:12px;margin-bottom:10px;background:#fff}.taskRow b{font-size:14px}.taskRow span{font-size:13px;color:#0A7A3A;font-weight:bold}
+.skipLink{position:absolute;left:-9999px}
