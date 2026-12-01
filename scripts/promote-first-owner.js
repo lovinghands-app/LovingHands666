@@ -2,26 +2,26 @@
 
 const { Pool } = require('pg');
 
-// Promotion is opt-in through the production service's private environment settings.
-// It runs before the app starts and becomes a no-op as soon as any Owner exists.
+// Promotion is opt-in through the exact account identity configured in the
+// production service's private environment. It becomes a no-op once an Owner exists.
 async function main() {
-  if (process.env.OWNER_PROMOTION_APPROVED !== 'true') {
-    console.log('Initial Owner promotion not enabled; continuing startup.');
-    return;
-  }
-  if (process.env.NODE_ENV !== 'production') {
-    throw new Error('OWNER_PROMOTION_APPROVED requires NODE_ENV=production.');
-  }
   if (process.env.OTP_TEST_MODE === 'true') {
     throw new Error('Refusing Owner promotion while OTP_TEST_MODE is enabled.');
-  }
-  if (!process.env.DATABASE_URL) {
-    throw new Error('DATABASE_URL is required for the approved Owner promotion.');
   }
 
   const id = process.env.OWNER_PROMOTION_USER_ID;
   const name = String(process.env.OWNER_PROMOTION_NAME || '').trim();
   const email = String(process.env.OWNER_PROMOTION_EMAIL || '').trim().toLowerCase();
+  if (!id && !name && !email) {
+    console.log('Initial Owner promotion not configured; continuing startup.');
+    return;
+  }
+  if (process.env.NODE_ENV !== 'production') {
+    throw new Error('Initial Owner promotion is only allowed with NODE_ENV=production.');
+  }
+  if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL is required for the configured Owner promotion.');
+  }
   if (!/^\d+$/.test(id || '') || !name || !/^\S+@\S+\.\S+$/.test(email)) {
     throw new Error('Set OWNER_PROMOTION_USER_ID, OWNER_PROMOTION_NAME, and OWNER_PROMOTION_EMAIL to the exact account identity.');
   }
@@ -49,7 +49,7 @@ async function main() {
     );
     const user = result.rows[0];
     if (!user || user.name !== name || user.email.toLowerCase() !== email || user.role !== 'customer' || user.suspended) {
-      throw new Error('Account identity, role, or status did not match the approved active customer; no promotion was made.');
+      throw new Error('Account identity, role, or status did not match the configured active customer; no promotion was made.');
     }
 
     await client.query("UPDATE users SET role='owner' WHERE id=$1 AND role='customer'", [id]);
