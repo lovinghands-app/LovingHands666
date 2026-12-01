@@ -1,12 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Loving Hands</title><link rel="stylesheet" href="styles.css">
+</head><body>
+<a class="skipLink" href="#auth">Skip to main content</a>
+
+<!-- SPLASH 4-3-2-1 -->
+<div id="splash" class="splashWrap">
+<img src="/logo.jpg" alt="Loving Hands Staffing and Business Solutions official green and gold logo" class="splashLogo">
+<div class="splashLoadingBold">Loading......</div>
+<div class="splashSubBold">Loading your saved account...</div>
+<div class="splashNum" id="count">4</div><div class="splashDots">● ● ●</div><div class="splashTag">CARE • OPPORTUNITY • GROWTH</div>
+</div>
+
+<div id="app" class="top" style="display:none">
+<div class="lux"><b id="brand" style="cursor:pointer;font-size:17px">✨ Loving Hands Premium</b><p style="margin:6px 0;font-size:13px">Professional • Trusted • International — Tap logo 5 times for Staff</p></div>
+<p id="message" class="ok center"></p>
+
+<!-- AUTH -->
+<div id="auth" class="card">
+<h1>Welcome — Loving Hands</h1>
+<div class="tabs"><button type="button" data-tab="login">Sign In</button> <button type="button" data-tab="register">Sign Up</button> <button type="button" data-tab="recover">Forgot Password</button></div>
+<form id="loginForm"><h2>Sign In</h2><input name="phone" placeholder="Phone e.g. 0781936373" required><input name="password" type="password" placeholder="Password - min 12" required><button class="btn" type="submit">Sign In</button></form>
+<form id="registerForm" hidden><h2>Sign Up — Phone Only, No Email</h2><input name="name" placeholder="Full Name" required><input name="phone" placeholder="Phone" required><input name="password" type="password" placeholder="Password - min 12" required><input name="recoveryPin" placeholder="Create 4-Digit Recovery PIN" maxlength="4" required><input name="referralCode" placeholder="Referral CODE (auto-fills from link)"><button class="btn" type="submit">Create Account</button></form>
+<form id="recoverForm" hidden><h2>Forgot Password</h2><input name="phone" placeholder="Registered Phone" required><input name="recoveryPin" placeholder="4-Digit Recovery PIN" maxlength="4" required><input name="newPassword" type="password" placeholder="New Password - min 12" required><button class="btn" type="submit">Reset With PIN</button></form>
+<button class="btn btn-grey" type="button" onclick="document.getElementById('privacyBox').hidden=!document.getElementById('privacyBox').hidden">📄 Privacy Policy / Terms</button>
+<div id="privacyBox" hidden class="policyBox"><b>Privacy:</b> We only collect Name, Phone, Password, PIN. No email. Money chats to Agent Charity. Help chats to Mrs Viljoen.<br><br><b>Terms:</b> 18+. Deposits min $5 every day. Withdrawals Mon-Fri 10am-4pm, min $2.50, fee 10%. No withdraw without deposit. Tasks Mon-Sat, Sunday rest. Welcome 6 x $0.15. Referrals LH1 7% / LH2 3% / LH3 1% / L4 0% from deposits only. Fake proof or changing device time = blocked, Owner only can unblock.</div>
+</div>
+
+<!-- ACCOUNT -->
+<div id="account" hidden class="card">
+<h2 id="accountInfo">Account</h2>
+<p>Your Real Balance: <b id="balance">$0.00</b> <button class="btn btn-grey" id="refreshWallet" type="button" style="width:auto;display:inline-block;padding:8px 14px">Refresh</button></p>
+<div class="card trustCard"><h2>Your Referral LINK — AUTO</h2><input id="referralLink" readonly aria-label="Referral link"><p>Your Code: <b id="referralCodeText">-</b></p><button class="btn" id="copyReferral" type="button">📋 Copy My Link</button></div>
+<form id="depositForm"><h2>Deposit — Min $5, Every Day</h2><input name="amount" type="number" placeholder="Amount - Min $5" required><select name="method"><option>EcoCash</option><option>Mukuru</option><option>【entity-Binance¦canonical_name=Binance】</option><option>SA eWallet</option><option>Cash Send</option></select><input name="transactionId" placeholder="Transaction ID"><button class="btn" type="submit">Submit Deposit Proof</button></form>
+<form id="withdrawForm"><h2>Withdraw — Mon-Fri 10am-4pm, Min $2.50, Fee 10%</h2><input name="amount" type="number" placeholder="Amount - Min $2.50" required><select name="method"><option>EcoCash</option><option>Mukuru</option><option>Bank</option><option>SA eWallet</option></select><button class="btn btn-gold" type="submit">Request Withdrawal</button></form>
+<div class="card"><h2>Tasks — Business Ads Only, NOT YouTube</h2><p class="small">Welcome Tasks: 6 ONLY x $0.15 = $0.90. Tasks Mon-Sat, Sunday rest. Watch 30s → Confirm → Earn.</p><p>Jobs • Investment 7/15/30/90 Days • Advertise From $2 • Wallet Send Money & Airtime — ask Staff for full menu.</p></div>
+<div class="card trustCard"><h2>About Loving Hands</h2><p class="small">Jobs, Tasks, Send Money, Airtime, Advertise, Investment. Deposits every day. Withdrawals Mon-Fri 10am-4pm. Tasks Mon-Sat, Sunday rest.</p><h2>Contact — Real People Only</h2><p class="small"><b>💰 Money / Proof:</b> Agent Charity Chavhundura — +263 783 959 299<br><b>💬 Help / Jobs:</b> Mrs Viljoen — +27 83 231 2225</p></div>
+<button class="btn btn-dark" id="logout" type="button">Logout — Your Money Stays Saved</button>
+</div>
+
+<!-- STAFF -->
+<div id="staff" hidden class="card"><h2>Staff Dashboard</h2><button class="btn" id="loadRequests" type="button">Load Deposit / Withdraw Requests</button><div id="requests"></div></div>
+<div id="ownerTools" hidden class="card"><h2>👑 Owner Tools — Owner Only</h2>
+<form id="staffForm"><h3>Create Agent / Admin</h3><input name="name" placeholder="Staff Full Name" required><input name="phone" placeholder="Staff Phone" required><input name="password" type="password" placeholder="Staff Password - min 12" required><select name="role"><option value="agent">Agent</option><option value="admin">Admin</option></select><button class="btn" type="submit">Create Staff Account</button></form>
+<button class="btn btn-grey" id="loadStaff" type="button">Load Staff Users</button><div id="staffUsers"></div>
+<button class="btn btn-grey" id="loadBlocked" type="button">Load Blocked Users</button><div id="blockedUsers"></div>
+<form id="unlockForm"><h3>Unblock — Owner Secret Code Only</h3><input name="userId" placeholder="User ID to Unblock" required><input name="secretCode" type="password" placeholder="Owner Secret Code" required><button class="btn btn-dark" type="submit">Unblock User</button></form>
+<form id="deleteForm"><h3>Delete User — Owner Only</h3><input name="userId" placeholder="User ID to Delete" required><button class="btn btn-red" type="submit">Delete User Forever</button></form>
+<form id="resetForm"><h3>Reset User — Owner Only</h3><input name="userId" placeholder="User ID to Reset" required><button class="btn btn-grey" type="submit">Reset User</button></form>
+<button class="btn btn-grey" id="loadAudit" type="button">Load Audit Log</button><pre id="audit" style="white-space:pre-wrap;font-size:12px"></pre>
+</div>
+</div>
+
 <script>
-document.addEventListener('DOMContentLoaded', function(){
-  try{
-    var a = document.querySelectorAll('#app > div');
-    for(var i=0;i<a.length;i++){
-      if(a[i].id !== 'splash'){
-        a[i].classList.add('hidden');
-      }
-    }
-  }catch(e){}
-});
+// SPLASH 4-3-2-1 — ONE timer only, uses classList, not inline display that breaks show()
+(function(){var c=document.getElementById('count');var s=document.getElementById('splash');var app=document.getElementById('app');if(!c||!s||!app)return;var n=4;c.textContent='4';var t=setInterval(function(){n--;if(n>0){c.textContent=String(n);}else{clearInterval(t);s.style.display='none';app.style.display='block';}},1000);})();
 </script>
+<script src="app.js"></script>
+</body></html>
