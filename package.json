@@ -6,9 +6,10 @@
   "main": "server.js",
   "engines": { "node": ">=20" },
   "scripts": {
-    "start": "node -r ./scripts/otp-test-mode.js server.js",
-    "check": "node --check server.js && node --check scripts/create-owner.js && node --check scripts/otp-test-mode.js",
-    "owner:create": "node scripts/create-owner.js"
+    "start": "node server.js",
+    "check": "node --check server.js && node --check scripts/create-owner.js && node --check scripts/promote-existing-owner.js && node --check scripts/otp-test-mode.js",
+    "owner:create": "node scripts/create-owner.js",
+    "owner:promote-existing": "node scripts/promote-existing-owner.js"
   },
   "dependencies": {
     "connect-pg-simple": "^10.0.0",
