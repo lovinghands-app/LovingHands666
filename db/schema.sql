@@ -85,3 +85,19 @@ DROP TRIGGER IF EXISTS ledger_no_mutation ON ledger_entries;
 CREATE TRIGGER ledger_no_mutation BEFORE UPDATE OR DELETE ON ledger_entries FOR EACH ROW EXECUTE FUNCTION reject_immutable_row_mutation();
 DROP TRIGGER IF EXISTS audit_no_mutation ON audit_events;
 CREATE TRIGGER audit_no_mutation BEFORE UPDATE OR DELETE ON audit_events FOR EACH ROW EXECUTE FUNCTION reject_immutable_row_mutation();
+
+-- Free-plan bootstrap: the first verified signup after deployment becomes the initial Owner.
+-- Serialize concurrent signups so exactly one account can claim this role.
+CREATE OR REPLACE FUNCTION assign_initial_owner() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE owner_exists BOOLEAN;
+BEGIN
+  PERFORM pg_advisory_xact_lock(20261201);
+  SELECT EXISTS (SELECT 1 FROM users WHERE role = 'owner') INTO owner_exists;
+  IF NOT owner_exists THEN
+    NEW.role := 'owner';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS users_initial_owner ON users;
+CREATE TRIGGER users_initial_owner BEFORE INSERT ON users FOR EACH ROW EXECUTE FUNCTION assign_initial_owner();
