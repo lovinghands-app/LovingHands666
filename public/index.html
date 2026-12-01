@@ -1,60 +1,863 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Loving Hands</title><link rel="stylesheet" href="styles.css"></head><body>
-<a class="skipLink" href="#auth">Skip to main content</a>
-<!-- SPLASH -->
-<div id="splash" class="splashWrap">
-<div class="splashLogo"><div class="logoInner"><div class="logoBolt">⚡</div><div class="logoText">LOVING HANDS</div><div class="logoSub">STAFFING & BUSINESS SOLUTIONS</div></div></div>
-<div class="splashLoadingBold">Loading......</div>
-<div class="splashNum" id="count">4</div><div class="splashDots">● ● ●</div><div class="splashTag">CARE • OPPORTUNITY • GROWTH</div>
-</div>
-<div id="app" class="top" style="display:none">
-<div class="lux"><b id="brand">✨ Loving Hands Premium</b><p>Professional • Trusted • International — Tap logo 5 times for Staff</p></div>
-<p id="message" class="ok center"></p>
-<!-- AUTH -->
-<div id="auth" class="card">
-<h1>Welcome — Loving Hands</h1>
-<div class="tabs"><button type="button" data-tab="login" class="tabBtn active">Sign In</button> <button type="button" data-tab="register" class="tabBtn">Sign Up</button> <button type="button" data-tab="recover" class="tabBtn">Forgot Password</button></div>
-<form id="loginForm"><h2>Sign In</h2><input name="phone" placeholder="Phone e.g. 0781936373" required><input name="password" type="password" placeholder="Password - min 12" required><button class="btn" type="submit">Sign In</button></form>
-<form id="registerForm" hidden><h2>Sign Up — Phone Only, No Email</h2><input name="name" placeholder="Full Name" required><input name="phone" placeholder="Phone" required><input name="password" type="password" placeholder="Password - min 12" required><input name="recoveryPin" placeholder="Create 4-Digit Recovery PIN" maxlength="4" required><input name="referralCode" placeholder="Referral CODE (auto-fills from link)"><button class="btn" type="submit">Create Account</button></form>
-<form id="recoverForm" hidden><h2>Forgot Password</h2><input name="phone" placeholder="Registered Phone" required><input name="recoveryPin" placeholder="4-Digit Recovery PIN" maxlength="4" required><input name="newPassword" type="password" placeholder="New Password - min 12" required><button class="btn" type="submit">Reset With PIN</button></form>
-<button class="btn btn-grey" type="button" onclick="document.getElementById('privacyBox').hidden=!document.getElementById('privacyBox').hidden">📄 Privacy Policy / Terms</button>
-<div id="privacyBox" hidden class="policyBox"><b>Privacy:</b> We only collect Name, Phone, Password, PIN. No email. Money via app to Agent, Support straight to Mrs Viljoen.<br><br><b>Terms:</b> 18+. Deposits min $5 every day. Withdrawals Mon-Fri 10am-4pm, min $2.50, fee 10%. No withdraw without deposit. Tasks Mon-Sat, Sunday rest. Welcome 6 x $0.15. Referrals LH1 7% / LH2 3% / LH3 1% / L4 0% from deposits only. Fake proof or changing device time or numbers in adverts = blocked, Owner only can unblock.</div>
-</div>
-<!-- ACCOUNT -->
-<div id="account" hidden class="card">
-<h2 id="accountInfo">Account</h2>
-<p>Your Real Balance: <b id="balance">$0.00</b></p>
-<div class="card trustCard"><h2>Your Referral LINK — AUTO</h2><input id="referralLink" readonly><p>Your Code: <b id="referralCodeText">-</b></p><button class="btn" id="copyReferral" type="button">📋 Copy My Link</button></div>
-<form id="depositForm"><h2>Deposit — Min $5, Every Day</h2><input name="amount" type="number" placeholder="Amount - Min $5" required><select name="method"><option>EcoCash</option><option>Mukuru</option><option>【entity-Binance¦canonical_name=Binance】</option><option>SA eWallet</option><option>Cash Send</option></select><input name="transactionId" placeholder="Transaction ID"><button class="btn" type="submit">Submit Deposit Proof</button></form>
-<form id="withdrawForm"><h2>Withdraw — Mon-Fri 10am-4pm, Min $2.50, Fee 10%</h2><input name="amount" type="number" placeholder="Amount - Min $2.50" required><select name="method"><option>EcoCash</option><option>Mukuru</option><option>Bank</option><option>SA eWallet</option></select><button class="btn btn-gold" type="submit">Request Withdrawal</button></form>
-<div class="card"><h2>Welcome Tasks — 6 ONLY x $0.15 = $0.90</h2><p class="small">Business Ads, NOT YouTube. Watch 15s → Confirm → Earn. Mon-Sat, Sunday rest.</p><div id="welcomeTasks"></div><p class="small">Welcome earned: <b id="welcomeEarned">$0.00</b> / $0.90</p></div>
-<div class="card"><h2>Locked Tasks — LH1 to LH10</h2><p class="small">Locked after Welcome Tasks + Deposit. Same 15s flow. Ask Staff for full menu.</p><div id="lockedTasks"></div></div>
-<div class="card"><h2>Jobs — Workers Upload CV FREE</h2><p class="small">Workers upload CV FREE. Employers pay $5 to see worker contact. NO numbers in adverts — strictly rejected to avoid cheating. Owner can also post Jobs Adverts.</p>
-<form id="jobForm"><input name="jobTitle" placeholder="Job Title — NO phone number" required><input name="jobDesc" placeholder="Job Description — NO phone number" required><button class="btn" type="submit">Post Job Advert</button></form>
-<div id="jobsList"></div>
-<form id="cvForm"><h3>Upload CV — FREE For Workers</h3><input name="cvName" placeholder="Your Name" required><input name="cvSkills" placeholder="Skills / Experience" required><button class="btn btn-gold" type="submit">Upload CV FREE</button></form>
-<div id="cvList"></div></div>
-<div class="card"><h2>Investment — 7 / 15 / 30 / 90 Days</h2><p class="small">Locked until maturity. Normal profit.</p><select id="invPlan"><option value="7">7 Days</option><option value="15">15 Days</option><option value="30">30 Days</option><option value="90">90 Days</option></select><input id="invAmount" type="number" placeholder="Investment Amount"><button class="btn" id="invBtn" type="button">Invest</button><div id="invList"></div></div>
-<div class="card"><h2>Send Money — Diaspora ↔ Zimbabwe — Fee 5% | Airtime Min $3 | Advertise From $2 | CV Drafting $3</h2>
-<form id="remitForm"><input name="amount" type="number" placeholder="Send Money Amount" required><select name="method"><option>EcoCash</option><option>Mukuru</option><option>SA eWallet</option></select><button class="btn" type="submit">Send Money</button></form>
-<form id="airtimeForm"><input name="amount" type="number" placeholder="Airtime Amount — Min $3" required><button class="btn btn-gold" type="submit">Buy Airtime</button></form></div>
-<div class="card trustCard"><h2>About Loving Hands</h2><p class="small">Jobs, Tasks, Send Money, Airtime, Advertise, Investment. Deposits every day. Withdrawals Mon-Fri 10am-4pm. Tasks Mon-Sat, Sunday rest.</p>
-<h2>Contact — Verified Support Team</h2><p class="small">Tap below — goes STRAIGHT to Mrs Viljoen.</p><button class="btn" id="contactViljoen" type="button">💬 Contact — Verified Support Team — Mrs Viljoen</button></div>
-<button class="btn btn-dark" id="logout" type="button">Logout — Your Money Stays Saved</button>
-</div>
-<!-- STAFF -->
-<div id="staff" hidden class="card"><h2>Staff Dashboard</h2><button class="btn" id="loadRequests" type="button">Load Deposit / Withdraw Requests</button><div id="requests"></div></div>
-<div id="ownerTools" hidden class="card"><h2>👑 Owner Tools — Owner Only</h2>
-<form id="staffForm"><h3>Create Agent / Admin — Email Optional</h3><input name="name" placeholder="Staff Full Name" required><input name="phone" placeholder="Staff Phone" required><input name="password" type="password" placeholder="Staff Password - min 12" required><select name="role"><option value="agent">Agent</option><option value="admin">Admin</option></select><button class="btn" type="submit">Create Staff Account</button></form>
-<button class="btn btn-grey" id="loadStaff" type="button">Load Staff Users</button><div id="staffUsers"></div>
-<button class="btn btn-grey" id="loadBlocked" type="button">Load Blocked Users</button><div id="blockedUsers"></div>
-<form id="unlockForm"><h3>Unblock — Owner Secret Code Only</h3><input name="userId" placeholder="User ID to Unblock" required><input name="secretCode" type="password" placeholder="Owner Secret Code" required><button class="btn btn-dark" type="submit">Unblock User</button></form>
-<form id="deleteForm"><h3>Delete User — Owner Only</h3><input name="userId" placeholder="User ID to Delete" required><button class="btn btn-red" type="submit">Delete User Forever</button></form>
-<button class="btn btn-grey" id="loadAudit" type="button">Load Audit Log</button><pre id="audit" style="white-space:pre-wrap;font-size:12px"></pre>
-</div></div>
-<script src="app.js"></script>
-<script>
-// SPLASH - 4-3-2-1 Bold normal size, NO Loading your saved account, runs LAST
-window.addEventListener('load',function(){var c=document.getElementById('count'),s=document.getElementById('splash'),a=document.getElementById('app');if(!c||!s||!a)return;var n=4;c.textContent='4';function tick(){n--;if(n>0){c.textContent=String(n);setTimeout(tick,1000);}else{s.style.display='none';a.style.display='block';}}setTimeout(tick,1000);s.addEventListener('click',function(){s.style.display='none';a.style.display='block';});});
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#168447">
+  <title>Loving Hands</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="splash" class="splash" role="status" aria-live="polite">
+    <img class="splash-logo" src="/logo.jpg" alt="Loving Hands">
+    <p class="splash-label">Welcome to Loving Hands</p>
+    <p class="splash-countdown">Opening in <span id="count">4</span></p>
+  </div>
+
+  <main id="app" class="app-shell" hidden>
+    <header class="site-header">
+      <a class="brand" id="brand" href="/" aria-label="Loving Hands home">
+        <img src="/logo.jpg" alt="" class="brand-logo">
+        <span>Loving Hands</span>
+      </a>
+      <p class="tagline">Staffing &amp; Business Solutions</p>
+    </header>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section id="auth" class="card auth-card" aria-labelledby="welcomeHeading">
+      <h1 id="welcomeHeading">Welcome Back</h1>
+      <p class="intro">Sign in with your phone number and password, or create an account.</p>
+
+      <div class="tabs" role="tablist" aria-label="Account options">
+        <button class="tabBtn active" type="button" data-tab="login"
+                role="tab" aria-selected="true" aria-controls="loginPanel">
+          Sign In
+        </button>
+        <button class="tabBtn" type="button" data-tab="register"
+                role="tab" aria-selected="false" aria-controls="registerPanel">
+          Create Account
+        </button>
+        <button class="tabBtn" type="button" data-tab="recover"
+                role="tab" aria-selected="false" aria-controls="recoverPanel">
+          Recover Password
+        </button>
+      </div>
+
+      <div id="loginPanel" class="tabPanel" role="tabpanel">
+        <form id="loginForm" autocomplete="on">
+          <h2>Welcome Back</h2>
+
+          <label for="loginPhone">Phone number with country code</label>
+          <input id="loginPhone" name="phone" type="tel" inputmode="tel"
+                 autocomplete="tel" placeholder="+263771234567"
+                 pattern="^\+?[0-9]{8,20}$" maxlength="21" required>
+
+          <label for="loginPassword">Password</label>
+          <div class="password-field">
+            <input id="loginPassword" name="password" type="password"
+                   autocomplete="current-password" required>
+            <button class="password-toggle" type="button"
+                    data-password-toggle="loginPassword"
+                    aria-label="Show password" aria-pressed="false">
+              Show
+            </button>
+          </div>
+
+          <button class="btn" type="submit">Sign In</button>
+        </form>
+      </div>
+
+      <div id="registerPanel" class="tabPanel" role="tabpanel" hidden>
+        <form id="registerForm" autocomplete="on">
+          <h2>Create Account</h2>
+
+          <label for="registerName">Full name</label>
+          <input id="registerName" name="name" type="text"
+                 autocomplete="name" maxlength="120" required>
+
+          <label for="registerCountry">Country</label>
+          <select id="registerCountry" name="countryCode" required>
+            <option value="+263" selected>Zimbabwe (+263)</option>
+            <option value="+27">South Africa (+27)</option>
+            <option value="+267">Botswana (+267)</option>
+            <option value="+260">Zambia (+260)</option>
+            <option value="+258">Mozambique (+258)</option>
+            <option value="+264">Namibia (+264)</option>
+            <option value="+44">United Kingdom (+44)</option>
+            <option value="+1">United States / Canada (+1)</option>
+            <option value="other">Other country</option>
+          </select>
+
+          <div id="otherCountryWrap" hidden>
+            <label for="otherCountryCode">Other country calling code</label>
+            <input id="otherCountryCode" name="otherCountryCode" type="tel"
+                   inputmode="tel" placeholder="+"
+                   pattern="^\+[0-9]{1,4}$" maxlength="5">
+          </div>
+
+          <label for="registerPhone">Phone number</label>
+          <div class="phone-field">
+            <span id="phonePrefix" class="phone-prefix" aria-hidden="true">+263</span>
+            <input id="registerPhone" name="phoneNational" type="tel"
+                   inputmode="numeric" autocomplete="tel-national"
+                   placeholder="9 digits" minlength="9" maxlength="9"
+                   pattern="[0-9]{9}" required>
+          </div>
+          <small class="field-help">For Zimbabwe, enter the 9 digits after +263.</small>
+
+          <label for="registerEmail">Email address <span class="optional">(optional)</span></label>
+          <input id="registerEmail" name="email" type="email"
+                 autocomplete="email" maxlength="254"
+                 placeholder="You may leave this blank">
+
+          <label for="registerPassword">Password</label>
+          <div class="password-field">
+            <input id="registerPassword" name="password" type="password"
+                   autocomplete="new-password" minlength="8"
+                   pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                   aria-describedby="passwordHelp" required>
+            <button class="password-toggle" type="button"
+                    data-password-toggle="registerPassword"
+                    aria-label="Show password" aria-pressed="false">
+              Show
+            </button>
+          </div>
+          <small id="passwordHelp" class="field-help">
+            At least 8 characters, including 1 uppercase letter and 1 number.
+          </small>
+
+          <label for="confirmPassword">Confirm password</label>
+          <div class="password-field">
+            <input id="confirmPassword" name="confirmPassword" type="password"
+                   autocomplete="new-password" minlength="8" required>
+            <button class="password-toggle" type="button"
+                    data-password-toggle="confirmPassword"
+                    aria-label="Show password" aria-pressed="false">
+              Show
+            </button>
+          </div>
+
+          <label for="recoveryPin">4-digit recovery PIN</label>
+          <input id="recoveryPin" name="recoveryPin" type="password"
+                 inputmode="numeric" autocomplete="off" minlength="4"
+                 maxlength="4" pattern="[0-9]{4}" required>
+
+          <label for="referralCode">Referral code <span class="optional">(optional)</span></label>
+          <input id="referralCode" name="referralCode" type="text"
+                 autocomplete="off" maxlength="40"
+                 placeholder="Automatically filled when you open a referral link">
+
+          <button class="btn" type="submit">Create Account</button>
+          <p class="field-help">No email verification or one-time code is required.</p>
+        </form>
+      </div>
+
+      <div id="recoverPanel" class="tabPanel" role="tabpanel" hidden>
+        <form id="recoverForm" autocomplete="on">
+          <h2>Recover Password</h2>
+
+          <label for="recoverPhone">Phone number with country code</label>
+          <input id="recoverPhone" name="phone" type="tel" inputmode="tel"
+                 autocomplete="tel" placeholder="+263771234567"
+                 pattern="^\+?[0-9]{8,20}$" maxlength="21" required>
+
+          <label for="recoverPin">4-digit recovery PIN</label>
+          <input id="recoverPin" name="recoveryPin" type="password"
+                 inputmode="numeric" autocomplete="off" minlength="4"
+                 maxlength="4" pattern="[0-9]{4}" required>
+
+          <label for="newPassword">New password</label>
+          <div class="password-field">
+            <input id="newPassword" name="newPassword" type="password"
+                   autocomplete="new-password" minlength="8"
+                   pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}" required>
+            <button class="password-toggle" type="button"
+                    data-password-toggle="newPassword"
+                    aria-label="Show password" aria-pressed="false">
+              Show
+            </button>
+          </div>
+          <small class="field-help">
+            At least 8 characters, including 1 uppercase letter and 1 number.
+          </small>
+
+          <button class="btn" type="submit">Reset Password</button>
+        </form>
+      </div>
+
+      <details class="policy">
+        <summary>Privacy and terms</summary>
+        <p>Use your own phone number and keep your password and recovery PIN private.
+          Email is optional. Never share a password or recovery PIN with anyone.</p>
+      </details>
+    </section>
+
+    <section id="account" class="account-section" hidden>
+      <section class="card">
+        <h2 id="accountInfo">Your account</h2>
+        <p class="balance-line">Available balance: <strong id="balance">$0.00</strong></p>
+
+        <div class="referral-card">
+          <h3>Your referral link</h3>
+          <label for="referralLink">Share this link</label>
+          <input id="referralLink" type="url" readonly>
+          <p>Your referral code: <strong id="referralCodeText">—</strong></p>
+          <button class="btn btn-secondary" id="copyReferral" type="button">
+            Copy referral link
+          </button>
+          <p class="field-help">Referral rewards are calculated from approved deposits.</p>
+        </div>
+
+        <button class="btn btn-dark" id="logout" type="button">Sign Out</button>
+      </section>
+
+      <section class="card">
+        <h2>Deposit</h2>
+        <p class="field-help">Minimum deposit: $5.00. Submit proof for staff review.</p>
+        <form id="depositForm">
+          <label for="depositAmount">Amount (USD)</label>
+          <input id="depositAmount" name="amount" type="number" min="5"
+                 step="0.01" inputmode="decimal" required>
+
+          <label for="depositMethod">Payment method</label>
+          <select id="depositMethod" name="method" required>
+            <option value="EcoCash">EcoCash</option>
+            <option value="Mukuru">Mukuru</option>
+            <option value="Binance">Binance</option>
+            <option value="SA eWallet">SA eWallet</option>
+            <option value="Cash Send">Cash Send</option>
+          </select>
+
+          <label for="depositReference">Transaction reference / proof reference</label>
+          <input id="depositReference" name="transactionReference"
+                 type="text" maxlength="120" required>
+
+          <button class="btn" type="submit">Submit Deposit Proof</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Withdraw</h2>
+        <p class="field-help">
+          Monday–Friday, 10:00–16:00 Africa/Harare time.
+          Minimum $2.50; 10% fee. An approved deposit is required first.
+        </p>
+        <form id="withdrawForm">
+          <label for="withdrawAmount">Amount (USD)</label>
+          <input id="withdrawAmount" name="amount" type="number" min="2.50"
+                 step="0.01" inputmode="decimal" required>
+
+          <label for="withdrawMethod">Payout method</label>
+          <select id="withdrawMethod" name="method" required>
+            <option value="EcoCash">EcoCash</option>
+            <option value="Mukuru">Mukuru</option>
+            <option value="Bank">Bank</option>
+            <option value="SA eWallet">SA eWallet</option>
+            <option value="Cash Send">Cash Send</option>
+          </select>
+
+          <button class="btn" type="submit">Request Withdrawal</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Welcome Business-Ad Tasks</h2>
+        <p class="field-help">
+          Six tasks only, $0.15 each ($0.90 total). Business adverts, not YouTube.
+          Watch for 15 seconds, confirm, then earn. Tasks are available Monday–Saturday;
+          Sunday is a rest day.
+        </p>
+        <div id="welcomeTasks" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Locked Tasks: LH1–LH10</h2>
+        <div id="lockedTasks" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Jobs</h2>
+        <p class="field-help">
+          Workers can submit a CV for free. Employers pay $5 to view worker contact
+          details. Phone numbers are not allowed in job adverts.
+        </p>
+
+        <form id="jobForm">
+          <h3>Post a job advert</h3>
+          <label for="jobTitle">Job title</label>
+          <input id="jobTitle" name="jobTitle" type="text" maxlength="120" required>
+
+          <label for="jobDesc">Job description</label>
+          <textarea id="jobDesc" name="jobDesc" rows="4" maxlength="3000" required></textarea>
+
+          <button class="btn" type="submit">Post Job Advert</button>
+        </form>
+
+        <div id="jobsList" aria-live="polite"></div>
+
+        <form id="cvForm">
+          <h3>Submit your CV — free</h3>
+          <label for="cvName">Full name</label>
+          <input id="cvName" name="cvName" type="text" maxlength="120" required>
+
+          <label for="cvPhone">Phone number with country code</label>
+          <input id="cvPhone" name="phone" type="tel" inputmode="tel"
+                 placeholder="+263771234567" pattern="^\+?[0-9]{8,20}$"
+                 maxlength="21" required>
+
+          <label for="cvSkills">Skills and experience</label>
+          <textarea id="cvSkills" name="cvSkills" rows="4" maxlength="3000" required></textarea>
+
+          <label for="cvFile">CV file</label>
+          <input id="cvFile" name="cvFile" type="file"
+                 accept=".pdf,.doc,.docx,application/pdf">
+
+          <button class="btn" type="submit">Submit CV</button>
+        </form>
+        <div id="cvList" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Investment plans</h2>
+        <p class="field-help">Investments are locked until the selected maturity date.</p>
+        <label for="invPlan">Plan duration</label>
+        <select id="invPlan">
+          <option value="7">7 days</option>
+          <option value="15">15 days</option>
+          <option value="30">30 days</option>
+          <option value="90">90 days</option>
+        </select>
+        <label for="invAmount">Investment amount (USD)</label>
+        <input id="invAmount" type="number" min="0.01" step="0.01"
+               inputmode="decimal">
+        <button class="btn" id="invBtn" type="button">Invest</button>
+        <div id="investmentList" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Wallet activity</h2>
+        <div id="walletActivity" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Contact — Verified Support Team</h2>
+        <p>Contact support directly using the verified support link.</p>
+        <a class="btn support-link" id="contactViljoen" href="#" target="_blank"
+           rel="noopener noreferrer">Contact Support</a>
+      </section>
+    </section>
+
+    <section id="staff" class="card" hidden>
+      <h2>Staff Dashboard</h2>
+      <button class="btn btn-secondary" id="loadRequests" type="button">
+        Load Financial Requests
+      </button>
+      <div id="requests" aria-live="polite"></div>
+    </section>
+
+    <section id="ownerTools" class="card" hidden>
+      <h2>Owner Tools</h2>
+
+      <form id="staffForm">
+        <h3>Create Agent or Admin</h3>
+        <label for="staffName">Full name</label>
+        <input id="staffName" name="name" type="text" maxlength="120" required>
+
+        <label for="staffPhone">Phone number with country code</label>
+        <input id="staffPhone" name="phone" type="tel" inputmode="tel"
+               placeholder="+263771234567" pattern="^\+?[0-9]{8,20}$"
+               maxlength="21" required>
+
+        <label for="staffEmail">Email <span class="optional">(optional)</span></label>
+        <input id="staffEmail" name="email" type="email" maxlength="254">
+
+        <label for="staffPassword">Temporary password</label>
+        <input id="staffPassword" name="password" type="password"
+               minlength="8" pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}" required>
+
+        <label for="staffRole">Role</label>
+        <select id="staffRole" name="role" required>
+          <option value="agent">Agent</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <button class="btn" type="submit">Create Staff Account</button>
+      </form>
+
+      <h3>Staff accounts</h3>
+      <button class="btn btn-secondary" id="loadStaff" type="button">Load Staff</button>
+      <div id="staffUsers" aria-live="polite"></div>
+
+      <h3>Blocked accounts</h3>
+      <button class="btn btn-secondary" id="loadBlocked" type="button">
+        Load Blocked Accounts
+      </button>
+      <div id="blockedUsers" aria-live="polite"></div>
+
+      <form id="unlockForm">
+        <h3>Unlock account</h3>
+        <label for="unlockUserId">User ID</label>
+        <input id="unlockUserId" name="userId" type="number" min="1" required>
+        <label for="unlockSecretCode">Owner unlock code</label>
+        <input id="unlockSecretCode" name="secretCode" type="password" required>
+        <button class="btn" type="submit">Unlock Account</button>
+      </form>
+
+      <form id="deleteForm">
+        <h3>Delete account</h3>
+        <label for="deleteUserId">User ID</label>
+        <input id="deleteUserId" name="userId" type="number" min="1" required>
+        <button class="btn btn-danger" type="submit">Delete Account</button>
+      </form>
+
+      <form id="resetForm">
+        <h3>Reset account</h3>
+        <label for="resetUserId">User ID</label>
+        <input id="resetUserId" name="userId" type="number" min="1" required>
+        <button class="btn btn-secondary" type="submit">Reset Account</button>
+      </form>
+
+      <h3>Audit log</h3>
+      <button class="btn btn-secondary" id="loadAudit" type="button">Load Audit Log</button>
+      <pre id="audit" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="noscript-message">Please enable JavaScript to use Loving Hands.</p>
+  </noscript>
+</body>
+  </html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#168447">
+  <title>Loving Hands</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="splash" class="splash" role="status" aria-live="polite">
+    <img class="splash-logo" src="/logo.jpg" alt="Loving Hands">
+    <p class="splash-label">Welcome to Loving Hands</p>
+    <p class="splash-countdown">Opening in <span id="count">4</span></p>
+  </div>
+
+  <main id="app" class="app-shell" hidden>
+    <header class="site-header">
+      <a class="brand" id="brand" href="/" aria-label="Loving Hands home">
+        <img src="/logo.jpg" alt="" class="brand-logo">
+        <span>Loving Hands</span>
+      </a>
+      <p class="tagline">Staffing &amp; Business Solutions</p>
+    </header>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section id="auth" class="card auth-card" aria-labelledby="welcomeHeading">
+      <h1 id="welcomeHeading">Welcome Back</h1>
+      <p class="intro">Sign in with your phone number and password, or create an account.</p>
+
+      <div class="tabs" role="tablist" aria-label="Account options">
+        <button class="tabBtn active" type="button" data-tab="login"
+                role="tab" aria-selected="true" aria-controls="loginPanel">
+          Sign In
+        </button>
+        <button class="tabBtn" type="button" data-tab="register"
+                role="tab" aria-selected="false" aria-controls="registerPanel">
+          Create Account
+        </button>
+        <button class="tabBtn" type="button" data-tab="recover"
+                role="tab" aria-selected="false" aria-controls="recoverPanel">
+          Recover Password
+        </button>
+      </div>
+
+      <div id="loginPanel" class="tabPanel" role="tabpanel">
+        <form id="loginForm" autocomplete="on">
+          <h2>Welcome Back</h2>
+
+          <label for="loginPhone">Phone number with country code</label>
+          <input id="loginPhone" name="phone" type="tel" inputmode="tel"
+                 autocomplete="tel" placeholder="+263771234567"
+                 pattern="^\+?[0-9]{8,20}$" maxlength="21" required>
+
+          <label for="loginPassword">Password</label>
+          <div class="password-field">
+            <input id="loginPassword" name="password" type="password"
+                   autocomplete="current-password" required>
+            <button class="password-toggle" type="button"
+                    data-password-toggle="loginPassword"
+                    aria-label="Show password" aria-pressed="false">
+              Show
+            </button>
+          </div>
+
+          <button class="btn" type="submit">Sign In</button>
+        </form>
+      </div>
+
+      <div id="registerPanel" class="tabPanel" role="tabpanel" hidden>
+        <form id="registerForm" autocomplete="on">
+          <h2>Create Account</h2>
+
+          <label for="registerName">Full name</label>
+          <input id="registerName" name="name" type="text"
+                 autocomplete="name" maxlength="120" required>
+
+          <label for="registerCountry">Country</label>
+          <select id="registerCountry" name="countryCode" required>
+            <option value="+263" selected>Zimbabwe (+263)</option>
+            <option value="+27">South Africa (+27)</option>
+            <option value="+267">Botswana (+267)</option>
+            <option value="+260">Zambia (+260)</option>
+            <option value="+258">Mozambique (+258)</option>
+            <option value="+264">Namibia (+264)</option>
+            <option value="+44">United Kingdom (+44)</option>
+            <option value="+1">United States / Canada (+1)</option>
+            <option value="other">Other country</option>
+          </select>
+
+          <div id="otherCountryWrap" hidden>
+            <label for="otherCountryCode">Other country calling code</label>
+            <input id="otherCountryCode" name="otherCountryCode" type="tel"
+                   inputmode="tel" placeholder="+"
+                   pattern="^\+[0-9]{1,4}$" maxlength="5">
+          </div>
+
+          <label for="registerPhone">Phone number</label>
+          <div class="phone-field">
+            <span id="phonePrefix" class="phone-prefix" aria-hidden="true">+263</span>
+            <input id="registerPhone" name="phoneNational" type="tel"
+                   inputmode="numeric" autocomplete="tel-national"
+                   placeholder="9 digits" minlength="9" maxlength="9"
+                   pattern="[0-9]{9}" required>
+          </div>
+          <small class="field-help">For Zimbabwe, enter the 9 digits after +263.</small>
+
+          <label for="registerEmail">Email address <span class="optional">(optional)</span></label>
+          <input id="registerEmail" name="email" type="email"
+                 autocomplete="email" maxlength="254"
+                 placeholder="You may leave this blank">
+
+          <label for="registerPassword">Password</label>
+          <div class="password-field">
+            <input id="registerPassword" name="password" type="password"
+                   autocomplete="new-password" minlength="8"
+                   pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                   aria-describedby="passwordHelp" required>
+            <button class="password-toggle" type="button"
+                    data-password-toggle="registerPassword"
+                    aria-label="Show password" aria-pressed="false">
+              Show
+            </button>
+          </div>
+          <small id="passwordHelp" class="field-help">
+            At least 8 characters, including 1 uppercase letter and 1 number.
+          </small>
+
+          <label for="confirmPassword">Confirm password</label>
+          <div class="password-field">
+            <input id="confirmPassword" name="confirmPassword" type="password"
+                   autocomplete="new-password" minlength="8" required>
+            <button class="password-toggle" type="button"
+                    data-password-toggle="confirmPassword"
+                    aria-label="Show password" aria-pressed="false">
+              Show
+            </button>
+          </div>
+
+          <label for="recoveryPin">4-digit recovery PIN</label>
+          <input id="recoveryPin" name="recoveryPin" type="password"
+                 inputmode="numeric" autocomplete="off" minlength="4"
+                 maxlength="4" pattern="[0-9]{4}" required>
+
+          <label for="referralCode">Referral code <span class="optional">(optional)</span></label>
+          <input id="referralCode" name="referralCode" type="text"
+                 autocomplete="off" maxlength="40"
+                 placeholder="Automatically filled when you open a referral link">
+
+          <button class="btn" type="submit">Create Account</button>
+          <p class="field-help">No email verification or one-time code is required.</p>
+        </form>
+      </div>
+
+      <div id="recoverPanel" class="tabPanel" role="tabpanel" hidden>
+        <form id="recoverForm" autocomplete="on">
+          <h2>Recover Password</h2>
+
+          <label for="recoverPhone">Phone number with country code</label>
+          <input id="recoverPhone" name="phone" type="tel" inputmode="tel"
+                 autocomplete="tel" placeholder="+263771234567"
+                 pattern="^\+?[0-9]{8,20}$" maxlength="21" required>
+
+          <label for="recoverPin">4-digit recovery PIN</label>
+          <input id="recoverPin" name="recoveryPin" type="password"
+                 inputmode="numeric" autocomplete="off" minlength="4"
+                 maxlength="4" pattern="[0-9]{4}" required>
+
+          <label for="newPassword">New password</label>
+          <div class="password-field">
+            <input id="newPassword" name="newPassword" type="password"
+                   autocomplete="new-password" minlength="8"
+                   pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}" required>
+            <button class="password-toggle" type="button"
+                    data-password-toggle="newPassword"
+                    aria-label="Show password" aria-pressed="false">
+              Show
+            </button>
+          </div>
+          <small class="field-help">
+            At least 8 characters, including 1 uppercase letter and 1 number.
+          </small>
+
+          <button class="btn" type="submit">Reset Password</button>
+        </form>
+      </div>
+
+      <details class="policy">
+        <summary>Privacy and terms</summary>
+        <p>Use your own phone number and keep your password and recovery PIN private.
+          Email is optional. Never share a password or recovery PIN with anyone.</p>
+      </details>
+    </section>
+
+    <section id="account" class="account-section" hidden>
+      <section class="card">
+        <h2 id="accountInfo">Your account</h2>
+        <p class="balance-line">Available balance: <strong id="balance">$0.00</strong></p>
+
+        <div class="referral-card">
+          <h3>Your referral link</h3>
+          <label for="referralLink">Share this link</label>
+          <input id="referralLink" type="url" readonly>
+          <p>Your referral code: <strong id="referralCodeText">—</strong></p>
+          <button class="btn btn-secondary" id="copyReferral" type="button">
+            Copy referral link
+          </button>
+          <p class="field-help">Referral rewards are calculated from approved deposits.</p>
+        </div>
+
+        <button class="btn btn-dark" id="logout" type="button">Sign Out</button>
+      </section>
+
+      <section class="card">
+        <h2>Deposit</h2>
+        <p class="field-help">Minimum deposit: $5.00. Submit proof for staff review.</p>
+        <form id="depositForm">
+          <label for="depositAmount">Amount (USD)</label>
+          <input id="depositAmount" name="amount" type="number" min="5"
+                 step="0.01" inputmode="decimal" required>
+
+          <label for="depositMethod">Payment method</label>
+          <select id="depositMethod" name="method" required>
+            <option value="EcoCash">EcoCash</option>
+            <option value="Mukuru">Mukuru</option>
+            <option value="Binance">Binance</option>
+            <option value="SA eWallet">SA eWallet</option>
+            <option value="Cash Send">Cash Send</option>
+          </select>
+
+          <label for="depositReference">Transaction reference / proof reference</label>
+          <input id="depositReference" name="transactionReference"
+                 type="text" maxlength="120" required>
+
+          <button class="btn" type="submit">Submit Deposit Proof</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Withdraw</h2>
+        <p class="field-help">
+          Monday–Friday, 10:00–16:00 Africa/Harare time.
+          Minimum $2.50; 10% fee. An approved deposit is required first.
+        </p>
+        <form id="withdrawForm">
+          <label for="withdrawAmount">Amount (USD)</label>
+          <input id="withdrawAmount" name="amount" type="number" min="2.50"
+                 step="0.01" inputmode="decimal" required>
+
+          <label for="withdrawMethod">Payout method</label>
+          <select id="withdrawMethod" name="method" required>
+            <option value="EcoCash">EcoCash</option>
+            <option value="Mukuru">Mukuru</option>
+            <option value="Bank">Bank</option>
+            <option value="SA eWallet">SA eWallet</option>
+            <option value="Cash Send">Cash Send</option>
+          </select>
+
+          <button class="btn" type="submit">Request Withdrawal</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Welcome Business-Ad Tasks</h2>
+        <p class="field-help">
+          Six tasks only, $0.15 each ($0.90 total). Business adverts, not YouTube.
+          Watch for 15 seconds, confirm, then earn. Tasks are available Monday–Saturday;
+          Sunday is a rest day.
+        </p>
+        <div id="welcomeTasks" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Locked Tasks: LH1–LH10</h2>
+        <div id="lockedTasks" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Jobs</h2>
+        <p class="field-help">
+          Workers can submit a CV for free. Employers pay $5 to view worker contact
+          details. Phone numbers are not allowed in job adverts.
+        </p>
+
+        <form id="jobForm">
+          <h3>Post a job advert</h3>
+          <label for="jobTitle">Job title</label>
+          <input id="jobTitle" name="jobTitle" type="text" maxlength="120" required>
+
+          <label for="jobDesc">Job description</label>
+          <textarea id="jobDesc" name="jobDesc" rows="4" maxlength="3000" required></textarea>
+
+          <button class="btn" type="submit">Post Job Advert</button>
+        </form>
+
+        <div id="jobsList" aria-live="polite"></div>
+
+        <form id="cvForm">
+          <h3>Submit your CV — free</h3>
+          <label for="cvName">Full name</label>
+          <input id="cvName" name="cvName" type="text" maxlength="120" required>
+
+          <label for="cvPhone">Phone number with country code</label>
+          <input id="cvPhone" name="phone" type="tel" inputmode="tel"
+                 placeholder="+263771234567" pattern="^\+?[0-9]{8,20}$"
+                 maxlength="21" required>
+
+          <label for="cvSkills">Skills and experience</label>
+          <textarea id="cvSkills" name="cvSkills" rows="4" maxlength="3000" required></textarea>
+
+          <label for="cvFile">CV file</label>
+          <input id="cvFile" name="cvFile" type="file"
+                 accept=".pdf,.doc,.docx,application/pdf">
+
+          <button class="btn" type="submit">Submit CV</button>
+        </form>
+        <div id="cvList" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Investment plans</h2>
+        <p class="field-help">Investments are locked until the selected maturity date.</p>
+        <label for="invPlan">Plan duration</label>
+        <select id="invPlan">
+          <option value="7">7 days</option>
+          <option value="15">15 days</option>
+          <option value="30">30 days</option>
+          <option value="90">90 days</option>
+        </select>
+        <label for="invAmount">Investment amount (USD)</label>
+        <input id="invAmount" type="number" min="0.01" step="0.01"
+               inputmode="decimal">
+        <button class="btn" id="invBtn" type="button">Invest</button>
+        <div id="investmentList" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Wallet activity</h2>
+        <div id="walletActivity" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Contact — Verified Support Team</h2>
+        <p>Contact support directly using the verified support link.</p>
+        <a class="btn support-link" id="contactViljoen" href="#" target="_blank"
+           rel="noopener noreferrer">Contact Support</a>
+      </section>
+    </section>
+
+    <section id="staff" class="card" hidden>
+      <h2>Staff Dashboard</h2>
+      <button class="btn btn-secondary" id="loadRequests" type="button">
+        Load Financial Requests
+      </button>
+      <div id="requests" aria-live="polite"></div>
+    </section>
+
+    <section id="ownerTools" class="card" hidden>
+      <h2>Owner Tools</h2>
+
+      <form id="staffForm">
+        <h3>Create Agent or Admin</h3>
+        <label for="staffName">Full name</label>
+        <input id="staffName" name="name" type="text" maxlength="120" required>
+
+        <label for="staffPhone">Phone number with country code</label>
+        <input id="staffPhone" name="phone" type="tel" inputmode="tel"
+               placeholder="+263771234567" pattern="^\+?[0-9]{8,20}$"
+               maxlength="21" required>
+
+        <label for="staffEmail">Email <span class="optional">(optional)</span></label>
+        <input id="staffEmail" name="email" type="email" maxlength="254">
+
+        <label for="staffPassword">Temporary password</label>
+        <input id="staffPassword" name="password" type="password"
+               minlength="8" pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}" required>
+
+        <label for="staffRole">Role</label>
+        <select id="staffRole" name="role" required>
+          <option value="agent">Agent</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <button class="btn" type="submit">Create Staff Account</button>
+      </form>
+
+      <h3>Staff accounts</h3>
+      <button class="btn btn-secondary" id="loadStaff" type="button">Load Staff</button>
+      <div id="staffUsers" aria-live="polite"></div>
+
+      <h3>Blocked accounts</h3>
+      <button class="btn btn-secondary" id="loadBlocked" type="button">
+        Load Blocked Accounts
+      </button>
+      <div id="blockedUsers" aria-live="polite"></div>
+
+      <form id="unlockForm">
+        <h3>Unlock account</h3>
+        <label for="unlockUserId">User ID</label>
+        <input id="unlockUserId" name="userId" type="number" min="1" required>
+        <label for="unlockSecretCode">Owner unlock code</label>
+        <input id="unlockSecretCode" name="secretCode" type="password" required>
+        <button class="btn" type="submit">Unlock Account</button>
+      </form>
+
+      <form id="deleteForm">
+        <h3>Delete account</h3>
+        <label for="deleteUserId">User ID</label>
+        <input id="deleteUserId" name="userId" type="number" min="1" required>
+        <button class="btn btn-danger" type="submit">Delete Account</button>
+      </form>
+
+      <form id="resetForm">
+        <h3>Reset account</h3>
+        <label for="resetUserId">User ID</label>
+        <input id="resetUserId" name="userId" type="number" min="1" required>
+        <button class="btn btn-secondary" type="submit">Reset Account</button>
+      </form>
+
+      <h3>Audit log</h3>
+      <button class="btn btn-secondary" id="loadAudit" type="button">Load Audit Log</button>
+      <pre id="audit" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="noscript-message">Please enable JavaScript to use Loving Hands.</p>
+  </noscript>
+</body>
+            </html>
