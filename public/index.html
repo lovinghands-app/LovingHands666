@@ -1,1 +1,12 @@
-<script>try{var a=document.querySelectorAll('#app > div');for(var i=0;i<a.length;i++){if(a[i].id!=='splash'&&a[i].id!=='role')a[i].style.display='none';}}catch(e){}</script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  try{
+    var a = document.querySelectorAll('#app > div');
+    for(var i=0;i<a.length;i++){
+      if(a[i].id !== 'splash'){
+        a[i].classList.add('hidden');
+      }
+    }
+  }catch(e){}
+});
+</script>
