@@ -1,49 +1,283 @@
-*{box-sizing:border-box}
-:root{color-scheme:light;--green:#168447;--green-dark:#106b38;--green-pale:#eff8f2;--gold:#c69a2b;--ink:#214331;--line:#cfe4d5}
-html,body{min-height:100%;margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-body{line-height:1.45}
-.top{max-width:560px;margin:0 auto;padding:14px;background:#fff;color:var(--ink)}
-.lux{padding:16px;margin-bottom:14px;border:1px solid var(--line);border-radius:16px;background:var(--green);color:#fff;text-align:center}
-#brand{display:inline-block;color:#fff;font-size:21px;cursor:pointer}
-.lux p{margin:6px 0 0;color:#fff;font-size:13px}
-.lux::after{content:"Prudent Sithole · Loving Hands Staffing & Business Solutions";display:block;margin-top:8px;color:#fff;font-size:12px}
-.card{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(22,132,71,.06)}
-.card h1,.card h2,.card h3{color:var(--green-dark);margin-top:0}
-.card h2{font-size:18px}
-input,select{width:100%;margin:8px 0;padding:13px;border:1px solid #a9cfb4;border-radius:10px;background:#fff;color:var(--ink);font-size:15px}
-input:focus,select:focus{outline:2px solid var(--green);outline-offset:1px}
-.btn{width:100%;margin:8px 0;padding:13px;border:0;border-radius:10px;background:var(--green);color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
-.btn:hover{background:var(--green-dark)}
-.btn-gold{background:var(--gold);color:#fff}
-.btn-grey,.tabBtn{background:var(--green-pale);color:var(--green-dark)}
-.btn-dark,.btn-red{background:var(--green-dark);color:#fff}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabBtn{flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;font-weight:bold;cursor:pointer}
-.tabBtn.active{background:var(--green);color:#fff}
-.small{font-size:13px;line-height:1.5}
-.center{text-align:center}
-.ok{color:var(--green-dark)}
-.policyBox{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--green-pale);font-size:13px;line-height:1.5}
-.trustCard{border-color:var(--gold)}
-.taskRow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.taskRow b{font-size:14px}
-pre{overflow:auto;color:var(--ink)}
-.skipLink{position:absolute;left:-9999px}
-.skipLink:focus{left:10px;top:10px;z-index:10;padding:10px;background:#fff;color:var(--green-dark)}
-/* White and green splash using the repository's exact public/logo.jpg asset. */
-.splashWrap{position:fixed;inset:0;z-index:20;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:#fff;color:var(--green-dark);text-align:center}
-.splashLogo{width:min(220px,62vw)!important;height:min(220px,62vw)!important;display:block;flex:none;border:0!important;border-radius:0!important;background-color:#fff!important;background-image:url('/logo.jpg')!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important}
-.logoInner{display:none!important}
-.splashLoadingBold{color:var(--green-dark);font-size:22px;font-weight:800}
-.splashLoadingBold::after{content:"Loading your saved account...";display:block;margin-top:8px;font-size:15px;font-weight:400}
-.splashNum{color:var(--green);font-size:30px!important;font-weight:800;line-height:1}
-.splashDots{color:var(--green);font-size:16px;letter-spacing:6px}
-.splashTag{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:1px}
-.splashTag{font-size:0}
-.splashTag::after{content:"CARE - OPPORTUNITY - GROWTH";font-size:13px}
-/* Make the first view land directly on the login form with the requested greeting. */
-#auth>h1{font-size:0}
-#auth>h1::after{content:"Welcome Back";font-size:26px}
-#loginForm h2{font-size:0}
-#loginForm h2::after{content:"Welcome Back";font-size:18px}
-@media(max-width:420px){.top{padding:10px}.card{padding:13px}.lux{padding:14px}.splashLogo{width:min(190px,58vw)!important;height:min(190px,58vw)!important}}
+:root {
+  --white: #ffffff;
+  --green: #176b3a;
+  --dark-green: #174a2b;
+  --gold: #c9a646;
+  --light-green: #e7f1e9;
+  --border-green: #6b9b78;
+  --font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--white);
+  color: var(--dark-green);
+  font-family: var(--font-family);
+}
+
+body {
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--green);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+label,
+span {
+  color: inherit;
+}
+
+/* Splash screen */
+.splash,
+.splash-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: var(--white);
+  color: var(--dark-green);
+  text-align: center;
+}
+
+.splash-logo,
+.splash-screen .logo,
+.splash-screen img.logo {
+  display: block;
+  width: 280px;
+  max-width: 90vw;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Use the exact public/logo.jpg image in the HTML, for example:
+   <img class="splash-logo" src="/logo.jpg" alt="Loving Hands">
+   <img class="login-logo" src="/logo.jpg" alt="Loving Hands">
+*/
+.splash-loading,
+.loading-title {
+  margin: 0;
+  color: var(--dark-green);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.splash-message,
+.loading-message {
+  margin: 0;
+  color: var(--dark-green);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.splash-countdown,
+.countdown {
+  margin: 0;
+  color: var(--dark-green);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.loading-dots {
+  min-height: 1.25rem;
+  color: var(--green);
+  font-size: 1rem;
+  letter-spacing: 0.2rem;
+}
+
+.loading-dots::after {
+  content: "● ● ●";
+  color: var(--green);
+}
+
+.splash-tagline,
+.tagline {
+  margin: 4px 0 0;
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Login and other small logos */
+.login-logo,
+.login .logo,
+.login img.logo {
+  display: block;
+  width: 70px;
+  max-width: 70px;
+  height: auto;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+
+/* Forms */
+form {
+  width: 100%;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-green);
+  border-radius: 6px;
+  outline: none;
+  background: var(--white);
+  color: var(--dark-green);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #63806b;
+  opacity: 1;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px var(--light-green);
+}
+
+/* Buttons share the same height and full-width sizing as form fields. */
+button,
+.button,
+.btn,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  display: inline-flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--green);
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover,
+.btn:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+  background: var(--dark-green);
+  border-color: var(--dark-green);
+}
+
+button:focus-visible,
+.button:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+button:disabled,
+.button:disabled,
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* White cards with a thin green border and a small gold detail line. */
+.card,
+.panel,
+.form-card,
+.login-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid var(--border-green);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--dark-green);
+}
+
+.card::before,
+.panel::before,
+.form-card::before,
+.login-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--gold);
+  content: "";
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--dark-green);
+  font-weight: 700;
+}
+
+.field,
+.form-group {
+  margin-bottom: 16px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--light-green);
+}
+
+@media (max-width: 480px) {
+  .splash,
+  .splash-screen {
+    padding: 18px;
+  }
+
+  .splash-logo,
+  .splash-screen .logo,
+  .splash-screen img.logo {
+    width: 280px;
+  }
+
+  .card,
+  .panel,
+  .form-card,
+  .login-card {
+    padding: 16px;
+  }
+  }
