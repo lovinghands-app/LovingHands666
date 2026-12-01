@@ -1,75 +1,283 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Loving Hands</title><link rel="stylesheet" href="styles.css">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Loving Hands Staffing & Business Solutions</title>
 <style>
-/* LOGO NORMAL SIZE - NOT BIG */
-.splashLogo{width:150px!important;height:150px!important;max-width:150px!important;box-shadow:0 0 0 4px #EAF6F0,0 0 0 6px #F5D67A,0 10px 20px rgba(0,0,0,0.12)!important}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Impact,Arial Black,Arial,sans-serif}
+body{background:#0A0A2A;color:#fff;padding-bottom:100px;font-size:19px}
+button,input,select{font-family:inherit}
+.hidden{display:none!important}
+/* SPLASH - YOUR PHOTO STYLE BUT YOUR COLORS */
+#splash{position:fixed;inset:0;background:#0A0A2A;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#splash:before{content:"";position:absolute;top:-90px;left:-40px;right:-40px;height:180px;border:8px solid #D4AF5A;border-top:none;border-radius:0 0 50% 50%}
+#splash:after{content:"";position:absolute;bottom:-70px;left:-40px;right:-40px;height:160px;border:8px solid #D4AF5A;border-bottom:none;border-radius:50% 50% 0 0}
+.logoRow{display:flex;align-items:flex-end;gap:22px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.dot{width:92px;height:92px;background:#1A0A4A;border:5px solid #D4AF5A;border-radius:50%}
+.leaf{width:108px;height:160px;background:#1A0A4A;border:5px solid #D4AF5A;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;display:flex;align-items:center;justify-content:center;position:relative;top:-16px}
+.leaf span{color:#D4AF5A;font-size:78px;font-weight:900;transform:skewX(-8deg)}
+.splashTitle{margin-top:42px;font-size:52px;letter-spacing:2px;font-weight:900;color:#fff;text-align:center;line-height:1;text-shadow:0 0 18px #D4AF5A}
+.splashSub{margin-top:12px;letter-spacing:4px;font-size:17px;color:#D4AF5A;text-align:center;font-weight:900}
+/* HEADER */
+header{background:#0A0A2A;color:#fff;padding:18px 16px;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #D4AF5A}
+header b{font-size:26px;letter-spacing:1px}
+header small{display:block;font-size:14px;letter-spacing:2px;color:#D4AF5A}
+.profileBtn{width:52px;height:52px;border-radius:50%;background:#D4AF5A;color:#0A0A2A;border:none;font-weight:900;font-size:24px}
+.wrap{padding:16px}
+.card{background:#1A0A4A;border:2px solid #2A1A6A;border-radius:20px;padding:20px;margin-bottom:16px}
+.balance{font-size:44px;font-weight:900;color:#D4AF5A}
+.muted{color:#D8D8FF;font-size:18px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{background:#D4AF5A;color:#0A0A2A;border:none;border-radius:18px;padding:20px;text-align:left;min-height:110px}
+.tile:nth-child(2){background:#fff;color:#0A0A2A}
+.tile:nth-child(3){background:#fff;color:#0A0A2A}
+.tile:nth-child(4){background:#1A0A4A;color:#fff;border:2px solid #D4AF5A}
+.tile b{display:block;font-size:22px;margin-bottom:6px}
+.tile span{font-size:16px}
+.btn{width:100%;padding:18px;border:none;border-radius:14px;background:#D4AF5A;color:#0A0A2A;font-weight:900;font-size:20px;margin-top:12px}
+.btnLine{background:#fff;color:#0A0A2A;border:3px solid #D4AF5A}
+.btnDark{background:#0A0A2A;color:#fff;border:2px solid #D4AF5A}
+input,select{width:100%;padding:16px;border:3px solid #D4AF5A;border-radius:12px;margin-top:8px;font-size:19px;background:#fff;color:#0A0A2A;font-weight:700}
+label{font-size:18px;font-weight:900;margin-top:14px;display:block;color:#D4AF5A}
+h2{font-size:28px;margin-bottom:8px;color:#fff}
+h3{font-size:23px;margin:16px 0 8px;color:#D4AF5A}
+.job{display:flex;gap:14px;background:#fff;color:#0A0A2A;border-radius:16px;padding:16px;margin-bottom:12px;align-items:center}
+.jobImg{width:76px;height:76px;border-radius:14px;background:#0A0A2A;color:#D4AF5A;display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0}
+.job b{font-size:20px}
+.taskRow{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#0A0A2A;border-radius:14px;padding:16px;margin-bottom:10px;gap:10px}
+.badge{background:#0A0A2A;color:#D4AF5A;padding:8px 12px;border-radius:20px;font-size:16px;font-weight:900}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0A0A2A;display:flex;border-top:3px solid #D4AF5A;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:14px 2px;border:none;background:none;font-size:13px;color:#D8D8FF;font-weight:700}
+nav button.active{color:#D4AF5A;font-weight:900}
+nav button span{display:block;font-size:26px}
+.pill{display:inline-block;background:#D4AF5A;color:#0A0A2A;padding:8px 14px;border-radius:20px;font-size:17px;font-weight:900;margin-top:10px}
+.plan{border:3px solid #D4AF5A;border-radius:16px;padding:18px;margin-bottom:12px;background:#0A0A2A}
+.plan b{font-size:23px;color:#fff}
+.center{text-align:center}
+.bigLogo{width:110px;height:110px;background:#1A0A4A;border:4px solid #D4AF5A;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#D4AF5A;font-size:56px;margin:12px auto}
 </style>
-</head><body>
-<a class="skipLink" href="#auth">Skip to main content</a>
+</head>
+<body>
 
-<!-- SPLASH 4-3-2-1 -->
-<div id="splash" class="splashWrap">
-<img src="/logo.jpg" alt="Loving Hands Staffing and Business Solutions official green and gold logo" class="splashLogo">
-<div class="splashLoadingBold">Loading......</div>
-<div class="splashSubBold">Loading your saved account...</div>
-<div class="splashNum" id="count">4</div><div class="splashDots">● ● ●</div><div class="splashTag">CARE • OPPORTUNITY • GROWTH</div>
+<div id="splash">
+  <div class="logoRow"><div class="dot"></div><div class="leaf"><span>⚡</span></div><div class="dot"></div></div>
+  <div class="splashTitle">LOVING HANDS</div>
+  <div class="splashSub">STAFFING & BUSINESS SOLUTIONS</div>
 </div>
 
-<div id="app" class="top" style="display:none">
-<div class="lux"><b id="brand" style="cursor:pointer;font-size:17px">✨ Loving Hands Premium</b><p style="margin:6px 0;font-size:13px">Professional • Trusted • International — Tap logo 5 times for Staff</p></div>
-<p id="message" class="ok center"></p>
-
-<div id="auth" class="card">
-<h1>Welcome — Loving Hands</h1>
-<div class="tabs"><button type="button" data-tab="login">Sign In</button> <button type="button" data-tab="register">Sign Up</button> <button type="button" data-tab="recover">Forgot Password</button></div>
-<form id="loginForm"><h2>Sign In</h2><input name="phone" placeholder="Phone e.g. 0781936373" required><input name="password" type="password" placeholder="Password - min 12" required><button class="btn" type="submit">Sign In</button></form>
-<form id="registerForm" hidden><h2>Sign Up — Phone Only, No Email</h2><input name="name" placeholder="Full Name" required><input name="phone" placeholder="Phone" required><input name="password" type="password" placeholder="Password - min 12" required><input name="recoveryPin" placeholder="Create 4-Digit Recovery PIN" maxlength="4" required><input name="referralCode" placeholder="Referral CODE (auto-fills from link)"><button class="btn" type="submit">Create Account</button></form>
-<form id="recoverForm" hidden><h2>Forgot Password</h2><input name="phone" placeholder="Registered Phone" required><input name="recoveryPin" placeholder="4-Digit Recovery PIN" maxlength="4" required><input name="newPassword" type="password" placeholder="New Password - min 12" required><button class="btn" type="submit">Reset With PIN</button></form>
-<button class="btn btn-grey" type="button" onclick="document.getElementById('privacyBox').hidden=!document.getElementById('privacyBox').hidden">📄 Privacy Policy / Terms</button>
-<div id="privacyBox" hidden class="policyBox"><b>Privacy:</b> We only collect Name, Phone, Password, PIN. No email. Money chats to Agent Charity. Help chats to Mrs Viljoen.<br><br><b>Terms:</b> 18+. Deposits min $5 every day. Withdrawals Mon-Fri 10am-4pm, min $2.50, fee 10%. No withdraw without deposit. Tasks Mon-Sat, Sunday rest. Welcome 6 x $0.15. Referrals LH1 7% / LH2 3% / LH3 1% / L4 0% from deposits only. Fake proof or changing device time = blocked, Owner only can unblock.</div>
+<div id="authPage" class="wrap hidden" style="padding-top:28px">
+  <div class="center"><div class="bigLogo">⚡</div><h2 style="font-size:32px">WELCOME TO LOVING HANDS</h2><p class="muted">Jobs • Earn • Remit • Invest<br>PHONE ONLY. NO EMAIL NEEDED.</p></div>
+  <div class="card" style="margin-top:18px">
+    <label>FULL NAME</label><input id="regName" placeholder="e.g. Mary Moyo">
+    <label>PHONE NUMBER</label><input id="regPhone" placeholder="+263 77 123 4567">
+    <label>CREATE PASSWORD</label><input id="regPass" type="password" placeholder="Create password">
+    <label>REFERRAL CODE (OPTIONAL)</label><input id="regRef" placeholder="Enter code if someone invited you">
+    <button class="btn" onclick="register()">CREATE ACCOUNT</button>
+    <button class="btn btnLine" onclick="showLogin()">I ALREADY HAVE ACCOUNT - LOGIN</button>
+    <p class="muted center" style="margin-top:12px">Tasks Mon - Sat. Sunday is rest day.</p>
+  </div>
+  <div id="loginBox" class="card hidden">
+    <h3>LOGIN</h3>
+    <label>PHONE NUMBER</label><input id="logPhone" placeholder="+263...">
+    <label>PASSWORD</label><input id="logPass" type="password" placeholder="Password">
+    <button class="btn" onclick="login()">LOGIN</button>
+  </div>
 </div>
 
-<div id="account" hidden class="card">
-<h2 id="accountInfo">Account</h2>
-<p>Your Real Balance: <b id="balance">$0.00</b> <button class="btn btn-grey" id="refreshWallet" type="button" style="width:auto;display:inline-block;padding:8px 14px">Refresh</button></p>
-<div class="card trustCard"><h2>Your Referral LINK — AUTO</h2><input id="referralLink" readonly aria-label="Referral link"><p>Your Code: <b id="referralCodeText">-</b></p><button class="btn" id="copyReferral" type="button">📋 Copy My Link</button></div>
-<form id="depositForm"><h2>Deposit — Min $5, Every Day</h2><input name="amount" type="number" placeholder="Amount - Min $5" required><select name="method"><option>EcoCash</option><option>Mukuru</option><option> 【entity-Binance¦canonical_name=Binance】</option><option>SA eWallet</option><option>Cash Send</option></select><input name="transactionId" placeholder="Transaction ID"><button class="btn" type="submit">Submit Deposit Proof</button></form>
-<form id="withdrawForm"><h2>Withdraw — Mon-Fri 10am-4pm, Min $2.50, Fee 10%</h2><input name="amount" type="number" placeholder="Amount - Min $2.50" required><select name="method"><option>EcoCash</option><option>Mukuru</option><option>Bank</option><option>SA eWallet</option></select><button class="btn btn-gold" type="submit">Request Withdrawal</button></form>
-<div class="card"><h2>Tasks — Business Ads Only, NOT YouTube</h2><p class="small">Welcome Tasks: 6 ONLY x $0.15 = $0.90. Tasks Mon-Sat, Sunday rest. Watch 30s → Confirm → Earn.</p><p>Jobs • Investment 7/15/30/90 Days • Advertise From $2 • Wallet Send Money & Airtime — ask Staff for full menu.</p></div>
-<div class="card trustCard"><h2>About Loving Hands</h2><p class="small">Jobs, Tasks, Send Money, Airtime, Advertise, Investment. Deposits every day. Withdrawals Mon-Fri 10am-4pm. Tasks Mon-Sat, Sunday rest.</p><h2>Contact — Real People Only</h2><p class="small"><b>💰 Money / Proof:</b> Agent Charity Chavhundura — +263 783 959 299<br><b>💬 Help / Jobs:</b> Mrs Viljoen — +27 83 231 2225</p></div>
-<button class="btn btn-dark" id="logout" type="button">Logout — Your Money Stays Saved</button>
+<div id="appPage" class="hidden">
+<header>
+  <div><b>LOVING HANDS</b><small>STAFFING & BUSINESS SOLUTIONS</small></div>
+  <button class="profileBtn" id="profileBtn" onclick="tapProfile()">👤</button>
+</header>
+
+<div class="wrap">
+  <div id="tab-home">
+    <div class="card">
+      <span class="muted">TOTAL BALANCE</span>
+      <div class="balance">$<span id="bal">0.00</span></div>
+      <span class="pill">LEVEL: <span id="lvl">LH1</span> • TASKS TODAY: <span id="taskCount">0</span>/6</span>
+      <p class="muted" style="margin-top:10px">WELCOME TASKS: 6 FREE TASKS. Watch business ads fully until View turns green. Tasks Mon - Sat.</p>
+    </div>
+    <div class="grid">
+      <button class="tile" onclick="go('jobs')"><b>💼 JOBS</b><span>International jobs</span></button>
+      <button class="tile" onclick="go('earn')"><b>▶ EARN / ADS</b><span>Watch & Earn</span></button>
+      <button class="tile" onclick="go('deposit')"><b>💰 DEPOSIT</b><span>Min $5 • Daily</span></button>
+      <button class="tile" onclick="go('wallet')"><b>👛 WALLET</b><span>Withdraw Mon-Fri 10am-4pm</span></button>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>FEATURED JOBS - REAL WORK, REAL PAY</h3>
+      <div class="job"><div class="jobImg">🏨</div><div><b>Hotel Housekeeping - Dubai</b><div style="font-size:17px;color:#444">$650 / month • Full Time</div></div></div>
+      <div class="job"><div class="jobImg">🧑‍🍳</div><div><b>Chef Assistant - Cape Town</b><div style="font-size:17px;color:#444">$520 / month • Full Time</div></div></div>
+      <div class="job"><div class="jobImg">🧹</div><div><b>Cleaning - Harare / Bulawayo</b><div style="font-size:17px;color:#444">$280 / month • Local</div></div></div>
+      <button class="btn btnLine" onclick="go('jobs')">VIEW ALL JOBS</button>
+    </div>
+    <div class="card">
+      <h3>REFER & EARN - 3 LEVELS ONLY</h3>
+      <p class="muted">Earn from deposits only. No deposit = no withdrawal.<br><b style="color:#D4AF5A;font-size:21px">LH1: 7% &nbsp; LH2: 3% &nbsp; LH3: 1%</b><br>Example: Your referral deposits $100, you get $7.00</p>
+      <div style="background:#0A0A2A;padding:14px;border-radius:12px;margin-top:12px;border:2px solid #D4AF5A"><b style="font-size:20px">YOUR REFERRAL CODE:</b> <span id="myCode" style="color:#D4AF5A;font-size:22px">LH-0000</span><br><span class="muted">Share your CODE, not a link. Friend enters it at sign-up.</span></div>
+      <button class="btn" onclick="copyCode()">COPY MY CODE</button>
+    </div>
+  </div>
+
+  <div id="tab-jobs" class="hidden">
+    <h2>INTERNATIONAL JOBS</h2><p class="muted">Amounts in local currency where available. $2 connection fee for client contact. $3 for CV drafting.</p>
+    <div style="margin-top:14px">
+      <div class="job"><div class="jobImg">🏗️</div><div><b>Construction Worker - Qatar</b><div style="font-size:17px;color:#444">$700 / month • Accommodation included</div></div></div>
+      <div class="job"><div class="jobImg">👩‍⚕️</div><div><b>Caregiver - UK</b><div style="font-size:17px;color:#444">£1,450 / month • Experience needed</div></div></div>
+      <div class="job"><div class="jobImg">🚚</div><div><b>Driver - Botswana</b><div style="font-size:17px;color:#444">P8,500 / month</div></div></div>
+      <div class="job"><div class="jobImg">🧒</div><div><b>Domestic Worker - South Africa</b><div style="font-size:17px;color:#444">R6,500 / month</div></div></div>
+    </div>
+    <button class="btn" onclick="alert('To apply, contact Support Team. Connection fee $2 applies for client contact.')">APPLY FOR JOB - $2 CONNECTION</button>
+    <button class="btn btnLine" onclick="alert('CV Drafting $3 - Send your details to Support Team.')">GET CV DRAFTED - $3</button>
+  </div>
+
+  <div id="tab-earn" class="hidden">
+    <h2>WATCH & EARN</h2><p class="muted">6 Welcome Tasks. Each task = view business ad fully. Do not skip. Tasks Mon - Sat, Sunday rest.</p>
+    <div id="tasksList" style="margin-top:14px"></div>
+    <h3>INVESTMENT PLANS</h3>
+    <div class="plan"><b>7 DAYS PLAN</b><div class="muted">Short term • Normal profit • Min $10</div><button class="btn" onclick="invest('7 Days')">INVEST - 7 DAYS</button></div>
+    <div class="plan"><b>15 DAYS PLAN</b><div class="muted">Normal profit • Min $20</div><button class="btn" onclick="invest('15 Days')">INVEST - 15 DAYS</button></div>
+    <div class="plan"><b>30 DAYS PLAN</b><div class="muted">Normal profit • Min $30</div><button class="btn" onclick="invest('30 Days')">INVEST - 30 DAYS</button></div>
+    <div class="plan"><b>90 DAYS PLAN</b><div class="muted">Long term • Normal profit • Min $50</div><button class="btn" onclick="invest('90 Days')">INVEST - 90 DAYS</button></div>
+  </div>
+
+  <div id="tab-deposit" class="hidden">
+    <h2>DEPOSIT</h2><p class="muted">Minimum $5. Deposits every day, every hour. Agent checks proof, Owner gives final approval.</p>
+    <div class="card" style="margin-top:14px">
+      <label>AMOUNT ($)</label><input id="depAmt" type="number" placeholder="e.g. 10">
+      <label>PAYMENT METHOD</label><select id="depMethod"><option>EcoCash - Zimbabwe</option><option>Mukuru</option><option>【entity-Binance¦canonical_name=Binance】</option><option>SA eWallet / Cash Send</option></select>
+      <label>PROOF OF PAYMENT REFERENCE</label><input id="depRef" placeholder="Enter transaction code / reference">
+      <button class="btn" onclick="submitDeposit()">SUBMIT DEPOSIT FOR APPROVAL</button>
+      <p class="muted" style="margin-top:12px">EcoCash: Send to Agent Charity Chavhundura<br>SA eWallet / Cash Send: Send to Mrs Viljoen<br>Keep your proof safe until approved.</p>
+    </div>
+  </div>
+
+  <div id="tab-wallet" class="hidden">
+    <h2>WALLET & WITHDRAW</h2>
+    <div class="card"><span class="muted">AVAILABLE BALANCE</span><div class="balance">$<span class="bal2">0.00</span></div><p class="muted">Withdrawals: Mon - Fri, 10am - 4pm only. Min withdrawal $3. 10% withdrawal fee. No withdrawal without prior deposit.</p></div>
+    <div class="card">
+      <label>WITHDRAW AMOUNT ($)</label><input id="wdAmt" type="number" placeholder="Min $3">
+      <label>WITHDRAW TO</label><select id="wdMethod"><option>EcoCash</option><option>Mukuru</option><option>【entity-Binance¦canonical_name=Binance】</option><option>SA eWallet</option></select>
+      <label>YOUR NUMBER / WALLET</label><input id="wdNum" placeholder="+263...">
+      <button class="btn" onclick="withdraw()">REQUEST WITHDRAWAL</button>
+    </div>
+  </div>
+
+  <div id="tab-remit" class="hidden">
+    <h2>REMIT / SEND MONEY</h2><p class="muted">International remittance. Diaspora to Zimbabwe and Zimbabwe to diaspora.</p>
+    <div class="card" style="margin-top:14px">
+      <label>FROM COUNTRY</label><input placeholder="e.g. South Africa">
+      <label>TO COUNTRY</label><input placeholder="e.g. Zimbabwe">
+      <label>AMOUNT</label><input type="number" placeholder="Amount">
+      <label>RECEIVER NAME + NUMBER</label><input placeholder="Receiver details">
+      <button class="btn" onclick="alert('Remit request received. Support Team will contact you with rate and pickup details.')">SEND REMIT REQUEST</button>
+    </div>
+  </div>
+
+  <div id="tab-refer" class="hidden">
+    <h2>REFER & EARN</h2>
+    <div class="card"><b style="font-size:22px">YOUR CODE: <span id="myCode2" style="color:#D4AF5A">LH-0000</span></b><p class="muted" style="margin-top:8px">LH1 = 7% &nbsp; LH2 = 3% &nbsp; LH3 = 1%<br>Paid from deposits only. Referrals must deposit before you earn.</p>
+    <button class="btn" onclick="copyCode()">COPY CODE</button></div>
+    <div class="card"><h3>HOW IT WORKS</h3><p class="muted">1. Share your code<br>2. Friend registers with your code<br>3. Friend deposits<br>4. You earn 7% / 3% / 1% by level</p></div>
+  </div>
+
+  <div id="tab-support" class="hidden">
+    <h2>SUPPORT</h2>
+    <div class="card"><b style="font-size:22px">LOVING HANDS SUPPORT TEAM</b><p class="muted">App-related chats: Mrs Viljoen<br>Money / Proof of Payment chats: Agent Charity Chavhundura</p>
+    <button class="btn" onclick="alert('Opening WhatsApp to Support Team...')">CHAT SUPPORT TEAM</button>
+    <button class="btn btnLine" onclick="alert('Opening WhatsApp to Agent for deposit proof...')">CHAT AGENT - DEPOSITS</button></div>
+    <div class="card"><h3>POST A JOB / ADVERTISE</h3><p class="muted">Businesses: Post a job or advertise your business on Watch & Earn.</p><button class="btn" onclick="alert('Post a Job request sent. Support will contact you.')">POST A JOB</button></div>
+  </div>
+
+</div>
 </div>
 
-<div id="staff" hidden class="card"><h2>Staff Dashboard</h2><button class="btn" id="loadRequests" type="button">Load Deposit / Withdraw Requests</button><div id="requests"></div></div>
-<div id="ownerTools" hidden class="card"><h2>👑 Owner Tools — Owner Only</h2>
-<form id="staffForm"><h3>Create Agent / Admin</h3><input name="name" placeholder="Staff Full Name" required><input name="phone" placeholder="Staff Phone" required><input name="password" type="password" placeholder="Staff Password - min 12" required><select name="role"><option value="agent">Agent</option><option value="admin">Admin</option></select><button class="btn" type="submit">Create Staff Account</button></form>
-<button class="btn btn-grey" id="loadStaff" type="button">Load Staff Users</button><div id="staffUsers"></div>
-<button class="btn btn-grey" id="loadBlocked" type="button">Load Blocked Users</button><div id="blockedUsers"></div>
-<form id="unlockForm"><h3>Unblock — Owner Secret Code Only</h3><input name="userId" placeholder="User ID to Unblock" required><input name="secretCode" type="password" placeholder="Owner Secret Code" required><button class="btn btn-dark" type="submit">Unblock User</button></form>
-<form id="deleteForm"><h3>Delete User — Owner Only</h3><input name="userId" placeholder="User ID to Delete" required><button class="btn btn-red" type="submit">Delete User Forever</button></form>
-<form id="resetForm"><h3>Reset User — Owner Only</h3><input name="userId" placeholder="User ID to Reset" required><button class="btn btn-grey" type="submit">Reset User</button></form>
-<button class="btn btn-grey" id="loadAudit" type="button">Load Audit Log</button><pre id="audit" style="white-space:pre-wrap;font-size:12px"></pre>
-</div>
-</div>
+<nav id="bottomNav" class="hidden">
+  <button class="active" onclick="go('home',this)"><span>🏠</span>HOME</button>
+  <button onclick="go('jobs',this)"><span>💼</span>JOBS</button>
+  <button onclick="go('earn',this)"><span>▶</span>EARN</button>
+  <button onclick="go('deposit',this)"><span>💰</span>DEPOSIT</button>
+  <button onclick="go('wallet',this)"><span>👛</span>WALLET</button>
+  <button onclick="go('remit',this)"><span>🌍</span>REMIT</button>
+  <button onclick="go('refer',this)"><span>👥</span>REFER</button>
+  <button onclick="go('support',this)"><span>💬</span>SUPPORT</button>
+</nav>
 
-<script src="app.js"></script>
 <script>
-// SPLASH FIX - runs LAST, after app.js, so nothing can stop it. Counts 4-3-2-1.
-window.addEventListener('load', function(){
-  var c = document.getElementById('count');
-  var s = document.getElementById('splash');
-  var app = document.getElementById('app');
-  if(!c || !s || !app) return;
-  var n = 4;
-  c.textContent = '4';
-  function tick(){
-    n--;
-    if(n > 0){ c.textContent = String(n); setTimeout(tick, 1000); }
-    else { s.style.display = 'none'; app.style.display = 'block'; }
-  }
-  setTimeout(tick, 1000);
-  s.addEventListener('click', function(){ s.style.display='none'; app.style.display='block'; });
-});
+let user=null, balance=0, tasksDone=0, profileTaps=0;
+const ads=[
+ {t:"Loving Hands Cleaning - Harare",e:"$0.25",img:"🧹"},
+ {t:"Big Brothers Staffing - Jobs",e:"$0.25",img:"💼"},
+ {t:"Loving Hands Remit - Fast & Safe",e:"$0.25",img:"🌍"},
+ {t:"Loving Hands CV Services",e:"$0.25",img:"📄"},
+ {t:"Loving Hands Business Ads",e:"$0.25",img:"📢"},
+ {t:"Loving Hands Investment",e:"$0.25",img:"📈"},
+];
+function renderTasks(){
+  let h="";
+  ads.forEach((a,i)=>{
+    let done=i<tasksDone;
+    h+=`<div class="taskRow"><div><b style="font-size:20px">${a.img} ${a.t}</b><div style="font-size:16px;color:#444">Earn ${a.e} • View fully</div></div>${done?'<span class="badge">✓ DONE</span>':'<button class="btn" style="width:auto;margin:0;padding:14px 18px;font-size:18px" onclick="doTask('+i+')">VIEW</button>'}</div>`;
+  });
+  document.getElementById('tasksList').innerHTML=h;
+  document.getElementById('taskCount').innerText=tasksDone;
+}
+function doTask(i){
+  if(i!==tasksDone){alert('Please complete tasks in order.');return;}
+  if(new Date().getDay()===0){alert('Sunday is rest day. Tasks resume Monday.');return;}
+  alert('Watching ad... Please wait 5 seconds. Do not skip.');
+  setTimeout(()=>{ tasksDone++; balance+=0.25; updateBal(); renderTasks(); alert('Task complete! +$0.25 added.'); },5000);
+}
+function updateBal(){ document.getElementById('bal').innerText=balance.toFixed(2); document.querySelectorAll('.bal2').forEach(e=>e.innerText=balance.toFixed(2)); }
+function go(tab,el){
+  ['home','jobs','earn','deposit','wallet','remit','refer','support'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
+  document.getElementById('tab-'+tab).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
+}
+function showLogin(){ document.getElementById('loginBox').classList.remove('hidden'); }
+function register(){
+  let n=document.getElementById('regName').value.trim(), p=document.getElementById('regPhone').value.trim(), pw=document.getElementById('regPass').value.trim();
+  if(!n||!p||!pw){alert('Please fill Name, Phone and Password. Email NOT needed.');return;}
+  if(!p.startsWith('+')){alert('Use international format e.g. +263 77 123 4567');return;}
+  user={name:n,phone:p,code:'LH-'+Math.floor(1000+Math.random()*9000)};
+  document.getElementById('myCode').innerText=user.code; document.getElementById('myCode2').innerText=user.code;
+  enterApp();
+}
+function login(){
+  let p=document.getElementById('logPhone').value.trim(), pw=document.getElementById('logPass').value.trim();
+  if(!p||!pw){alert('Enter phone and password');return;}
+  user={name:'Welcome Back',phone:p,code:'LH-'+Math.floor(1000+Math.random()*9000)};
+  document.getElementById('myCode').innerText=user.code; document.getElementById('myCode2').innerText=user.code;
+  enterApp();
+}
+function enterApp(){ document.getElementById('authPage').classList.add('hidden'); document.getElementById('appPage').classList.remove('hidden'); document.getElementById('bottomNav').classList.remove('hidden'); renderTasks(); updateBal(); }
+function copyCode(){ if(user) { navigator.clipboard?.writeText(user.code); alert('Code copied: '+user.code); } }
+function submitDeposit(){
+  let a=document.getElementById('depAmt').value, r=document.getElementById('depRef').value;
+  if(!a||Number(a)<5){alert('Minimum deposit is $5');return;}
+  if(!r){alert('Enter proof reference');return;}
+  alert('Deposit submitted. Agent will check proof, Owner will approve.');
+}
+function withdraw(){
+  let a=Number(document.getElementById('wdAmt').value);
+  let d=new Date(), day=d.getDay(), hr=d.getHours();
+  if(day===0||day===6){alert('Withdrawals Mon-Fri only.');return;}
+  if(hr<10||hr>=16){alert('Withdrawals 10am - 4pm only.');return;}
+  if(!a||a<3){alert('Minimum withdrawal $3');return;}
+  if(a>balance){alert('Insufficient balance.');return;}
+  alert('Withdrawal request sent. 10% fee applies.');
+}
+function invest(plan){ alert(plan+' selected. Send deposit first, then contact Support to activate your investment.'); }
+function tapProfile(){
+  profileTaps++;
+  if(profileTaps>=5){ profileTaps=0; alert('Staff Login - Enter staff credentials on next screen. This area is hidden from regular users.'); }
+}
+setTimeout(()=>{ document.getElementById('splash').style.display='none'; document.getElementById('authPage').classList.remove('hidden'); },4000);
+renderTasks();
 </script>
-</body></html>
+</body>
+</html>
