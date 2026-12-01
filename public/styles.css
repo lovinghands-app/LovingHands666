@@ -1,15 +1,5 @@
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b0b2a;color:#fff}
-#splash{position:fixed;inset:0;z-index:9999;background:#f6eef6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-.splash-rings{position:relative;width:220px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring{position:absolute;border:2px solid #1a7a3a;border-radius:50%;animation:pulse 1s infinite}
-.ring1{width:220px;height:220px;opacity:.9}.ring2{width:190px;height:190px;opacity:.6}.ring3{width:160px;height:160px;opacity:.4}
-@keyframes pulse{0%{transform:scale(.96);opacity:.9}50%{transform:scale(1.04);opacity:.5}100%{transform:scale(.96);opacity:.9}}
-.splash-logo{width:130px;height:130px;object-fit:contain;border-radius:50%;background:#fff}
-.splash-name{font-weight:800;color:#1a7a3a;letter-spacing:1px;margin-top:6px;font-size:15px}
-.splash-sub{font-size:8px;color:#1a7a3a;letter-spacing:1px}
-.splash-loading{color:#111;font-weight:700;font-size:20px;margin:22px 0 2px}
-.splash-saved{color:#555;font-size:13px;margin:0}
-#splashCount{font-size:44px;font-weight:800;color:#2e6b4a;margin:8px 0 0;line-height:1}
-.splash-dots{color:#2e6b4a;font-size:22px;letter-spacing:6px}
-.splash-motto{color:#8a7a3a;font-size:11px;letter-spacing:2px;font-weight:700;margin-top:10px}
-main{max-width:520px;margin:0 auto;padding:16px}header{display:flex;align-items:center;gap:10px;background:#1a0b2e;border:1px solid #d4af37;border-radius:14px;padding:12px}header span{color:#d4af37;font-size:12px}h1,h2{color:#d4af37}.panel{background:#1a0b2e;border:1px solid #d4af37;border-radius:14px;padding:16px;margin:14px 0}label{display:block;margin:10px 0;color:#fff}input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #d4af37;background:#fff;color:#111;font-size:16px;margin-top:5px}button{background:#d4af37;color:#0b0b2a;border:0;padding:12px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin:6px 4px 6px 0}.tabs button{background:#2a1450;color:#fff}#message{display:none;background:#fff;color:#111;padding:10px;border-radius:10px;margin:12px 0}#message.show{display:block}#message.error{background:#ffe1e1}footer{color:#ccc;text-align:center;padding:10px}
+.hidden{display:none!important}
+body{margin:0;font-family:system-ui,sans-serif;background:#FFFBEB;color:#111827}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px}
+.btn{background:#065F46;color:#fff;border:0;border-radius:999px;padding:13px;width:100%;font-weight:800}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin:6px 0}
