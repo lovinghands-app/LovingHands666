@@ -5,34 +5,190 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>LOVING HANDS - Staffing & Business Solutions</title>
 <link rel="icon" href="logo.jpg">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
-<div id="splash" style="text-align:center;padding:40px 20px">
-  <div class="logo" style="border:none!important;box-shadow:none!important;background:none!important;padding:0!important;outline:none!important">
-    <img src="logo.jpg?v=3" onerror="this.onerror=null;this.src='logo.png'" alt="Loving Hands" style="width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto">
+
+<!-- SPLASH WITH COUNTING -->
+<div id="splash">
+  <div class="logo" style="border:none!important;box-shadow:none!important;background:none!important;padding:0!important">
+    <img src="logo.jpg?v=4" onerror="this.onerror=null;this.src='logo.png'" alt="Loving Hands" style="width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto">
   </div>
   <h1>LOVING <span>HANDS</span></h1>
   <p>STAFFING & BUSINESS SOLUTIONS</p>
   <p style="margin-top:20px;font-size:12px;color:#aaa">Professional - Trusted - Secure</p>
+  <div id="splashMsg" style="margin-top:20px;font-size:22px;font-weight:800">Welcome</div>
+  <div id="countNum" class="count">1</div>
+  <div class="load">Loading...</div>
+  <div class="bar"><div id="loadBar" class="fill"></div></div>
+  <p id="loadPct" style="font-size:12px;color:#888;margin-top:8px">1%</p>
 </div>
+
+<!-- APP -->
 <div id="app" class="hidden">
-<header><div class="brand" id="secretLogo"><div class="mini"><img src="logo.jpg?v=3" onerror="this.onerror=null;this.src='logo.png';this.onerror=function(){this.onerror=null;this.src='public/logo.jpg'}" alt="LH"></div><div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div></div><span class="badge" id="headerBadge">Welcome</span></header>
+<header>
+  <div class="brand" id="secretLogo">
+    <div class="mini"><img src="logo.jpg?v=4" onerror="this.onerror=null;this.src='logo.png'" alt="LH"></div>
+    <div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div>
+  </div>
+  <span class="badge" id="headerBadge">Welcome</span>
+</header>
+
+<!-- AUTH -->
 <div id="authScreen">
-<div class="card" style="text-align:center"><h2>Welcome Back</h2><p class="sub">Phone + Password. Email optional. No OTP.</p>
-<div class="label" style="text-align:left">Full Name</div><input id="fullName" type="text" placeholder="Your full name" autocomplete="name">
-<div class="label" style="text-align:left">Phone WITH Country Code</div><input id="phone" type="tel" placeholder="+27798951613" autocomplete="tel">
-<div class="label" style="text-align:left">Email (Optional)</div><input id="emailOpt" type="email" placeholder="Optional" autocomplete="email">
-<div class="label" style="text-align:left">Password - Min 8, 1 Uppercase, 1 Number</div><div style="position:relative"><input id="password" type="password" placeholder="e.g. Loving123" autocomplete="current-password"><span onclick="toggleEye()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer">👁️</span></div>
-<div class="label" style="text-align:left">Referral Code (Optional)</div><input id="refInput" type="text" placeholder="e.g. LH1613-123">
-<button type="button" class="btn btn-green" onclick="login()" style="margin-top:10px">Sign In Securely</button><button type="button" class="btn btn-gold" onclick="register()" style="margin-top:10px">Create New Account</button>
-<p style="font-size:12px;color:#888;margin-top:12px">One Phone = One Account.</p><p id="authMsg" style="color:#c00;font-size:14px;font-weight:700"></p><p id="authOk" style="color:#0a7a42;font-size:14px;font-weight:700"></p></div>
-<div class="card"><h3>Why Loving Hands?</h3><div class="row"><span>✅ Verified Jobs</span><span>Daily</span></div><div class="row"><span>✅ Business Ads - Tasks</span><span>$0.15</span></div><div class="row"><span>✅ Referral - Up to 7%</span><span>Cash</span></div><div class="row"><span>✅ Verified Support - Mrs Viljoen</span><span>Direct</span></div></div>
-<div id="blockedScreen" class="card hidden" style="text-align:center;border:3px solid #c00"><h2 style="color:#c00">⛔ ACCOUNT BLOCKED</h2><p class="sub" id="blockedReason"></p><p style="font-size:13px;font-weight:700">Only OWNER can unlock.</p><button type="button" class="btn btn-outline" onclick="logout()">Back To Sign In</button></div>
+  <div class="card" style="text-align:center">
+    <h2>Welcome Back</h2>
+    <p class="sub">Phone + Password. Email optional. No OTP.</p>
+    <div class="label" style="text-align:left">Full Name</div>
+    <input id="fullName" type="text" placeholder="Your full name" autocomplete="name">
+    <div class="label" style="text-align:left">Phone WITH Country Code</div>
+    <input id="phone" type="tel" placeholder="+27798951613" autocomplete="tel">
+    <div class="label" style="text-align:left">Email (Optional)</div>
+    <input id="emailOpt" type="email" placeholder="Optional" autocomplete="email">
+    <div class="label" style="text-align:left">Password - Min 8, 1 Uppercase, 1 Number</div>
+    <div style="position:relative"><input id="password" type="password" placeholder="e.g. Loving123" autocomplete="current-password"><span onclick="toggleEye()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer">👁️</span></div>
+    <div class="label" style="text-align:left">Referral Code (Optional)</div>
+    <input id="refInput" type="text" placeholder="e.g. LH1613-123">
+    <button type="button" class="btn btn-green" onclick="login()" style="margin-top:10px">Sign In Securely</button>
+    <button type="button" class="btn btn-gold" onclick="register()" style="margin-top:10px">Create New Account</button>
+    <p style="font-size:12px;color:#888;margin-top:12px">One Phone = One Account.</p>
+    <p id="authMsg" style="color:#c00;font-size:14px;font-weight:700"></p>
+    <p id="authOk" style="color:#0a7a42;font-size:14px;font-weight:700"></p>
+  </div>
+  <div class="card"><h3>Why Loving Hands?</h3>
+    <div class="row"><span>✅ Verified Jobs</span><span>Daily</span></div>
+    <div class="row"><span>✅ Business Ads - Tasks</span><span>$0.15</span></div>
+    <div class="row"><span>✅ Referral - Up to 7%</span><span>Cash</span></div>
+    <div class="row"><span>✅ Verified Support - Mrs Viljoen</span><span>Direct</span></div>
+  </div>
+  <div id="blockedScreen" class="card hidden" style="text-align:center;border:3px solid #c00"><h2 style="color:#c00">⛔ ACCOUNT BLOCKED</h2><p class="sub" id="blockedReason"></p><p style="font-size:13px;font-weight:700">Only OWNER can unlock.</p><button type="button" class="btn btn-outline" onclick="logout()">Back To Sign In</button></div>
 </div>
+
+<!-- ACCOUNT -->
 <div id="accountScreen" class="hidden">
-<div class="topnav"><button class="active" onclick="showTab('home',this)">Home</button><button onclick="showTab('tasks',this)">Tasks</button><button onclick="showTab('jobs',this)">Jobs</button><button onclick="showTab('money',this)">Money</button><button onclick="showTab('invest',this)">Invest</button><button onclick="showTab('services',this)">Services</button><button onclick="showTab('history',this)">History</button><button onclick="showTab('chat',this)">Support 💬</button><button onclick="showTab('account',this)">My Account</button><button onclick="showTab('refer',this)">Refer</button></div>
-<div id="tab-home"><div class="card"><h2 id="helloName">Hello</h2><div class="grid"><div class="stat"><b id="bal">$0.00</b><span>Balance</span></div><div class="stat"><b id="refs">0</b><span>Referrals</span></div><div class="stat"><b id="depStat">$0.00</b><span>Deposit Total</span></div><div class="stat"><b id="invStat">$0.00</b><span>Invested</span></div></div><div style="text-align:center;background:#FFF3CD;border:1px solid #d4af37;padding:8px;border-radius:10px;font-size:13px;font-weight:700">Welcome: <span id="welcomeEarned">$0.00 / $0.90</span> | Task Earned: <span id="taskEarned">$0.00</span></div><div style="text-align:center;margin-top:8px;font-size:13px">Deposit: <b id="depositPill">$0.00 / $5.00</b></div><p style="font-size:11px;color:#888;text-align:center">eWallet to Mr Viljoen | EcoCash to Charity</p></div><div class="card"><h3>Your Account</h3><div class="row"><span>Name</span><b id="accName">-</b></div><div class="row"><span>Phone</span><b id="accPhone">-</b></div><div class="row"><span>Member Since</span><b id="accDate">-</b></div><div class="row"><span>Referral Code</span><b id="accCode">-</b></div></div></div>
-<div id="tab-tasks" class="hidden"><div id="sundayBox" class="sunday hidden">Sunday Rest - Tasks Closed</div><div class="card"><h3>Welcome Tasks - 6 ONLY - $0.15 Each = $0.90</h3><p class="sub">Business Ads ONLY. View 15s → Confirm → Viewed + $0.15</p><div id="welcomeList"></div></div><div class="card"><h3>Locked Tasks - LH1 to LH10</h3><div id="lockedList"></div></div><div class="card"><h3>Task History</h3><div id="taskHistoryList"></div></div></div>
-<div id="tab-jobs" class="hidden"><div class="card"><h3>Jobs List</h3><div id="jobsList"></div></div><div class="card"><h3>Upload CV - FREE</h3><div class="label">Your Name</div><input id="cvName" type="text" placeholder="Your name"><div class="label">Skills / Experience - NO numbers</div><input id="cvSkills" type="text" placeholder="e.g. Cleaning 3 years"><div class="label">CV Text - NO numbers</div><input id="cvText" type="text" placeholder="Paste CV - NO numbers"><button type="button" class="btn btn-green" onclick="submitCV()">Upload CV FREE</button><p id="cvMsg"></p><div id="myCVList"></div></div><div class="card"><h3>Workers - Employers Pay $5 To See Contact</h3><div id="workersList"></div></div><div class="card"><h3>Post Job Advert</h3><input id="userJobTitle" type="text" placeholder="Job Title - NO number"><input id="userJobPay" type="text" placeholder="e.g. $180 / month"><input id="userJobDesc" type="text" placeholder="Duties - NO numbers"><button type="button" class="btn btn-gold" onclick="userPostJob()">Submit Job For Approval</button><p id="userJobMsg"></p></div></div>
-<div id="tab-money" class="hidden"><div class="card"><h3>My Wallet - $ Only</h3><div class="row"><span>Balance</span><b id="walBal">$0.00</b></div><div class="row"><span>Deposit Total</span><b id="walDep">$0.00</b></div><div class="row"><span>Earned</span><b id="walEarned">$0.00</b></div><div class="row"><span>Invested</span><b id="walInv">$0.00</b></div></div><div class="card"><h3>Deposit - Min $5, Every Day</h3><div class="label">Amount $</div><input id="depAmount" type="number" placeholder="e.g. 5"><div class="label">Method</div><select id="depMethod"><option>EcoCash - to Charity</option><option>Mukuru</option><option>Binance</option><option>SA eWallet - to Mr Viljoen</option><option>Cash Send</option></select><div class="label">Transaction ID</div><input id="depProof" type="text" placeholder="e.g. MP2401ABC123"><div class="label">Agent</div><select id="depAgent"><option>Charity</option><option>Mr Viljoen</option><option>
+  <div class="topnav">
+    <button class="active" onclick="showTab('home',this)">Home</button>
+    <button onclick="showTab('tasks',this)">Tasks</button>
+    <button onclick="showTab('jobs',this)">Jobs</button>
+    <button onclick="showTab('money',this)">Money</button>
+    <button onclick="showTab('invest',this)">Invest</button>
+    <button onclick="showTab('services',this)">Services</button>
+    <button onclick="showTab('history',this)">History</button>
+    <button onclick="showTab('chat',this)">Support 💬</button>
+    <button onclick="showTab('account',this)">My Account</button>
+    <button onclick="showTab('refer',this)">Refer</button>
+  </div>
+
+  <div id="tab-home">
+    <div class="card"><h2 id="helloName">Hello</h2>
+      <div class="grid">
+        <div class="stat"><b id="bal">$0.00</b><span>Balance</span></div>
+        <div class="stat"><b id="refs">0</b><span>Referrals</span></div>
+        <div class="stat"><b id="depStat">$0.00</b><span>Deposit Total</span></div>
+        <div class="stat"><b id="invStat">$0.00</b><span>Invested</span></div>
+      </div>
+      <div style="text-align:center;background:#FFF3CD;border:1px solid #d4af37;padding:8px;border-radius:10px;font-size:13px;font-weight:700">Welcome: <span id="welcomeEarned">$0.00 / $0.90</span> | Task Earned: <span id="taskEarned">$0.00</span></div>
+      <div style="text-align:center;margin-top:8px;font-size:13px">Deposit: <b id="depositPill">$0.00 / $5.00</b></div>
+      <p style="font-size:11px;color:#888;text-align:center">eWallet to Mr Viljoen | EcoCash to Charity</p>
+    </div>
+    <div class="card"><h3>Your Account</h3>
+      <div class="row"><span>Name</span><b id="accName">-</b></div>
+      <div class="row"><span>Phone</span><b id="accPhone">-</b></div>
+      <div class="row"><span>Member Since</span><b id="accDate">-</b></div>
+      <div class="row"><span>Referral Code</span><b id="accCode">-</b></div>
+    </div>
+  </div>
+
+  <div id="tab-tasks" class="hidden">
+    <div id="sundayBox" class="sunday hidden">Sunday Rest - Tasks Closed</div>
+    <div class="card"><h3>Welcome Tasks - 6 ONLY - $0.15 Each = $0.90</h3><p class="sub">Business Ads ONLY. View 15s → Confirm → Viewed + $0.15</p><div id="welcomeList"></div></div>
+    <div class="card"><h3>Locked Tasks - LH1 to LH10</h3><div id="lockedList"></div></div>
+    <div class="card"><h3>Task History</h3><div id="taskHistoryList"></div></div>
+  </div>
+
+  <div id="tab-jobs" class="hidden">
+    <div class="card"><h3>Jobs List</h3><div id="jobsList"></div></div>
+    <div class="card"><h3>Upload CV - FREE</h3>
+      <div class="label">Your Name</div><input id="cvName" type="text" placeholder="Your name">
+      <div class="label">Skills / Experience - NO numbers</div><input id="cvSkills" type="text" placeholder="e.g. Cleaning 3 years">
+      <div class="label">CV Text - NO numbers</div><input id="cvText" type="text" placeholder="Paste CV - NO numbers">
+      <button type="button" class="btn btn-green" onclick="submitCV()">Upload CV FREE</button><p id="cvMsg"></p><div id="myCVList"></div>
+    </div>
+    <div class="card"><h3>Workers - Employers Pay $5 To See Contact</h3><div id="workersList"></div></div>
+    <div class="card"><h3>Post Job Advert</h3>
+      <input id="userJobTitle" type="text" placeholder="Job Title - NO number">
+      <input id="userJobPay" type="text" placeholder="e.g. $180 / month">
+      <input id="userJobDesc" type="text" placeholder="Duties - NO numbers">
+      <button type="button" class="btn btn-gold" onclick="userPostJob()">Submit Job For Approval</button><p id="userJobMsg"></p>
+    </div>
+  </div>
+
+  <div id="tab-money" class="hidden">
+    <div class="card"><h3>My Wallet - $ Only</h3>
+      <div class="row"><span>Balance</span><b id="walBal">$0.00</b></div>
+      <div class="row"><span>Deposit Total</span><b id="walDep">$0.00</b></div>
+      <div class="row"><span>Earned</span><b id="walEarned">$0.00</b></div>
+      <div class="row"><span>Invested</span><b id="walInv">$0.00</b></div>
+    </div>
+    <div class="card"><h3>Deposit - Min $5, Every Day</h3>
+      <div class="label">Amount $</div><input id="depAmount" type="number" placeholder="e.g. 5">
+      <div class="label">Method</div><select id="depMethod"><option>EcoCash - to Charity</option><option>Mukuru</option><option>Binance</option><option>SA eWallet - to Mr Viljoen</option><option>Cash Send</option></select>
+      <div class="label">Transaction ID</div><input id="depProof" type="text" placeholder="e.g. MP2401ABC123">
+      <div class="label">Agent</div><select id="depAgent"><option>Charity</option><option>Mr Viljoen</option><option>Other</option></select>
+      <button type="button" class="btn btn-green" onclick="submitDeposit()">Submit Deposit Proof</button><p id="depMsg"></p>
+    </div>
+    <div class="card"><h3>Withdraw</h3>
+      <div class="label">Amount $</div><input id="wdAmount" type="number" placeholder="e.g. 10">
+      <div class="label">Method</div><select id="wdMethod"><option>EcoCash</option><option>Mukuru</option><option>Binance</option><option>SA eWallet</option></select>
+      <div class="label">Number / Wallet</div><input id="wdNumber" type="text" placeholder="Your number">
+      <button type="button" class="btn btn-gold" onclick="requestWithdraw()">Request Withdrawal</button><p id="wdMsg"></p>
+    </div>
+    <div class="card"><h3>Send Money - Fee 5%</h3>
+      <div class="label">To Phone</div><input id="sendTo" type="text" placeholder="+27...">
+      <div class="label">Amount $</div><input id="sendAmt" type="number" placeholder="e.g. 5">
+      <button type="button" class="btn btn-green" onclick="sendMoney()">Send</button><p id="sendMsg"></p>
+    </div>
+    <div class="card"><h3>Buy Airtime</h3>
+      <div class="label">Phone</div><input id="airPhone" type="text" placeholder="+27...">
+      <div class="label">Amount $</div><input id="airAmt" type="number" placeholder="e.g. 2">
+      <button type="button" class="btn btn-gold" onclick="buyAirtime()">Buy Airtime</button><p id="airMsg"></p>
+    </div>
+  </div>
+
+  <div id="tab-invest" class="hidden">
+    <div class="card"><h3>Invest - Locked</h3>
+      <div class="label">Amount $</div><input id="invAmount" type="number" placeholder="e.g. 20">
+      <div class="label">Plan</div><select id="invPlan"><option>7 Days - 5%</option><option>30 Days - 15%</option><option>90 Days - 40%</option></select>
+      <button type="button" class="btn btn-green" onclick="investNow()">Invest Now</button><p id="invMsg"></p>
+    </div>
+  </div>
+
+  <div id="tab-services" class="hidden"><div class="card"><h3>Services</h3><p class="sub">Cleaning, Gardening, Babysitting, Driving and more. Contact Support to book.</p></div></div>
+  <div id="tab-history" class="hidden"><div class="card"><h3>History</h3><div id="historyList"><p>Your deposits, withdrawals and tasks will show here.</p></div></div></div>
+  <div id="tab-chat" class="hidden"><div class="card"><h3>Support 💬 - Mrs Viljoen</h3><p class="sub">Message support here. We reply as soon as possible.</p><div id="chatList"></div><input id="chatInput" type="text" placeholder="Type your message..."><button type="button" class="btn btn-green" onclick="sendChat()">Send</button><p id="chatMsg"></p></div></div>
+
+  <div id="tab-account" class="hidden">
+    <div class="card"><h3>My Account Details</h3>
+      <div class="row"><span>Name</span><b id="accName2">-</b></div>
+      <div class="row"><span>Phone</span><b id="accPhone2">-</b></div>
+      <div class="row"><span>Email</span><b id="accEmail2">-</b></div>
+      <div class="row"><span>Referral Code</span><b id="accCode2">-</b></div>
+      <div class="row"><span>Deposit Total</span><b id="accDep2">$0.00</b></div>
+    </div>
+    <div class="card" style="text-align:center"><button type="button" class="btn btn-outline" onclick="logout()">Log Out</button></div>
+  </div>
+
+  <div id="tab-refer" class="hidden">
+    <div class="card" style="text-align:center"><h3>Your Referral Code</h3><h2 id="referCodeBig" style="font-size:32px">-</h2>
+    <button type="button" class="btn btn-green" onclick="copyCode()">Copy Code</button>
+    <button type="button" class="btn btn-gold" onclick="copyLink()" style="margin-top:10px">Copy Link</button><p id="copyMsg"></p></div>
+  </div>
+
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="app.js?v=4"></script>
+</body>
+        </html>
