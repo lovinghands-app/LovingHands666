@@ -5,14 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>LOVING HANDS - Staffing & Business Solutions</title>
 <link rel="icon" href="logo.jpg">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=6">
+<style>
+  #splash .logo{border:none!important;box-shadow:none!important;background:none!important;padding:0!important}
+  #loadBar{transition:width .05s linear!important}
+  .count{font-size:42px;font-weight:900;color:#d4af37}
+</style>
 </head>
 <body>
 
 <!-- SPLASH WITH COUNTING -->
 <div id="splash">
-  <div class="logo" style="border:none!important;box-shadow:none!important;background:none!important;padding:0!important">
-    <img src="logo.jpg?v=4" onerror="this.onerror=null;this.src='logo.png'" alt="Loving Hands" style="width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto">
+  <div class="logo">
+    <img src="logo.jpg?v=6" onerror="this.onerror=null;this.src='logo.png'" alt="Loving Hands" style="width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto">
   </div>
   <h1>LOVING <span>HANDS</span></h1>
   <p>STAFFING & BUSINESS SOLUTIONS</p>
@@ -28,7 +33,7 @@
 <div id="app" class="hidden">
 <header>
   <div class="brand" id="secretLogo">
-    <div class="mini"><img src="logo.jpg?v=4" onerror="this.onerror=null;this.src='logo.png'" alt="LH"></div>
+    <div class="mini"><img src="logo.jpg?v=6" onerror="this.onerror=null;this.src='logo.png'" alt="LH"></div>
     <div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div>
   </div>
   <span class="badge" id="headerBadge">Welcome</span>
@@ -187,8 +192,38 @@
 </div>
 </div>
 
+<!-- ALL SCRIPTS MUST BE BEFORE </body> - ONLY ONCE -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=6"></script>
+<script>
+// SPLASH COUNTING - INSIDE page, runs immediately
+(function(){
+  if(window.__lhSplashStarted) return;
+  window.__lhSplashStarted = true;
+  let n = 1;
+  const c = document.getElementById("countNum");
+  const b = document.getElementById("loadBar");
+  const p = document.getElementById("loadPct");
+  const t = setInterval(()=>{
+    if(c) c.textContent = n;
+    if(b) b.style.width = n + "%";
+    if(p) p.textContent = n + "%";
+    n++;
+    if(n > 100){
+      clearInterval(t);
+      window.__lhSplashDone = true;
+      const s = document.getElementById("splash");
+      if(s) s.style.display = "none";
+      const a = document.getElementById("app");
+      if(a) a.classList.remove("hidden");
+      try{
+        const ref = new URLSearchParams(location.search).get("ref");
+        if(ref && document.getElementById("refInput")) document.getElementById("refInput").value = ref;
+      }catch(e){}
+    }
+  }, 30);
+})();
+</script>
 </body>
-        </html>
+                                                                           </html>
