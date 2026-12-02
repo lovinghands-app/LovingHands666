@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>LOVING HANDS - Staffing & Business Solutions</title>
 <link rel="icon" href="logo.jpg">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <style>
   #splash .logo{border:none!important;box-shadow:none!important;background:none!important;padding:0!important}
   #loadBar{transition:width .05s linear!important}
@@ -17,7 +17,7 @@
 <!-- SPLASH WITH COUNTING -->
 <div id="splash">
   <div class="logo">
-    <img src="logo.jpg?v=6" onerror="this.onerror=null;this.src='logo.png'" alt="Loving Hands" style="width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto">
+    <img src="logo.jpg?v=7" onerror="this.onerror=null;this.src='logo.png'" alt="Loving Hands" style="width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto">
   </div>
   <h1>LOVING <span>HANDS</span></h1>
   <p>STAFFING & BUSINESS SOLUTIONS</p>
@@ -27,13 +27,14 @@
   <div class="load">Loading...</div>
   <div class="bar"><div id="loadBar" class="fill"></div></div>
   <p id="loadPct" style="font-size:12px;color:#888;margin-top:8px">1%</p>
+  <button onclick="document.getElementById('splash').style.display='none';document.getElementById('app').classList.remove('hidden')" style="margin-top:15px;background:#d4af37;color:#000;border:none;padding:10px 20px;border-radius:20px;font-weight:800;cursor:pointer">Tap to Continue →</button>
 </div>
 
 <!-- APP -->
 <div id="app" class="hidden">
 <header>
   <div class="brand" id="secretLogo">
-    <div class="mini"><img src="logo.jpg?v=6" onerror="this.onerror=null;this.src='logo.png'" alt="LH"></div>
+    <div class="mini"><img src="logo.jpg?v=7" onerror="this.onerror=null;this.src='logo.png'" alt="LH"></div>
     <div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div>
   </div>
   <span class="badge" id="headerBadge">Welcome</span>
@@ -192,12 +193,11 @@
 </div>
 </div>
 
-<!-- ALL SCRIPTS MUST BE BEFORE </body> - ONLY ONCE -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script>
-// SPLASH COUNTING - INSIDE page, runs immediately
+// SPLASH COUNTING + FORCE HIDE - BOTH INSIDE BODY
 (function(){
   if(window.__lhSplashStarted) return;
   window.__lhSplashStarted = true;
@@ -223,7 +223,16 @@
       }catch(e){}
     }
   }, 30);
+  // FORCE HIDE after 4 sec even if counting breaks
+  setTimeout(function(){
+    const s = document.getElementById('splash');
+    if(s && s.style.display !== 'none'){
+      s.style.display = 'none';
+      const a = document.getElementById('app');
+      if(a) a.classList.remove('hidden');
+    }
+  }, 4000);
 })();
 </script>
 </body>
-                                                                           </html>
+        </html>
