@@ -1,9 +1,9 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#f5f5f5;color:#222;overflow:hidden}
+body{background:#f5f5f5;color:#222}
 .hidden{display:none!important}
-#splash{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;background:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden}
-#splash .logo{width:150px;height:150px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;border:6px solid #d4af37;box-shadow:0 10px 30px rgba(0,0,0,.15);overflow:hidden;padding:0}
-#splash .logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#splash{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#splash .logo{width:150px;height:150px;border-radius:50%;background:#0a7a42;display:flex;align-items:center;justify-content:center;overflow:hidden;border:6px solid #d4af37;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+#splash .logo img{width:100%;height:100%;object-fit:cover}
 #splash h1{margin-top:18px;font-size:32px;letter-spacing:2px;color:#0a7a42}
 #splash h1 span{color:#d4af37}
 #splash p{color:#666;margin-top:6px;font-size:14px;letter-spacing:1px}
@@ -14,15 +14,18 @@ body{background:#f5f5f5;color:#222;overflow:hidden}
 #splash .bar{width:220px;height:8px;background:#eee;border-radius:20px;margin-top:16px;overflow:hidden}
 #splash .fill{height:100%;width:0%;background:#0a7a42;transition:width .8s}
 header{background:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #d4af37;position:sticky;top:0;z-index:100}
-header .brand{display:flex;align-items:center;gap:10px}
-header .mini{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #d4af37;overflow:hidden;padding:0;flex-shrink:0}
-header .mini img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+header .brand{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+header .mini{width:44px;height:44px;border-radius:50%;background:#0a7a42;overflow:hidden;display:flex;align-items:center;justify-content:center;border:2px solid #d4af37}
+header .mini img{width:100%;height:100%;object-fit:cover}
 header b{font-size:15px;color:#0a7a42;line-height:1.1}
 header small{font-size:11px;color:#888}
 .btn{border:0;padding:12px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
 .btn-green{background:#0a7a42;color:#fff}
 .btn-gold{background:#d4af37;color:#222}
 .btn-outline{background:#fff;color:#0a7a42;border:2px solid #0a7a42}
+.btn-grey{background:#9a9a9a;color:#fff}
+.btn-locked{background:#d3d3d3;color:#555}
+.btn-red{background:#c00;color:#fff}
 .card{background:#fff;margin:14px;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
 input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:7px 0;font-size:15px;background:#fafafa}
 h2{font-size:22px;color:#0a7a42}
@@ -34,8 +37,18 @@ h2{font-size:22px;color:#0a7a42}
 .stat span{font-size:11px;color:#666}
 .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
 .row:last-child{border:0}
-.topnav{display:flex;gap:8px;margin:12px 14px}
-.topnav button{flex:1;padding:11px;border-radius:10px;border:1px solid #ddd;background:#fff;font-weight:700;cursor:pointer}
+.topnav{display:flex;gap:8px;margin:12px 14px;flex-wrap:wrap}
+.topnav button{flex:1;padding:11px;border-radius:10px;border:1px solid #ddd;background:#fff;font-weight:700;cursor:pointer;min-width:80px}
 .topnav button.active{background:#0a7a42;color:#fff;border-color:#0a7a42}
 .badge{background:#e6f4ec;color:#0a7a42;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
 .footer{text-align:center;color:#999;font-size:12px;padding:20px}
+.task-card{background:#fff;border:2px solid #0a7a42;border-radius:12px;padding:12px;margin-bottom:10px}
+.task-title{font-weight:800;font-size:14px;color:#000}
+.task-price{font-weight:900;font-size:13px;color:#0a7a42;white-space:nowrap}
+.ad-box{margin:10px 0;background:#0a7a42;color:#fff;border-radius:10px;padding:18px;text-align:center;font-weight:800;display:none}
+.ad-box small{display:block;font-weight:400;color:#d4af37;margin-top:6px}
+.sunday{background:#FFF3CD;border:2px solid #d4af37;border-radius:12px;padding:14px;margin:14px;text-align:center;font-weight:800}
+.staff{background:#111;color:#fff;padding:14px}
+.staff .task-card{background:#222;border-color:#d4af37;color:#fff}
+.staff .task-title{color:#fff}
+.staff .task-price{color:#d4af37}
