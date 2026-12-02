@@ -1,1 +1,210 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Loving Hands - Staffing and Business Solutions</title>
+<style>
+:root{--green:#0B3D24;--green2:#14663B;--gold:#C9A227;--gold2:#E8C84A;--bg:#F8F6EF;--card:#FFFFFF;--text:#1A1A1A;--muted:#6B7280;--line:#E8E2C8;--red:#B00020}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,Helvetica,sans-serif}
+body{background:var(--bg);color:var(--text)}
+.app{max-width:520px;margin:0 auto;padding:12px 14px 80px;min-height:100vh;background:var(--bg)}
+#splash{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#splash img{width:260px;height:260px;object-fit:contain;border-radius:50%;box-shadow:0 10px 30px rgba(11,61,36,.12);border:3px solid #F3E9B8}
+#splash h1{font-size:24px;color:var(--green);margin-top:14px;letter-spacing:2px}
+#splash .loading{font-size:21px;font-weight:800;color:var(--green);margin-top:18px}
+#splash .saved{font-size:14px;font-weight:600;color:var(--muted);margin-top:6px}
+#splash .count{font-size:38px;font-weight:900;color:var(--green);margin-top:10px;height:42px}
+#splash .dots{color:var(--gold);font-size:26px;letter-spacing:8px;height:20px}
+#splash .tag{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:2px;margin-top:10px}
+#splash .bar{width:180px;height:4px;background:#EEE;border-radius:99px;margin-top:16px;overflow:hidden}
+#splash .bar i{display:block;height:100%;width:60%;background:var(--gold);border-radius:99px}
+#innerLoad{position:fixed;inset:0;background:rgba(255,255,255,.96);z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:center}
+#innerLoad img{width:150px;height:150px;object-fit:contain;border-radius:50%;border:3px solid #F3E9B8}
+#innerLoad p{font-size:19px;font-weight:800;color:var(--green);margin-top:14px}
+.hidden{display:none!important}
+.top{background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--gold);border-radius:18px;padding:14px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.top b{font-size:18px;color:var(--green)}
+.top small{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+.card.gold{border-bottom:3px solid var(--gold)}
+label{font-weight:700;font-size:12px;letter-spacing:.3px;color:var(--green);display:block;margin:12px 0 6px;text-transform:uppercase}
+input,select{width:100%;padding:14px 14px;margin:6px 0;border:1.5px solid #E5E7EB;border-radius:12px;background:#F9FAFB;color:#111;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--green);background:#fff}
+button{width:100%;padding:14px;border-radius:12px;border:none;background:var(--green);color:#fff;font-weight:800;font-size:15px;margin:8px 0;cursor:pointer}
+button:active{transform:scale(.98)}
+button.gold{background:var(--gold);color:#1A1A1A}
+button.grey{background:#EEF0EA;color:#111}
+button.outline{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.tabs{display:flex;gap:6px;background:#fff;padding:6px;border-radius:14px;border:1px solid var(--line)}
+.tabs button{flex:1;margin:0;padding:11px 4px;font-size:13px}
+.tabs button.active{background:var(--green);color:#fff}
+.tabs button.inactive{background:transparent;color:var(--muted)}
+.logoSmall{width:72px;height:72px;object-fit:contain;border-radius:50%;display:block;margin:0 auto;border:2px solid #F3E9B8;background:#fff}
+.center{text-align:center}
+.balance{font-size:30px;font-weight:900;color:var(--green);margin:6px 0}
+.pill{display:inline-block;background:#FFF7CC;color:#7A5A00;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+.task{display:flex;justify-content:space-between;align-items:center;border:1px solid #EEE;border-radius:14px;padding:12px;margin:9px 0;background:#fff}
+.task b{color:#111;font-size:14px}
+.task span{color:var(--green2);font-weight:800;font-size:13px}
+.task button{width:92px;padding:9px;margin:0;font-size:13px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--line);display:flex;box-shadow:0 -4px 20px rgba(0,0,0,.06);padding-bottom:env(safe-area-inset-bottom)}
+.nav button{background:#fff;color:var(--muted);font-size:11px;font-weight:700;padding:12px 4px;margin:0;border-radius:0}
+.nav button.active{background:#fff;color:var(--green);border-top:3px solid var(--gold)}
+.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,162,39,.35)}100%{box-shadow:0 0 0 18px rgba(201,162,39,0)}}
+.eye{position:relative}
+.eye span{position:absolute;right:12px;top:20px;cursor:pointer;color:var(--green);font-weight:800}
+small{color:var(--muted);line-height:1.5}
+h2{color:var(--green)}
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="logo.jpg" alt="Loving Hands">
+  <h1>LOVING HANDS</h1>
+  <div class="loading">Loading......</div>
+  <div class="saved">Loading your saved account...</div>
+  <div class="count" id="count">4</div>
+  <div class="dots">...</div>
+  <div class="bar"><i></i></div>
+  <div class="tag">CARE • OPPORTUNITY • GROWTH</div>
+</div>
+<div id="innerLoad"><img src="logo.jpg" alt="Loving Hands"><p>Loading...</p></div>
+<div class="app" id="mainApp">
+  <div class="top">
+    <img src="logo.jpg" id="topLogo" class="logoSmall pulse" alt="Loving Hands Premium">
+    <div style="margin-top:8px"><b>Loving Hands Premium</b></div>
+    <small>Professional • Trusted • International — Tap logo 5 times for Staff</small>
+    <div style="margin-top:8px"><span class="pill">✓ VERIFIED PLATFORM</span></div>
+  </div>
+  <div id="page-auth">
+    <div class="card center"><img src="logo.jpg" class="logoSmall" alt="Loving Hands"><h2 style="margin:10px 0 4px">Welcome Back</h2><p style="color:#6B7280;font-size:14px">Sign in to continue to your account</p></div>
+    <div class="tabs"><button id="tabSignIn" class="active" onclick="showTab('signin')">Sign In</button><button id="tabCreate" class="inactive" onclick="showTab('create')">Create Account</button><button id="tabForgot" class="inactive" onclick="showTab('forgot')">Forgot Password</button></div>
+    <div id="tab-signin" class="card">
+      <label>Phone Number (with country code)</label><input id="loginPhone" placeholder="+263771234567">
+      <label>Password</label><div class="eye"><input id="loginPass" type="password" placeholder="Password"><span onclick="toggleEye('loginPass')">👁</span></div>
+      <button onclick="doLogin()">Sign In →</button>
+      <p class="center" style="font-size:13px">New here? <b style="cursor:pointer;color:#0B3D24" onclick="showTab('create')">Create account</b></p>
+      <button class="grey" onclick="alert('Privacy Policy / Terms - Loving Hands')">Privacy Policy / Terms</button><p id="loginMsg" class="center" style="color:#B00020;font-size:13px"></p>
+    </div>
+    <div id="tab-create" class="card hidden">
+      <label>Full Name</label><input id="regName" placeholder="Full Name">
+      <label>Select Country</label><select id="regCountry"><option value="+263">Zimbabwe +263</option><option value="+27">South Africa +27</option><option value="+260">Zambia +260</option></select>
+      <label>Phone - 9 digits</label><input id="regPhone" placeholder="771234567" maxlength="9" inputmode="numeric">
+      <label>Password - 8+ chars, 1 Uppercase, 1 Number</label><input id="regPass" type="password" placeholder="Password">
+      <label>Confirm Password</label><input id="regPass2" type="password" placeholder="Confirm Password">
+      <label>4-Digit Recovery PIN</label><input id="regPin" placeholder="1234" maxlength="4" inputmode="numeric">
+      <label>Referral Code (auto-fill)</label><input id="regRef" placeholder="Optional">
+      <button onclick="doRegister()">Create Account →</button><p id="regMsg" class="center" style="color:#B00020;font-size:13px"></p>
+    </div>
+    <div id="tab-forgot" class="card hidden">
+      <label>Phone Number (with country code)</label><input id="fpPhone" placeholder="+263771234567">
+      <label>4-Digit PIN</label><input id="fpPin" placeholder="1234" maxlength="4">
+      <label>New Password</label><input id="fpPass" type="password" placeholder="New Password">
+      <button onclick="doForgot()">Reset Password</button><p id="fpMsg" class="center" style="color:#B00020;font-size:13px"></p>
+    </div>
+  </div>
+  <div id="page-home" class="hidden">
+    <div class="card gold"><b id="homeName">Hi, User</b><br><small>Loving Hands Staffing & Business Solutions</small><br><br><small>Your Real Balance</small><div class="balance" id="homeBalance">$0.00</div><span class="pill">● Money Saved - Will NOT Disappear</span></div>
+    <div class="card gold"><b>Referral - Earn From Deposits</b><br><small>Your Link</small><input id="refLink" readonly value="https://loving-hands.com/?ref=LH"><button class="gold" onclick="copyRef()">Copy My Link</button><small>Code: <b id="refCode">LH</b> • LH1 7% / LH2 3% / LH3 1% - From Deposits Only</small></div>
+    <div class="row"><button onclick="openDeposit()">+ Deposit</button><button class="gold" onclick="openWithdraw()">- Withdraw</button></div>
+    <div class="card"><b>Welcome Tasks 6 ONLY x $0.15 = $0.90</b><small><br>Mon-Sat, Sunday rest. Watch 15s → Confirm → Earn</small><div id="tasks"></div></div>
+    <div class="card"><b>Locked Tasks LH1 - LH10</b><div id="lockedTasks"></div></div>
+    <div class="card"><b>Jobs • CV Upload FREE • Investment 7 / 15 / 30 / 90</b><br><small>Send Money Fee 5% • Airtime Min $3 • Advertise From $2 • CV $3</small><br><button onclick="goPage('jobs')">Jobs & CV</button><button class="gold" onclick="goPage('wallet')">Wallet - Send Money / Airtime</button><button class="outline" onclick="goPage('about')">About</button><button class="gold" onclick="contactSupport()">Contact Verified Support Team</button><button class="grey" onclick="doLogout()">Logout - Your Money Stays Saved</button></div>
+  </div>
+  <div id="page-tasks" class="hidden"><div class="card"><b>Tasks</b><div id="tasks2"></div></div></div>
+  <div id="page-wallet" class="hidden"><div class="card"><b>Wallet</b><br><small>Deposits every day, Min $5. Withdrawals Mon-Fri 10am-4pm ONLY, Min $2.50, Fee 10%. No withdrawal without prior deposit.</small><br><button onclick="openDeposit()">Deposit</button><button class="gold" onclick="openWithdraw()">Withdraw</button><button onclick="alert('Send Money - Fee 5% - Coming in File 2')">Send Money</button><button onclick="alert('Airtime - Min $3 - Coming in File 2')">Airtime</button></div></div>
+  <div id="page-jobs" class="hidden"><div class="card"><b>Jobs</b><br><small>Workers upload CV FREE. Employers pay $5 to see worker contact. NO numbers in adverts.</small><button onclick="alert('Upload CV FREE - Coming in File 2')">Upload CV FREE</button><button class="gold" onclick="alert('Post Job - Coming in File 2')">Post Job</button></div></div>
+  <div id="page-about" class="hidden"><div class="card"><b>About</b><br><small>Jobs, Tasks, Send Money, Airtime, Advertise, Investment. Deposits every day. Withdrawals Mon-Fri 10am-4pm. Tasks Mon-Sat, Sunday rest.</small></div></div>
+  <div id="page-staff" class="hidden"><div class="card"><b>Staff Login</b><br><small>Hidden Staff Side</small><input id="staffUser" placeholder="Staff Phone / ID"><input id="staffPass" type="password" placeholder="Staff Password"><button onclick="alert('Staff Login - Server will verify in File 4 server.js')">Staff Login</button><button class="grey" onclick="goPage('home')">Back to Home</button></div></div>
+</div>
+<div class="nav hidden" id="bottomNav">
+  <button id="nav-home" class="active" onclick="goPage('home')">HOME</button>
+  <button id="nav-tasks" onclick="goPage('tasks')">TASKS</button>
+  <button id="nav-wallet" onclick="goPage('wallet')">WALLET</button>
+  <button id="nav-jobs" onclick="goPage('jobs')">JOBS</button>
+  <button id="nav-about" onclick="goPage('about')">ABOUT</button>
+</div>
+<script>
+const params=new URLSearchParams(location.search);
+if(params.get('ref')){document.getElementById('regRef').value=params.get('ref')}
+let c=4; const countEl=document.getElementById('count');
+const splashTimer=setInterval(()=>{c--; if(c>0){countEl.textContent=c} else{clearInterval(splashTimer); document.getElementById('splash').style.display='none'; const saved=localStorage.getItem('lh_saved_phone'); if(saved){document.getElementById('loginPhone').value=saved}}},1000);
+function showInnerLoad(cb){const el=document.getElementById('innerLoad'); el.style.display='flex'; setTimeout(()=>{el.style.display='none'; if(cb)cb()},600)}
+function goPage(p){
+  showInnerLoad(()=>{
+    ['home','tasks','wallet','jobs','about','staff','auth'].forEach(x=>{const e=document.getElementById('page-'+x); if(e)e.classList.add('hidden')});
+    if(p==='auth'){document.getElementById('page-auth').classList.remove('hidden'); document.getElementById('bottomNav').classList.add('hidden'); return}
+    document.getElementById('page-'+p).classList.remove('hidden');
+    document.getElementById('bottomNav').classList.remove('hidden');
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+    const nb=document.getElementById('nav-'+p); if(nb)nb.classList.add('active');
+    if(p==='tasks'){document.getElementById('tasks2').innerHTML=document.getElementById('tasks').innerHTML}
+  });
+}
+function showTab(t){
+  ['signin','create','forgot'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden'));
+  document.getElementById('tab-'+t).classList.remove('hidden');
+  document.getElementById('tabSignIn').className=t==='signin'?'active':'inactive';
+  document.getElementById('tabCreate').className=t==='create'?'active':'inactive';
+  document.getElementById('tabForgot').className=t==='forgot'?'active':'inactive';
+}
+function toggleEye(id){const e=document.getElementById(id); e.type=e.type==='password'?'text':'password'}
+function validPass(p){return p.length>=8 && /[A-Z]/.test(p) && /[0-9]/.test(p)}
+function doRegister(){
+  const name=document.getElementById('regName').value.trim(), phone=document.getElementById('regPhone').value.trim(), pass=document.getElementById('regPass').value, pass2=document.getElementById('regPass2').value, pin=document.getElementById('regPin').value.trim();
+  const msg=document.getElementById('regMsg');
+  if(!name||!/^[0-9]{9}$/.test(phone)){msg.textContent='Phone must be 9 digits.'; return}
+  if(!validPass(pass)){msg.textContent='Password: 8+ chars, 1 Uppercase, 1 Number.'; return}
+  if(pass!==pass2){msg.textContent='Passwords do not match.'; return}
+  if(!/^[0-9]{4}$/.test(pin)){msg.textContent='PIN must be 4 digits.'; return}
+  const key='lh_user_+263'+phone;
+  if(localStorage.getItem(key)){msg.textContent='This phone already has an account. Please Sign In.'; return}
+  localStorage.setItem(key, JSON.stringify({name,phone:'+263'+phone,pass,pin,ref:document.getElementById('regRef').value,balance:0}));
+  localStorage.setItem('lh_saved_phone','+263'+phone);
+  msg.style.color='#0B3D24'; msg.textContent='Account created. Please Sign In.';
+  showTab('signin');
+}
+function doLogin(){
+  const phone=document.getElementById('loginPhone').value.trim(), pass=document.getElementById('loginPass').value;
+  const msg=document.getElementById('loginMsg');
+  const u=JSON.parse(localStorage.getItem('lh_user_'+phone)||'null');
+  if(!u||u.pass!==pass){msg.textContent='Wrong phone or password.'; return}
+  localStorage.setItem('lh_saved_phone',phone);
+  document.getElementById('homeName').textContent='Hi, '+u.name;
+  document.getElementById('homeBalance').textContent='$'+(u.balance||0).toFixed(2);
+  document.getElementById('refCode').textContent='LH'+phone.slice(-4);
+  document.getElementById('refLink').value=location.origin+'/?ref=LH'+phone.slice(-4);
+  renderTasks(); goPage('home');
+}
+function doForgot(){
+  const phone=document.getElementById('fpPhone').value.trim(), pin=document.getElementById('fpPin').value.trim(), np=document.getElementById('fpPass').value;
+  const msg=document.getElementById('fpMsg'); const u=JSON.parse(localStorage.getItem('lh_user_'+phone)||'null');
+  if(!u||u.pin!==pin){msg.textContent='Wrong phone or PIN.'; return}
+  if(!validPass(np)){msg.textContent='New Password: 8+ chars, 1 Uppercase, 1 Number.'; return}
+  u.pass=np; localStorage.setItem('lh_user_'+phone, JSON.stringify(u)); msg.style.color='#0B3D24'; msg.textContent='Password reset. Please Sign In.'; showTab('signin');
+}
+function doLogout(){goPage('auth')}
+function copyRef(){const e=document.getElementById('refLink'); e.select(); document.execCommand('copy'); alert('Link copied')}
+function openDeposit(){alert('Deposit Min $5 - eWallet / EcoCash - Proof upload in File 2')}
+function openWithdraw(){const d=new Date(); const day=d.getDay(), h=d.getHours(); if(day===0||day===6||h<10||h>=16){alert('Withdrawals Mon-Fri 10am-4pm ONLY'); return} alert('Withdraw Min $2.50, Fee 10% - Coming in File 2')}
+function contactSupport(){alert('Contact Verified Support Team - Number will be added privately in File 2')}
+let taps=0, lastTap=0;
+document.getElementById('topLogo').addEventListener('click',()=>{
+  const now=Date.now(); if(now-lastTap>800) taps=0; lastTap=now; taps++;
+  if(taps>=5){taps=0; showInnerLoad(()=>{document.getElementById('page-staff').classList.remove('hidden'); document.getElementById('page-auth').classList.add('hidden'); document.getElementById('page-home').classList.add('hidden'); window.scrollTo(0,0)})}
+});
+function renderTasks(){
+  const box=document.getElementById('tasks'); let html='';
+  for(let i=1;i<=6;i++){html+=`<div class="task"><div><b>Welcome Task ${i}</b><br><span>$0.15</span></div><button onclick="alert('Watch 15s - Coming in File 2')">View</button></div>`}
+  box.innerHTML=html;
+  let l=''; for(let i=1;i<=10;i++){l+=`<div class="task"><div><b>Locked Task LH${i}</b><br><span>Locked</span></div><button class="grey">Locked</button></div>`}
+  document.getElementById('lockedTasks').innerHTML=l;
+}
+renderTasks();
+</script>
+</body>
+  </html>
