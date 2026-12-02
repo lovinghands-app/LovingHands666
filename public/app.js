@@ -1,4 +1,3 @@
-// ===== FIREBASE - LovingHands666 =====
 const firebaseConfig = {
   apiKey: "AIzaSyDMS3nzIojJunqxy43ta_zsaoSfibT7GzE",
   authDomain: "lovinghands666.firebaseapp.com",
@@ -9,24 +8,16 @@ const firebaseConfig = {
   measurementId: "G-VR1G96DMM4"
 };
 let db = null;
-try{ firebase.initializeApp(firebaseConfig); db = firebase.firestore(); console.log("Firebase OK"); }catch(e){ console.log("Firebase failed, app will still open:", e); }
-
+try{ firebase.initializeApp(firebaseConfig); db = firebase.firestore(); }catch(e){}
 function $id(id){ return document.getElementById(id); }
 function showMsg(t){ if($id("authMsg")) $id("authMsg").textContent = t; }
 function showOk(t){ if($id("authOk")) $id("authOk").textContent = t; }
 function toggleEye(){ const p=$id("password"); if(p) p.type=(p.type==="password"?"text":"password"); }
 function validPass(pw){ return pw.length>=8 && /[A-Z]/.test(pw) && /[0-9]/.test(pw); }
 function makeCode(phone){ const d=phone.replace(/\D/g,""); return "LH"+d.slice(-4)+"-"+Math.floor(100+Math.random()*900); }
-
-// SPLASH counting is in index.html only - DO NOT count here, or it will fight and stick at 1
-// Just restore saved user if exists
-(function(){
-  const saved = localStorage.getItem("lh_user");
-  if(saved){ try{ showAccount(JSON.parse(saved)); }catch(e){} }
-})();
-
+(function(){ const saved=localStorage.getItem("lh_user"); if(saved){ try{ showAccount(JSON.parse(saved)); }catch(e){} } })();
 async function register(){
-  if(!db){ showMsg("Firebase not connected - Check internet / Firestore"); return; }
+  if(!db){ showMsg("Firebase not connected - Check internet"); return; }
   const name=$id("fullName").value.trim(), phone=$id("phone").value.trim(), email=$id("emailOpt")?$id("emailOpt").value.trim():"", pw=$id("password").value, ref=$id("refInput")?$id("refInput").value.trim():"";
   if(!name||!phone||!pw){ showMsg("Fill Name, Phone and Password"); return; }
   if(!validPass(pw)){ showMsg("Password: Min 8, 1 Uppercase, 1 Number"); return; }
@@ -38,11 +29,10 @@ async function register(){
     const user={name,phone,email,password:pw,referralCode:code,referredBy:ref||"",balance:0,depositTotal:0,earned:0,invested:0,createdAt:new Date().toISOString(),blocked:false};
     const doc=await db.collection("users").add(user); user.id=doc.id;
     localStorage.setItem("lh_user",JSON.stringify(user)); showMsg(""); showOk("Account Created! Welcome."); showAccount(user);
-  }catch(e){ console.error(e); showMsg("Error: "+e.message); }
+  }catch(e){ showMsg("Error: "+e.message); }
 }
-
 async function login(){
-  if(!db){ showMsg("Firebase not connected - Check internet / Firestore"); return; }
+  if(!db){ showMsg("Firebase not connected - Check internet"); return; }
   const phone=$id("phone").value.trim(), pw=$id("password").value;
   if(!phone||!pw){ showMsg("Enter Phone and Password"); return; }
   showMsg("Checking...");
@@ -53,9 +43,8 @@ async function login(){
     if(String(user.password)!==String(pw)){ showMsg("Wrong Password"); return; }
     if(user.blocked){ showMsg("Account Blocked. Only OWNER can unlock."); if($id("blockedScreen")) $id("blockedScreen").classList.remove("hidden"); return; }
     localStorage.setItem("lh_user",JSON.stringify(user)); showMsg(""); showOk("Welcome back "+user.name); showAccount(user);
-  }catch(e){ console.error(e); showMsg("Error: "+e.message+" - Check Firestore Rules"); }
+  }catch(e){ showMsg("Error: "+e.message); }
 }
-
 function showAccount(user){
   if($id("authScreen")) $id("authScreen").classList.add("hidden");
   if($id("accountScreen")) $id("accountScreen").classList.remove("hidden");
@@ -92,9 +81,9 @@ async function loadJobs(){
   try{ const snap=await db.collection("jobs").orderBy("createdAt","desc").limit(20).get(); $id("jobsList").innerHTML=snap.empty?"<p>No jobs yet.</p>":snap.docs.map(d=>{ const j=d.data(); return `<div class="row"><span><b>${j.title||"Job"}</b><br><small>${j.desc||""}</small></span><b>${j.pay||""}</b></div>`; }).join(""); }catch(e){}
 }
 async function loadTasks(){ if(!db||!$id("welcomeList")) return; $id("welcomeList").innerHTML="<p>Welcome Tasks will appear here after Owner posts adverts.</p>"; if($id("lockedList")) $id("lockedList").innerHTML="<p>Locked until you finish Welcome Tasks and Deposit $5.</p>"; }
-async function submitCV(){ if(!db){ if($id("cvMsg")) $id("cvMsg").textContent="Firebase not connected"; return; } const user=JSON.parse(localStorage.getItem("lh_user")||"null"); if(!user) return alert("Sign in first"); await db.collection("cvs").add({phone:user.phone,name:$id("cvName").value,skills:$id("cvSkills").value,text:$id("cvText").value,createdAt:new Date().toISOString()}); if($id("cvMsg")) $id("cvMsg").textContent="CV Uploaded FREE!"; }
+async function submitCV(){ if(!db) return; const user=JSON.parse(localStorage.getItem("lh_user")||"null"); if(!user) return alert("Sign in first"); await db.collection("cvs").add({phone:user.phone,name:$id("cvName").value,skills:$id("cvSkills").value,text:$id("cvText").value,createdAt:new Date().toISOString()}); if($id("cvMsg")) $id("cvMsg").textContent="CV Uploaded FREE!"; }
 async function userPostJob(){ if(!db) return; await db.collection("jobRequests").add({title:$id("userJobTitle").value,pay:$id("userJobPay").value,desc:$id("userJobDesc").value,status:"pending",createdAt:new Date().toISOString()}); if($id("userJobMsg")) $id("userJobMsg").textContent="Submitted for Approval!"; }
-async function submitDeposit(){ if(!db) return; const user=JSON.parse(localStorage.getItem("lh_user")||"null"); if(!user) return alert("Sign in first"); await db.collection("deposits").add({phone:user.phone,amount:Number($id("depAmount").value||0),method:$id("depMethod").value,proof:$id("depProof").value,agent:$id("depAgent").value,status:"pending",createdAt:new Date().toISOString()}); if($id("depMsg")) $id("depMsg").textContent="Deposit Proof Submitted! Wait for approval."; }
+async function submitDeposit(){ if(!db) return; const user=JSON.parse(localStorage.getItem("lh_user")||"null"); if(!user) return alert("Sign in first"); await db.collection("deposits").add({phone:user.phone,amount:Number($id("depAmount").value||0),method:$id("depMethod").value,proof:$id("depProof").value,agent:$id("depAgent").value,status:"pending",createdAt:new Date().toISOString()}); if($id("depMsg")) $id("depMsg").textContent="Deposit Proof Submitted!"; }
 async function requestWithdraw(){ if(!db) return; const user=JSON.parse(localStorage.getItem("lh_user")||"null"); if(!user) return alert("Sign in first"); await db.collection("withdrawals").add({phone:user.phone,amount:Number($id("wdAmount").value||0),method:$id("wdMethod").value,number:$id("wdNumber").value,status:"pending",createdAt:new Date().toISOString()}); if($id("wdMsg")) $id("wdMsg").textContent="Withdrawal Requested!"; }
 async function investNow(){ if(!db) return; const user=JSON.parse(localStorage.getItem("lh_user")||"null"); if(!user) return alert("Sign in first"); await db.collection("investments").add({phone:user.phone,amount:Number($id("invAmount").value||0),plan:$id("invPlan").value,status:"locked",createdAt:new Date().toISOString()}); if($id("invMsg")) $id("invMsg").textContent="Investment Locked!"; }
 async function sendMoney(){ if(!db) return; const user=JSON.parse(localStorage.getItem("lh_user")||"null"); if(!user) return alert("Sign in first"); await db.collection("transfers").add({from:user.phone,to:$id("sendTo").value,amount:Number($id("sendAmt").value||0),status:"pending",createdAt:new Date().toISOString()}); if($id("sendMsg")) $id("sendMsg").textContent="Send Request Submitted - Fee 5%"; }
