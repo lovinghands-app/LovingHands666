@@ -4,12 +4,19 @@ body{margin:0;min-width:320px;min-height:100vh;background:#f5f7f5}
 .hidden{display:none!important}
 #splash{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:#fff;transition:opacity .2s ease}
 #splash.is-leaving{opacity:0;pointer-events:none}
-.splash-logo{width:180px;height:180px;flex:0 0 180px;overflow:hidden;border:6px solid #d4af37;border-radius:50%;background:#0a7a42;box-shadow:0 10px 28px #0002}
-.splash-logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
-#splash h1{margin:14px 0 0;color:#0a7a42;font-size:clamp(27px,7vw,34px);letter-spacing:1.5px}
-#splash h1 span{color:#d4af37}
-#splash p{margin:0;color:#666;font-size:14px;letter-spacing:.7px}
-#splash .tagline{margin-top:14px;color:#999;font-size:12px;letter-spacing:0}
+.splash-content{width:min(100%,520px);min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,5vh,58px) 20px;}
+.splash-logo{width:clamp(190px,42vw,280px);height:clamp(190px,42vw,280px);flex:none;overflow:hidden;border:10px solid #d4af37;border-radius:50%;background:#fff;box-shadow:0 10px 28px #00000012}
+.splash-logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;padding:12px}
+#splash h1{margin:clamp(28px,5vh,52px) 0 0;font-size:clamp(32px,8vw,56px);font-weight:800;letter-spacing:clamp(1px,.5vw,4px);line-height:1.1;white-space:nowrap}
+#splash h1 .loving{color:#0a7a42}
+#splash h1 .hands{color:#d4af37}
+.splash-subtitle{margin-top:22px;color:#686868;font-size:clamp(15px,3.8vw,23px);letter-spacing:clamp(1px,.45vw,3px);white-space:nowrap}
+#splashMsg{margin-top:clamp(24px,4vh,42px);color:#111;font-size:clamp(18px,4.7vw,28px);font-weight:800}
+#splash .count{display:flex;align-items:center;justify-content:center;min-height:clamp(100px,18vh,150px);margin-top:10px;color:#087a43;font-size:clamp(88px,22vw,132px);font-weight:900;line-height:1}
+#splash .load{margin-top:4px;color:#828282;font-size:clamp(17px,4.5vw,26px)}
+#splash .bar{width:min(88%,440px);height:12px;margin-top:clamp(30px,5vh,52px);overflow:hidden;border-radius:20px;background:#ededed}
+#splash .fill{width:0%;height:100%;border-radius:inherit;background:#0a7a42;transition:width .75s linear}
+#splash .tagline{margin-top:22px;color:#777;font-size:clamp(16px,4.2vw,24px);letter-spacing:1.2px}
 #app{min-height:100vh;display:flex;flex-direction:column}
 .site-header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,calc((100vw - 980px)/2));background:#fff;border-bottom:3px solid #d4af37;box-shadow:0 2px 8px #0000000a}
 .brand,.header-actions{display:flex;align-items:center;gap:10px;min-width:0}
@@ -57,5 +64,6 @@ td .btn{min-width:88px;margin:2px;padding:7px 9px;font-size:12px}
 .audit-details{margin-top:16px;padding-top:12px;border-top:1px solid #e8eee8}
 .audit-details>summary{margin-bottom:8px}
 footer{padding:16px;text-align:center;color:#8a948c;font-size:12px}
-@media(max-width:520px){.site-header{padding:10px 12px}.brand small{max-width:150px}.header-actions{gap:6px}.badge{max-width:115px;overflow:hidden;text-overflow:ellipsis}.card{padding:15px}.auth-card{width:calc(100% - 28px)}.grid{grid-template-columns:1fr 1fr}.dashboard-heading{align-items:flex-start}.dashboard-heading h1{font-size:21px}.splash-logo{width:160px;height:160px;flex-basis:160px}th,td{padding:8px 6px}}
+@media(max-height:760px){.splash-content{justify-content:flex-start;padding-top:18px;padding-bottom:18px}.splash-logo{width:clamp(150px,27vh,210px);height:clamp(150px,27vh,210px)}#splash h1{margin-top:18px}.splash-subtitle{margin-top:12px}#splashMsg{margin-top:18px}#splash .count{min-height:82px;font-size:clamp(76px,16vh,108px)}#splash .bar{margin-top:20px}}
+@media(max-width:520px){.site-header{padding:10px 12px}.brand small{max-width:150px}.header-actions{gap:6px}.badge{max-width:115px;overflow:hidden;text-overflow:ellipsis}.card{padding:15px}.auth-card{width:calc(100% - 28px)}.grid{grid-template-columns:1fr 1fr}.dashboard-heading{align-items:flex-start}.dashboard-heading h1{font-size:21px}.splash-subtitle{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

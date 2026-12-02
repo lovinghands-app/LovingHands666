@@ -3,19 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a7a42">
+  <meta name="theme-color" content="#ffffff">
   <title>Loving Hands — Staffing &amp; Business Solutions</title>
   <link rel="icon" href="/logo.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="/styles.css?v=postgres-1">
-  <script src="/app.js?v=postgres-1" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=splash-countdown-2">
+  <script src="/app.js?v=splash-countdown-2" defer></script>
 </head>
 <body>
   <section id="splash" aria-label="Welcome to Loving Hands">
-    <div class="splash-logo"><img src="/logo.jpg" alt="Loving Hands logo"></div>
-    <h1>LOVING <span>HANDS</span></h1>
-    <p>STAFFING &amp; BUSINESS SOLUTIONS</p>
-    <p class="tagline">Professional · Trusted · Secure</p>
+    <div class="splash-content">
+      <div class="splash-logo"><img src="/logo.jpg" alt="Loving Hands logo"></div>
+      <h1><span class="loving">LOVING</span> <span class="hands">HANDS</span></h1>
+      <p class="splash-subtitle">STAFFING &amp; BUSINESS SOLUTIONS</p>
+      <p id="splashMsg">Welcome - Africa &amp; World</p>
+      <div class="count" id="countNum" aria-live="polite">4</div>
+      <p class="load" id="loadText">Loading... 0%</p>
+      <div class="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fillBar"></div></div>
+      <p class="tagline">Professional - Trusted - Secure</p>
+    </div>
   </section>
+
   <div id="app" class="hidden">
     <header class="site-header">
       <div class="brand"><div class="brand-logo"><img src="/logo.jpg" alt=""></div><div><strong>LOVING HANDS</strong><small>Staffing &amp; Business Solutions</small></div></div>
