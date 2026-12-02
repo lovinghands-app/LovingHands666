@@ -4,12 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>LOVING HANDS - Staffing & Business Solutions</title>
-<link rel="stylesheet" href="styles.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f5f5f5;color:#222}
+.hidden{display:none!important}
+#splash{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#splash .logo{width:150px;height:150px;border-radius:50%;background:#0a7a42;display:flex;align-items:center;justify-content:center;overflow:hidden;border:6px solid #d4af37;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+#splash .logo img{width:100%;height:100%;object-fit:cover}
+#splash h1{margin-top:18px;font-size:32px;letter-spacing:2px;color:#0a7a42}
+#splash h1 span{color:#d4af37}
+#splash p{color:#666;margin-top:6px;font-size:14px;letter-spacing:1px}
+#splashMsg{margin-top:12px;font-size:20px;font-weight:800;color:#222}
+#splash .count{margin-top:14px;font-size:52px;font-weight:900;color:#0a7a42;min-height:60px}
+#splash .load{margin-top:8px;color:#888;font-size:14px}
+#splash .load.small{font-size:12px}
+#splash .bar{width:220px;height:8px;background:#eee;border-radius:20px;margin-top:16px;overflow:hidden}
+#splash .fill{height:100%;width:0%;background:#0a7a42;transition:width .8s}
+header{background:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #d4af37;position:sticky;top:0;z-index:100}
+header .brand{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+header .mini{width:44px;height:44px;border-radius:50%;background:#0a7a42;overflow:hidden;display:flex;align-items:center;justify-content:center;border:2px solid #d4af37}
+header .mini img{width:100%;height:100%;object-fit:cover}
+header b{font-size:15px;color:#0a7a42;line-height:1.1}
+header small{font-size:11px;color:#888}
+.btn{border:0;padding:12px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btn-green{background:#0a7a42;color:#fff}
+.btn-gold{background:#d4af37;color:#222}
+.btn-outline{background:#fff;color:#0a7a42;border:2px solid #0a7a42}
+.btn-grey{background:#9a9a9a;color:#fff}
+.btn-locked{background:#d3d3d3;color:#555}
+.btn-red{background:#c00;color:#fff}
+.card{background:#fff;margin:14px;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:7px 0;font-size:15px;background:#fafafa}
+h2{font-size:22px;color:#0a7a42}
+.sub{color:#666;font-size:13px;margin:6px 0 14px}
+.label{font-size:12px;font-weight:700;color:#555;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:#f0f8f3;border-radius:12px;padding:14px;text-align:center}
+.stat b{font-size:20px;color:#0a7a42;display:block}
+.stat span{font-size:11px;color:#666}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+.row:last-child{border:0}
+.topnav{display:flex;gap:8px;margin:12px 14px;flex-wrap:wrap}
+.topnav button{flex:1;padding:11px;border-radius:10px;border:1px solid #ddd;background:#fff;font-weight:700;cursor:pointer;min-width:80px}
+.topnav button.active{background:#0a7a42;color:#fff;border-color:#0a7a42}
+.badge{background:#e6f4ec;color:#0a7a42;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.footer{text-align:center;color:#999;font-size:12px;padding:20px}
+.task-card{background:#fff;border:2px solid #0a7a42;border-radius:12px;padding:12px;margin-bottom:10px}
+.task-title{font-weight:800;font-size:14px;color:#000}
+.task-price{font-weight:900;font-size:13px;color:#0a7a42;white-space:nowrap}
+.ad-box{margin:10px 0;background:#0a7a42;color:#fff;border-radius:10px;padding:18px;text-align:center;font-weight:800;display:none}
+.ad-box small{display:block;font-weight:400;color:#d4af37;margin-top:6px}
+.sunday{background:#FFF3CD;border:2px solid #d4af37;border-radius:12px;padding:14px;margin:14px;text-align:center;font-weight:800}
+.staff{background:#111;color:#fff;padding:14px}
+.staff .task-card{background:#222;border-color:#d4af37;color:#fff}
+.staff .task-title{color:#fff}.staff .task-price{color:#d4af37}
+</style>
 </head>
 <body>
 
 <div id="splash">
-  <div class="logo"><img src="logo.png" alt="Loving Hands Logo"></div>
+  <div class="logo"><img src="logo.png" alt="Loving Hands"></div>
   <h1>LOVING <span>HANDS</span></h1>
   <p>STAFFING & BUSINESS SOLUTIONS</p>
   <div id="splashMsg">Welcome</div>
@@ -21,7 +75,7 @@
 
 <div id="app" class="hidden">
 <header>
-  <div class="brand"><div class="mini"><img src="logo.png" alt="Logo"></div><div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div></div>
+  <div class="brand" id="secretLogo"><div class="mini"><img src="logo.png" alt="LH"></div><div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div></div>
   <span class="badge" id="headerBadge">Welcome</span>
 </header>
 
@@ -50,19 +104,25 @@
 <div id="accountScreen" class="hidden">
   <div class="topnav">
     <button class="active" onclick="showTab('home',this)">Home</button>
+    <button onclick="showTab('tasks',this)">Tasks</button>
+    <button onclick="showTab('history',this)">History</button>
+    <button onclick="showTab('jobs',this)">Jobs</button>
     <button onclick="showTab('account',this)">My Account</button>
     <button onclick="showTab('refer',this)">Refer</button>
   </div>
   <div id="tab-home">
     <div class="card">
-      <h2 id="helloName">Hello 👋</h2>
+      <h2 id="helloName">Hello</h2>
       <p class="sub">Your Loving Hands dashboard</p>
       <div class="grid">
-        <div class="stat"><b id="bal">R 0.00</b><span>Balance</span></div>
+        <div class="stat"><b id="bal">$0.00</b><span>Balance</span></div>
         <div class="stat"><b id="refs">0</b><span>Referrals</span></div>
         <div class="stat"><b>Active</b><span>Status</span></div>
         <div class="stat"><b>Verified</b><span>Account</span></div>
       </div>
+      <div style="text-align:center;background:#FFF3CD;border:1px solid #d4af37;padding:8px;border-radius:10px;font-size:13px;font-weight:700">Welcome earned: <span id="welcomeEarned">$0.00 / $0.90</span></div>
+      <div style="text-align:center;margin-top:8px;font-size:13px">Deposit: <b id="depositPill">$0.00 / $5.00 to unlock LH tasks</b></div>
+      <button class="btn btn-gold" onclick="fakeDeposit()" style="margin-top:10px">Deposit $5 (Demo - Unlock LH)</button>
     </div>
     <div class="card"><h3>Your Account</h3>
       <div class="row"><span>Name</span><b id="accName">-</b></div>
@@ -70,6 +130,17 @@
       <div class="row"><span>Member Since</span><b id="accDate">-</b></div>
       <div class="row"><span>Referral Code</span><b id="accCode" style="color:#0a7a42">-</b></div>
     </div>
+  </div>
+  <div id="tab-tasks" class="hidden">
+    <div id="sundayBox" class="sunday hidden">Sunday Rest — Tasks Closed</div>
+    <div class="card"><h3>Welcome Tasks — 6 Only — One Time Only</h3><p class="sub">View Business Ad 15 seconds → Confirm → Earn. After 6 done, Welcome closes forever. Business Ads only - NO video, NO Follow, NO Share, NO Daily check-in.</p><div id="welcomeList"></div></div>
+    <div class="card"><h3>Locked Tasks — LH1 to LH10</h3><p class="sub">Unlock after Welcome 6 done + Deposit min $5. Same flow: View → 15s → Confirm → Viewed.</p><div id="lockedList"></div></div>
+  </div>
+  <div id="tab-history" class="hidden">
+    <div class="card"><h3>Task History</h3><p class="sub">Task Name • Date Done • Amount • Status Viewed / Locked / Pending</p><div id="historyList"></div></div>
+  </div>
+  <div id="tab-jobs" class="hidden">
+    <div class="card"><h3>Jobs List — NOT Tasks</h3><p class="sub">Jobs = Apply for job / Do job. Tasks = View Business Ad to earn. Do NOT mix them.</p><div class="row"><span>Workers upload CV</span><b>FREE</b></div><div class="row"><span>Employers pay to see worker contact</span><b>$5</b></div><div class="row"><span>Numbers in adverts</span><b>Strictly Rejected</b></div></div>
   </div>
   <div id="tab-account" class="hidden">
     <div class="card"><h3>My Account Details</h3>
@@ -88,9 +159,154 @@
     </div>
   </div>
 </div>
+
+<div id="staffBox" class="hidden staff card">
+  <h3 style="color:#fff">STAFF SIDE — Task Completions</h3>
+  <p class="sub" style="color:#ccc">Agent checks • Owner gives final approval. Agent CANNOT approve alone.</p>
+  <input id="staffPass" type="password" placeholder="Staff Password">
+  <select id="staffRole"><option value="agent">Login as Agent</option><option value="owner">Login as Owner</option></select>
+  <button class="btn btn-gold" onclick="staffLogin()">Enter Staff</button>
+  <div id="staffContent" class="hidden">
+    <p id="staffWho" style="margin-top:10px"></p>
+    <div id="blockedBox"></div>
+    <div id="staffList"></div>
+    <button class="btn btn-green" onclick="closeStaff()">Back to User Side</button>
+  </div>
+</div>
+
 <p class="footer">© 2026 Loving Hands Staffing & Business Solutions • Harare, Zimbabwe<br>Need help? WhatsApp Support</p>
 </div>
 
-<script src="app.js"></script>
-</body>
-</html>
+<script>
+const AGENT_PASS='Staff2026';
+const OWNER_PASS='Bandile2021';
+const MASTER_KEY='Bandile2021';
+function getUser(){ try{return JSON.parse(localStorage.getItem('lh_user')||'null')}catch(e){return null} }
+function saveUser(u){ localStorage.setItem('lh_user', JSON.stringify(u)) }
+function makeCode(email){ return 'LH-' + email.split('@')[0].toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6) + Math.floor(100+Math.random()*900) }
+function fmt(n){ return '$'+Number(n||0).toFixed(2) }
+function isSunday(){ return new Date().getDay()===0 }
+const WELCOME=[
+{id:'W1',name:'Welcome Task 1 — Loving Hands Jobs Ad',price:0.15},
+{id:'W2',name:'Welcome Task 2 — Staffing Solutions Ad',price:0.15},
+{id:'W3',name:'Welcome Task 3 — Send Money Ad',price:0.15},
+{id:'W4',name:'Welcome Task 4 — Investment Plans Ad',price:0.15},
+{id:'W5',name:'Welcome Task 5 — Advertise Your Business Ad',price:0.15},
+{id:'W6',name:'Welcome Task 6 — Refer & Earn Ad',price:0.15}];
+const LOCKED=[
+{id:'LH1',name:'Locked Task LH1 — Business Ad LH1',price:0.20},
+{id:'LH2',name:'Locked Task LH2 — Business Ad LH2',price:0.30},
+{id:'LH3',name:'Locked Task LH3 — Business Ad LH3',price:0.40},
+{id:'LH4',name:'Locked Task LH4 — Business Ad LH4',price:0.50},
+{id:'LH5',name:'Locked Task LH5 — Business Ad LH5',price:0.60},
+{id:'LH6',name:'Locked Task LH6 — Business Ad LH6',price:0.70},
+{id:'LH7',name:'Locked Task LH7 — Business Ad LH7',price:0.80},
+{id:'LH8',name:'Locked Task LH8 — Business Ad LH8',price:0.90},
+{id:'LH9',name:'Locked Task LH9 — Business Ad LH9',price:1.00},
+{id:'LH10',name:'Locked Task LH10 — Business Ad LH10',price:1.20}];
+function ensureFields(u){
+  if(!u) return null;
+  if(u.balance===undefined||u.balance===null) u.balance=0;
+  if(u.deposit===undefined) u.deposit=0;
+  if(!u.tasks) u.tasks={};
+  if(!u.history) u.history=[];
+  if(u.blocked===undefined) u.blocked=false;
+  if(typeof u.balance==='string') u.balance=parseFloat(u.balance.replace(/[^0-9.]/g,''))||0;
+  return u;
+}
+let saved = getUser();
+let splashMsgEl = document.getElementById('splashMsg');
+let loadTextEl = document.getElementById('loadText');
+if(saved){
+  splashMsgEl.textContent = 'Welcome Back' + (saved.name ? ', ' + saved.name : '');
+  loadTextEl.textContent = 'Loading...... Please wait';
+  loadTextEl.classList.remove('small');
+} else {
+  splashMsgEl.textContent = 'Welcome';
+  loadTextEl.textContent = 'Loading...';
+  loadTextEl.classList.add('small');
+}
+let count = 4;
+let countEl = document.getElementById('countNum');
+let fillEl = document.getElementById('fillBar');
+function tick(){
+  if(count <= 0){
+    document.getElementById('splash').style.display='none';
+    document.getElementById('app').classList.remove('hidden');
+    checkLogin();
+    return;
+  }
+  countEl.textContent = count;
+  fillEl.style.width = ((5 - count) * 25) + '%';
+  count--;
+  setTimeout(tick, 1000);
+}
+tick();
+function checkLogin(){
+  let u = getUser();
+  if(u){ showAccount(ensureFields(u)); }
+  else {
+    document.getElementById('authScreen').classList.remove('hidden');
+    document.getElementById('accountScreen').classList.add('hidden');
+  }
+}
+function showAccount(u){
+  u=ensureFields(u); saveUser(u);
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('accountScreen').classList.remove('hidden');
+  document.getElementById('headerBadge').textContent = 'Logged In';
+  document.getElementById('helloName').textContent = 'Hello, ' + (u.name||u.email.split('@')[0]);
+  document.getElementById('accName').textContent = u.name||u.email;
+  document.getElementById('accName2').textContent = u.name||u.email;
+  document.getElementById('accEmail').textContent = u.email;
+  document.getElementById('accEmail2').textContent = u.email;
+  document.getElementById('accDate').textContent = u.date||'Today';
+  document.getElementById('accCode').textContent = u.code;
+  document.getElementById('accCode2').textContent = u.code;
+  document.getElementById('referCodeBig').textContent = u.code;
+  document.getElementById('bal').textContent = fmt(u.balance);
+  document.getElementById('refs').textContent = u.refs||0;
+  renderTasks();
+}
+function login(){
+  let e=document.getElementById('email').value.trim();
+  let p=document.getElementById('password').value.trim();
+  let m=document.getElementById('authMsg');
+  if(!e || !e.includes('@')){ m.textContent='Please enter a valid email'; return; }
+  if(p.length<6){ m.textContent='Password must be at least 6 characters'; return; }
+  let u=getUser();
+  if(u && u.email===e){ showAccount(u); return; }
+  let nu=ensureFields({email:e, name:e.split('@')[0], code:makeCode(e), date:new Date().toLocaleDateString(), balance:0, refs:0});
+  saveUser(nu); showAccount(nu);
+}
+function register(){
+  let e=document.getElementById('email').value.trim();
+  let p=document.getElementById('password').value.trim();
+  let m=document.getElementById('authMsg');
+  if(!e || !e.includes('@')){ m.textContent='Please enter a valid email to create account'; return; }
+  if(p.length<6){ m.textContent='Choose a password (min 6 characters)'; return; }
+  let nu=ensureFields({email:e, name:e.split('@')[0], code:makeCode(e), date:new Date().toLocaleDateString(), balance:0, refs:0});
+  saveUser(nu); showAccount(nu);
+}
+function logout(){ localStorage.removeItem('lh_user'); location.reload(); }
+function showTab(name,btn){
+  document.querySelectorAll('.topnav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['home','tasks','history','jobs','account','refer'].forEach(k=>document.getElementById('tab-'+k).classList.add('hidden'));
+  document.getElementById('tab-'+name).classList.remove('hidden');
+}
+function copyCode(){
+  let u=getUser(); if(!u) return;
+  navigator.clipboard.writeText(u.code).then(()=>{ document.getElementById('copyMsg').textContent='Copied! Share it with friends.' });
+}
+function fakeDeposit(){ let u=ensureFields(getUser()); if(!u) return; u.deposit=5; saveUser(u); showAccount(u); alert('Deposit $5 recorded. LH Tasks unlocked if Welcome done.'); }
+function renderTasks(){
+  let u=ensureFields(getUser()); if(!u) return;
+  if(u.blocked){ alert('Account blocked: time cheat detected. Reward removed. Contact Owner to unblock.'); return; }
+  let wEarned=WELCOME.reduce((s,t)=>s+(u.tasks[t.id]==='viewed'?t.price:0),0);
+  document.getElementById('welcomeEarned').textContent=`${fmt(wEarned)} / $0.90`;
+  document.getElementById('depositPill').textContent=`${fmt(u.deposit)} / $5.00 to unlock LH tasks`;
+  document.getElementById('sundayBox').classList.toggle('hidden',!isSunday());
+  let welcomeDone=WELCOME.every(t=>u.tasks[t.id]==='viewed');
+  let unlocked=welcomeDone&&u.deposit>=5;
+  document.get
