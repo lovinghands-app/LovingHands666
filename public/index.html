@@ -11,7 +11,7 @@
   <div class="logo"><img src="logo.png" alt="Loving Hands"></div>
   <h1>LOVING <span>HANDS</span></h1>
   <p>STAFFING & BUSINESS SOLUTIONS</p>
-  <div id="splashMsg">Welcome</div>
+  <div id="splashMsg">Welcome - Africa & World</div>
   <div class="count" id="countNum">4</div>
   <div class="load" id="loadText">Loading...</div>
   <div class="bar"><div class="fill" id="fillBar"></div></div>
@@ -19,28 +19,32 @@
 </div>
 <div id="app" class="hidden">
 <header>
-  <div class="brand" id="secretLogo"><div class="mini"><img src="logo.png" alt="LH"></div><div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div></div>
+  <div class="brand" id="secretLogo"><div class="mini"><img src="logo.png" alt="LH"></div><div><b>LOVING HANDS</b><br><small>Africa & World - Staffing</small></div></div>
   <span class="badge" id="headerBadge">Welcome</span>
 </header>
 <div id="authScreen">
   <div class="card" style="text-align:center">
     <h2>Welcome Back</h2>
-    <p class="sub">Sign in to your Loving Hands account. New here? Create a free account below.</p>
+    <p class="sub">Join Loving Hands - Africa & World. If a friend invited you, enter their code - they earn $0.10.</p>
+    <div class="label" style="text-align:left">Full Name (for new account)</div>
+    <input id="fullName" type="text" placeholder="Your full name">
     <div class="label" style="text-align:left">Email Address</div>
     <input id="email" type="email" placeholder="you@example.com">
     <div class="label" style="text-align:left">Password</div>
     <input id="password" type="password" placeholder="Enter password (min 6)">
+    <div class="label" style="text-align:left">Referral Code (Optional)</div>
+    <input id="refInput" type="text" placeholder="e.g. LHJOHN-123">
     <button class="btn btn-green" onclick="login()" style="margin-top:10px">Sign In Securely</button>
     <button class="btn btn-gold" onclick="register()" style="margin-top:10px">Create New Account</button>
-    <p style="font-size:12px;color:#888;margin-top:12px">By continuing you agree to our Terms & Privacy Policy. Your account is saved on this device.</p>
+    <p style="font-size:12px;color:#888;margin-top:12px">By continuing you agree to our Terms & Privacy Policy.</p>
     <p id="authMsg" style="color:#c00;font-size:13px;margin-top:8px"></p>
   </div>
   <div class="card">
     <h3 style="color:#0a7a42">Why Loving Hands?</h3>
-    <div class="row"><span>[OK] Verified Jobs</span><span>Daily</span></div>
-    <div class="row"><span>[OK] Referral Rewards</span><span>Cash</span></div>
-    <div class="row"><span>[OK] Fast Support</span><span>WhatsApp</span></div>
-    <div class="row"><span>[OK] Trusted in Zimbabwe</span><span>Since 2024</span></div>
+    <div class="row"><span>✅ Verified Jobs - Africa & World</span><span>Daily</span></div>
+    <div class="row"><span>✅ Referral Rewards - $0.10</span><span>Cash</span></div>
+    <div class="row"><span>✅ Business Adverts - International</span><span>Daily</span></div>
+    <div class="row"><span>✅ Trusted - Africa First</span><span>Since 2024</span></div>
   </div>
 </div>
 <div id="accountScreen" class="hidden">
@@ -49,22 +53,25 @@
     <button onclick="showTab('tasks',this)">Tasks</button>
     <button onclick="showTab('history',this)">History</button>
     <button onclick="showTab('jobs',this)">Jobs</button>
+    <button onclick="showTab('chat',this)">Chat 💬 <span id="chatBadge" class="pill" style="display:none">NEW</span></button>
     <button onclick="showTab('account',this)">My Account</button>
     <button onclick="showTab('refer',this)">Refer</button>
+    <button onclick="showTab('wallet',this)">Wallet</button>
   </div>
   <div id="tab-home">
     <div class="card">
       <h2 id="helloName">Hello</h2>
-      <p class="sub">Your Loving Hands dashboard</p>
+      <p class="sub">Your Loving Hands dashboard - Africa & World</p>
       <div class="grid">
         <div class="stat"><b id="bal">$0.00</b><span>Balance</span></div>
         <div class="stat"><b id="refs">0</b><span>Referrals</span></div>
+        <div class="stat"><b id="depStat">$0.00</b><span>Deposit</span></div>
         <div class="stat"><b>Active</b><span>Status</span></div>
-        <div class="stat"><b>Verified</b><span>Account</span></div>
       </div>
       <div style="text-align:center;background:#FFF3CD;border:1px solid #d4af37;padding:8px;border-radius:10px;font-size:13px;font-weight:700">Welcome earned: <span id="welcomeEarned">$0.00 / $0.90</span></div>
       <div style="text-align:center;margin-top:8px;font-size:13px">Deposit: <b id="depositPill">$0.00 / $5.00 to unlock LH tasks</b></div>
-      <button class="btn btn-gold" onclick="fakeDeposit()" style="margin-top:10px">Deposit $5 (Demo - Unlock LH)</button>
+      <button class="btn btn-gold" onclick="recordDeposit()" style="margin-top:10px">I Paid $5 Deposit - Record It</button>
+      <p style="font-size:11px;color:#888;text-align:center;margin-top:6px">Pay EcoCash / Bank / Mobile Money to Owner, then tap to record. Owner approves in Staff Side.</p>
     </div>
     <div class="card"><h3>Your Account</h3>
       <div class="row"><span>Name</span><b id="accName">-</b></div>
@@ -74,48 +81,84 @@
     </div>
   </div>
   <div id="tab-tasks" class="hidden">
-    <div id="sundayBox" class="sunday hidden">Sunday Rest - Tasks Closed</div>
-    <div class="card"><h3>Welcome Tasks - 6 Only - One Time Only</h3><p class="sub">View Business Ad 15 seconds - Confirm - Earn. After 6 done, Welcome closes forever. Business Ads only - NO video, NO Follow, NO Share, NO Daily check-in.</p><div id="welcomeList"></div></div>
-    <div class="card"><h3>Locked Tasks - LH1 to LH10</h3><p class="sub">Unlock after Welcome 6 done + Deposit min $5. Same flow: View - 15s - Confirm - Viewed.</p><div id="lockedList"></div></div>
+    <div id="sundayBox" class="sunday hidden">Sunday Rest - Tasks Closed - Come back Monday. Jobs, Chat & History still open.</div>
+    <div class="card"><h3>Welcome Tasks - 6 Only - Africa & World Adverts</h3><p class="sub">View International Business Ad 15 seconds - Confirm - Earn. After 6 done, Welcome closes forever.</p><div id="welcomeList"></div></div>
+    <div class="card"><h3>Locked Tasks - LH1 to LH10 - International</h3><p class="sub">Unlock after Welcome 6 done + Deposit $5 approved.</p><div id="lockedList"></div></div>
   </div>
   <div id="tab-history" class="hidden">
-    <div class="card"><h3>Task History</h3><p class="sub">Task Name - Date Done - Amount - Status Viewed / Locked / Pending</p><div id="historyList"></div></div>
+    <div class="card"><h3>Task History</h3><p class="sub">Task / Job / Referral / Deposit / Withdraw</p><div id="historyList"></div></div>
   </div>
   <div id="tab-jobs" class="hidden">
-    <div class="card"><h3>Jobs List - NOT Tasks</h3><p class="sub">Jobs = Apply for job / Do job. Tasks = View Business Ad to earn. Do NOT mix them.</p><div class="row"><span>Workers upload CV</span><b>FREE</b></div><div class="row"><span>Employers pay to see worker contact</span><b>$5</b></div><div class="row"><span>Numbers in adverts</span><b>Strictly Rejected</b></div></div>
+    <div class="card"><h3>Jobs List - Africa & World - NOT Tasks</h3><p class="sub">Jobs = Apply for job / Do job. Tasks = View Business Ad to earn. Owner posts new jobs daily.</p><div id="jobsList"></div>
+    <div class="row"><span>Workers upload CV</span><b>FREE</b></div><div class="row"><span>Employers pay to see worker contact</span><b>$5</b></div><div class="row"><span>Numbers in adverts</span><b>Strictly Rejected</b></div></div>
+  </div>
+  <div id="tab-chat" class="hidden">
+    <div class="card"><h3>Chat With Loving Hands 💬</h3><p class="sub">Ask anything - Jobs, Tasks, Deposit, Withdraw, Referral. Owner replies here in the app.</p>
+      <div id="chatList" style="max-height:300px;overflow-y:auto"></div>
+      <input id="chatInput" type="text" placeholder="Type your question here...">
+      <button class="btn btn-green" onclick="sendChat()">Send Message</button>
+    </div>
   </div>
   <div id="tab-account" class="hidden">
     <div class="card"><h3>My Account Details</h3>
       <div class="row"><span>Name</span><b id="accName2">-</b></div>
       <div class="row"><span>Email</span><b id="accEmail2">-</b></div>
       <div class="row"><span>Referral Code</span><b id="accCode2">-</b></div>
+      <div class="row"><span>Deposit</span><b id="accDep2">-</b></div>
       <div class="row"><span>Status</span><span class="badge">Active</span></div>
       <button class="btn btn-outline" onclick="logout()" style="margin-top:14px">Log Out</button>
     </div>
   </div>
   <div id="tab-refer" class="hidden">
-    <div class="card" style="text-align:center"><h3>Invite & Earn</h3><p class="sub">Share your code. When friends join, you earn.</p>
+    <div class="card" style="text-align:center"><h3>Invite & Earn $0.10</h3><p class="sub">Share your code worldwide. When a friend creates account with your code, you get $0.10 REAL.</p>
       <div style="background:#f0f8f3;padding:14px;border-radius:12px;font-size:22px;font-weight:900;color:#0a7a42;letter-spacing:2px" id="referCodeBig">-</div>
       <button class="btn btn-green" onclick="copyCode()" style="margin-top:12px">Copy Referral Code</button>
       <p id="copyMsg" style="font-size:12px;color:#0a7a42;margin-top:8px"></p>
+      <p class="sub">My referrals: <b id="referCount">0</b> | Earned: <b id="referEarned">$0.00</b></p>
     </div>
+  </div>
+  <div id="tab-wallet" class="hidden">
+    <div class="card"><h3>My Wallet</h3>
+      <div class="row"><span>Balance</span><b id="walBal">$0.00</b></div>
+      <div class="row"><span>Deposit Paid</span><b id="walDep">$0.00</b></div>
+      <div class="row"><span>Total Earned</span><b id="walEarned">$0.00</b></div>
+      <div class="label">Withdraw Amount ($)</div>
+      <input id="wdAmount" type="number" placeholder="e.g. 5" min="1">
+      <div class="label">Mobile Money Number for Withdraw</div>
+      <input id="wdNumber" type="tel" placeholder="077... / +254... / +234...">
+      <button class="btn btn-green" onclick="requestWithdraw()" style="margin-top:10px">Request Withdraw</button>
+      <p id="wdMsg" style="font-size:12px;color:#0a7a42;margin-top:8px"></p>
+      <p class="sub">Min $1. Owner approves in Staff Side.</p>
+    </div>
+    <div class="card"><h3>Withdraw Requests</h3><div id="wdList"></div></div>
   </div>
 </div>
 <div id="staffBox" class="hidden staff card">
-  <h3 style="color:#fff">STAFF SIDE - Task Completions</h3>
-  <p class="sub" style="color:#ccc">Agent checks - Owner gives final approval. Agent CANNOT approve alone.</p>
+  <h3 style="color:#fff">STAFF SIDE - OWNER CONTROL</h3>
+  <p class="sub" style="color:#ccc">Agent checks - Owner approves. Agent CANNOT approve alone.</p>
   <input id="staffPass" type="password" placeholder="Staff Password">
   <select id="staffRole"><option value="agent">Login as Agent</option><option value="owner">Login as Owner</option></select>
   <button class="btn btn-gold" onclick="staffLogin()">Enter Staff</button>
   <div id="staffContent" class="hidden">
     <p id="staffWho" style="margin-top:10px"></p>
-    <div id="blockedBox"></div>
+    <div class="card" style="background:#222;border-color:#d4af37;margin:10px 0">
+      <h3 style="color:#d4af37">OWNER - Post New Vacancy</h3>
+      <input id="jobTitle" type="text" placeholder="Job Title - e.g. Maid - Nairobi, Kenya">
+      <input id="jobPay" type="text" placeholder="Pay - e.g. $180 / month">
+      <input id="jobDesc" type="text" placeholder="Description - duties, requirements">
+      <button class="btn btn-gold" onclick="ownerPostJob()">Post Vacancy - Show To All Users</button>
+      <p id="jobMsg" style="font-size:12px;color:#d4af37;margin-top:8px"></p>
+    </div>
+    <div class="card" style="background:#222;border-color:#d4af37;margin:10px 0">
+      <h3 style="color:#d4af37">OWNER - Reply To Chats</h3>
+      <div id="staffChatList"></div>
+    </div>
     <div id="staffList"></div>
     <button class="btn btn-green" onclick="closeStaff()">Back to User Side</button>
   </div>
 </div>
-<p class="footer">© 2026 Loving Hands Staffing & Business Solutions - Harare, Zimbabwe<br>Need help? WhatsApp Support</p>
+<p class="footer">© 2026 Loving Hands Staffing & Business Solutions - Africa & World<br>Need help? Chat in App</p>
 </div>
 <script src="app.js"></script>
 </body>
-</html>
+                                             </html>
