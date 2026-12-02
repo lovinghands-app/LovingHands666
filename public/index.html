@@ -4,18 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>LOVING HANDS - Staffing & Business Solutions</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-<div id="splash"><div class="logo"><img src="logo.jpg" alt="Loving Hands"></div><h1>LOVING <span>HANDS</span></h1><p>STAFFING & BUSINESS SOLUTIONS</p><div id="splashMsg">Welcome</div><div class="count" id="countNum">4</div><div class="load" id="loadText">Loading...</div><div class="bar"><div class="fill" id="fillBar"></div></div><p style="margin-top:20px;font-size:12px;color:#aaa">Professional - Trusted - Secure</p></div>
+<div id="splash"><div class="logo"><img src="logo.jpg?v=3" onerror="this.onerror=null;this.src='logo.png';this.onerror=function(){this.onerror=null;this.src='public/logo.jpg'}" alt="Loving Hands"></div><h1>LOVING <span>HANDS</span></h1><p>STAFFING & BUSINESS SOLUTIONS</p><div id="splashMsg">Welcome</div><div class="count" id="countNum">4</div><div class="load" id="loadText">Loading...</div><div class="bar"><div class="fill" id="fillBar"></div></div><p style="margin-top:20px;font-size:12px;color:#aaa">Professional - Trusted - Secure</p></div>
 <div id="app" class="hidden">
-<header><div class="brand" id="secretLogo"><div class="mini"><img src="logo.jpg" alt="LH"></div><div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div></div><span class="badge" id="headerBadge">Welcome</span></header>
+<header><div class="brand" id="secretLogo"><div class="mini"><img src="logo.jpg?v=3" onerror="this.onerror=null;this.src='logo.png';this.onerror=function(){this.onerror=null;this.src='public/logo.jpg'}" alt="LH"></div><div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div></div><span class="badge" id="headerBadge">Welcome</span></header>
 <div id="authScreen">
 <div class="card" style="text-align:center"><h2>Welcome Back</h2><p class="sub">Phone + Password. Email optional. No OTP.</p>
-<div class="label" style="text-align:left">Full Name</div><input id="fullName" type="text" placeholder="Your full name">
-<div class="label" style="text-align:left">Phone WITH Country Code</div><input id="phone" type="tel" placeholder="+27798951613">
-<div class="label" style="text-align:left">Email (Optional)</div><input id="emailOpt" type="email" placeholder="Optional">
-<div class="label" style="text-align:left">Password - Min 8, 1 Uppercase, 1 Number</div><div style="position:relative"><input id="password" type="password" placeholder="e.g. Loving123"><span onclick="toggleEye()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer">👁️</span></div>
+<div class="label" style="text-align:left">Full Name</div><input id="fullName" type="text" placeholder="Your full name" autocomplete="name">
+<div class="label" style="text-align:left">Phone WITH Country Code</div><input id="phone" type="tel" placeholder="+27798951613" autocomplete="tel">
+<div class="label" style="text-align:left">Email (Optional)</div><input id="emailOpt" type="email" placeholder="Optional" autocomplete="email">
+<div class="label" style="text-align:left">Password - Min 8, 1 Uppercase, 1 Number</div><div style="position:relative"><input id="password" type="password" placeholder="e.g. Loving123" autocomplete="current-password"><span onclick="toggleEye()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer">👁️</span></div>
 <div class="label" style="text-align:left">Referral Code (Optional)</div><input id="refInput" type="text" placeholder="e.g. LH1613-123">
 <button type="button" class="btn btn-green" onclick="login()" style="margin-top:10px">Sign In Securely</button><button type="button" class="btn btn-gold" onclick="register()" style="margin-top:10px">Create New Account</button>
 <p style="font-size:12px;color:#888;margin-top:12px">One Phone = One Account.</p><p id="authMsg" style="color:#c00;font-size:14px;font-weight:700"></p><p id="authOk" style="color:#0a7a42;font-size:14px;font-weight:700"></p></div>
@@ -38,6 +39,6 @@
 <div id="staffBox" class="hidden staff card"><h3 style="color:#0a7a42">STAFF SIDE - HIDDEN</h3><p class="sub">Agent checks - Owner approves. Agent CANNOT approve alone.</p><input id="staffPass" type="password" placeholder="Staff Password"><select id="staffRole"><option value="agent">Login as Agent</option><option value="owner">Login as Owner</option></select><button type="button" class="btn btn-gold" onclick="staffLogin()">Enter Staff</button><div id="staffContent" class="hidden"><p id="staffWho"></p><div class="card"><h3>OWNER - Post Jobs Advert</h3><input id="jobTitle" type="text" placeholder="Job Title - NO numbers"><input id="jobPay" type="text" placeholder="Pay"><input id="jobDesc" type="text" placeholder="Description - NO numbers"><button type="button" class="btn btn-gold" onclick="ownerPostJob()">Post Jobs Advert</button><p id="jobMsg"></p></div><div class="card"><h3>OWNER - Secret Code</h3><input id="ownerSecret" type="password" placeholder="Owner secret code"><button type="button" class="btn btn-outline" onclick="ownerSaveSecret()">Save Secret Code</button></div><div class="card"><h3>Support Chats - Mrs Viljoen</h3><div id="staffChatList"></div></div><div id="staffTaskList"></div><div id="staffJobList"></div><div id="staffCVList"></div><div id="staffList"></div><button type="button" class="btn btn-green" onclick="closeStaff()">Back to User Side</button></div></div>
 <p class="footer">© 2026 Loving Hands - Africa & World<br>Verified Support: Mrs Viljoen | eWallet: Mr Viljoen | EcoCash: Charity</p>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
-</html>
+                                                                                                                                                     </html>
