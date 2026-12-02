@@ -1,216 +1,148 @@
-const AGENT_PASS='Staff2026';
-const OWNER_PASS='Bandile2021';
-const MASTER_KEY='Bandile2021';
-function getUser(){ try{return JSON.parse(localStorage.getItem('lh_user')||'null')}catch(e){return null} }
-function saveUser(u){ localStorage.setItem('lh_user', JSON.stringify(u)) }
-function makeCode(email){ return 'LH-' + email.split('@')[0].toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6) + Math.floor(100+Math.random()*900) }
-function fmt(n){ return '$'+Number(n||0).toFixed(2) }
-function isSunday(){ return new Date().getDay()===0 }
-const WELCOME=[
-{id:'W1',name:'Welcome Task 1 - Loving Hands Jobs Ad',price:0.15},
-{id:'W2',name:'Welcome Task 2 - Staffing Solutions Ad',price:0.15},
-{id:'W3',name:'Welcome Task 3 - Send Money Ad',price:0.15},
-{id:'W4',name:'Welcome Task 4 - Investment Plans Ad',price:0.15},
-{id:'W5',name:'Welcome Task 5 - Advertise Your Business Ad',price:0.15},
-{id:'W6',name:'Welcome Task 6 - Refer & Earn Ad',price:0.15}];
-const LOCKED=[
-{id:'LH1',name:'Locked Task LH1 - Business Ad LH1',price:0.20},
-{id:'LH2',name:'Locked Task LH2 - Business Ad LH2',price:0.30},
-{id:'LH3',name:'Locked Task LH3 - Business Ad LH3',price:0.40},
-{id:'LH4',name:'Locked Task LH4 - Business Ad LH4',price:0.50},
-{id:'LH5',name:'Locked Task LH5 - Business Ad LH5',price:0.60},
-{id:'LH6',name:'Locked Task LH6 - Business Ad LH6',price:0.70},
-{id:'LH7',name:'Locked Task LH7 - Business Ad LH7',price:0.80},
-{id:'LH8',name:'Locked Task LH8 - Business Ad LH8',price:0.90},
-{id:'LH9',name:'Locked Task LH9 - Business Ad LH9',price:1.00},
-{id:'LH10',name:'Locked Task LH10 - Business Ad LH10',price:1.20}];
-function ensureFields(u){
-  if(!u) return null;
-  if(u.balance===undefined||u.balance===null) u.balance=0;
-  if(u.deposit===undefined) u.deposit=0;
-  if(!u.tasks) u.tasks={};
-  if(!u.history) u.history=[];
-  if(u.blocked===undefined) u.blocked=false;
-  if(typeof u.balance==='string') u.balance=parseFloat(u.balance.replace(/[^0-9.]/g,''))||0;
-  return u;
-}
-let saved = getUser();
-let splashMsgEl = document.getElementById('splashMsg');
-let loadTextEl = document.getElementById('loadText');
-if(saved){
-  splashMsgEl.textContent = 'Welcome Back' + (saved.name ? ', ' + saved.name : '');
-  loadTextEl.textContent = 'Loading...... Please wait';
-  loadTextEl.classList.remove('small');
-} else {
-  splashMsgEl.textContent = 'Welcome';
-  loadTextEl.textContent = 'Loading...';
-  loadTextEl.classList.add('small');
-}
-let count = 4;
-let countEl = document.getElementById('countNum');
-let fillEl = document.getElementById('fillBar');
-function tick(){
-  if(count <= 0){
-    document.getElementById('splash').style.display='none';
-    document.getElementById('app').classList.remove('hidden');
-    checkLogin();
-    return;
-  }
-  countEl.textContent = count;
-  fillEl.style.width = ((5 - count) * 25) + '%';
-  count--;
-  setTimeout(tick, 1000);
-}
-tick();
-function checkLogin(){
-  let u = getUser();
-  if(u){ showAccount(ensureFields(u)); }
-  else {
-    document.getElementById('authScreen').classList.remove('hidden');
-    document.getElementById('accountScreen').classList.add('hidden');
-  }
-}
-function showAccount(u){
-  u=ensureFields(u); saveUser(u);
-  document.getElementById('authScreen').classList.add('hidden');
-  document.getElementById('accountScreen').classList.remove('hidden');
-  document.getElementById('headerBadge').textContent = 'Logged In';
-  document.getElementById('helloName').textContent = 'Hello, ' + (u.name||u.email.split('@')[0]);
-  document.getElementById('accName').textContent = u.name||u.email;
-  document.getElementById('accName2').textContent = u.name||u.email;
-  document.getElementById('accEmail').textContent = u.email;
-  document.getElementById('accEmail2').textContent = u.email;
-  document.getElementById('accDate').textContent = u.date||'Today';
-  document.getElementById('accCode').textContent = u.code;
-  document.getElementById('accCode2').textContent = u.code;
-  document.getElementById('referCodeBig').textContent = u.code;
-  document.getElementById('bal').textContent = fmt(u.balance);
-  document.getElementById('refs').textContent = u.refs||0;
-  renderTasks();
-}
-function login(){
-  let e=document.getElementById('email').value.trim();
-  let p=document.getElementById('password').value.trim();
-  let m=document.getElementById('authMsg');
-  if(!e || !e.includes('@')){ m.textContent='Please enter a valid email'; return; }
-  if(p.length<6){ m.textContent='Password must be at least 6 characters'; return; }
-  let u=getUser();
-  if(u && u.email===e){ showAccount(u); return; }
-  let nu=ensureFields({email:e, name:e.split('@')[0], code:makeCode(e), date:new Date().toLocaleDateString(), balance:0, refs:0});
-  saveUser(nu); showAccount(nu);
+// INTERNATIONAL ADVERTS - AFRICA FIRST, WORLD TOO
+const WELCOME_TASKS=[
+{id:'W1',title:'W1 - Nairobi Cleaning Co. - Kenya',pay:0.15,ad:'Nairobi Cleaning Co. - Homes & Offices in Nairobi, Kenya - Book Today - Trusted & Verified'},
+{id:'W2',title:'W2 - Lagos Food Market - Nigeria',pay:0.15,ad:'Lagos Food Market - Fresh Food & Groceries - Ikeja, Lagos, Nigeria - Daily Delivery'},
+{id:'W3',title:'W3 - Cape Town Taxi - South Africa',pay:0.15,ad:'Cape Town Taxi - Safe Rides in Cape Town, South Africa - Day & Night Service'},
+{id:'W4',title:'W4 - Accra Fashion House - Ghana',pay:0.15,ad:'Accra Fashion House - African Fashion - Ankara & Kente - Accra, Ghana - Shop Now'},
+{id:'W5',title:'W5 - Dar es Salaam Grocer - Tanzania',pay:0.15,ad:'Dar es Salaam Grocer - Fresh Vegetables Daily - Low Prices - Dar es Salaam, Tanzania'},
+{id:'W6',title:'W6 - Kampala Tech Fix - Uganda',pay:0.15,ad:'Kampala Tech Fix - Phone Repair - Screens & Batteries - Kampala, Uganda - Fast Service'}
+];
+const LOCKED_TASKS=[
+{id:'LH1',title:'LH1 - Johannesburg Uniforms - South Africa',pay:0.20,ad:'Johannesburg Uniforms - Quality School Uniforms - Johannesburg, South Africa'},
+{id:'LH2',title:'LH2 - Abuja Real Estate - Nigeria',pay:0.20,ad:'Abuja Real Estate - Plots & Houses - Abuja, Nigeria - Verified Agents'},
+{id:'LH3',title:'LH3 - Mombasa Tours - Kenya',pay:0.20,ad:'Mombasa Tours - Beach Holidays - Mombasa, Kenya - Book Your Trip'},
+{id:'LH4',title:'LH4 - Kumasi Gold Jewellery - Ghana',pay:0.25,ad:'Kumasi Gold Jewellery - Pure Gold - Kumasi, Ghana - Trusted Since 2010'},
+{id:'LH5',title:'LH5 - Lusaka Farm Fresh - Zambia',pay:0.25,ad:'Lusaka Farm Fresh - Fresh Eggs & Chicken - Lusaka, Zambia'},
+{id:'LH6',title:'LH6 - London Cleaning - UK',pay:0.30,ad:'London Cleaning - Homes & Offices - London, UK - Book Online'},
+{id:'LH7',title:'LH7 - Dubai Gold Souk - UAE',pay:0.30,ad:'Dubai Gold Souk - Gold & Watches - Dubai, UAE - Best Prices'},
+{id:'LH8',title:'LH8 - New York Taxi - USA',pay:0.35,ad:'New York Taxi - Safe Rides - New York, USA - 24/7 Service'},
+{id:'LH9',title:'LH9 - Mumbai Spice Market - India',pay:0.35,ad:'Mumbai Spice Market - Fresh Spices - Mumbai, India - Worldwide Shipping'},
+{id:'LH10',title:'LH10 - Toronto Care Jobs - Canada',pay:0.40,ad:'Toronto Care Jobs - Caregivers Needed - Toronto, Canada - Apply Today'}
+];
+const DEFAULT_JOBS=[
+{id:'J1',title:'House Maid - Nairobi, Kenya',pay:'$180 / month',desc:'Full-time maid - Cleaning, cooking. Nairobi, Kenya. ID & references.'},
+{id:'J2',title:'Security Guard - Johannesburg, South Africa',pay:'$220 / month',desc:'Night shift guard. Johannesburg, SA. Training certificate.'},
+{id:'J3',title:'Shop Assistant - Lagos, Nigeria',pay:'$150 / month',desc:'Till, stock, customer service. Lagos, Nigeria. English.'},
+{id:'J4',title:'Driver - Accra, Ghana',pay:'$200 / month',desc:'Licence + defensive driving. Delivery around Accra, Ghana.'},
+{id:'J5',title:'Caregiver - London, UK',pay:'£900 / month',desc:'Elderly care. London, UK. Experience + work permit.'},
+{id:'J6',title:'Cleaner - Dubai, UAE',pay:'$350 / month',desc:'Hotel cleaner. Dubai, UAE. Accommodation provided.'}
+];
+let users=JSON.parse(localStorage.getItem('lh_users')||'{}');
+let current=localStorage.getItem('lh_current')||'';
+let jobs=JSON.parse(localStorage.getItem('lh_jobs')||'null')||DEFAULT_JOBS;
+let chats=JSON.parse(localStorage.getItem('lh_chats')||'{}');
+let taps=0,timer=null,timerLeft=0,staffRole='agent';
+function save(){localStorage.setItem('lh_users',JSON.stringify(users)); localStorage.setItem('lh_jobs',JSON.stringify(jobs)); localStorage.setItem('lh_chats',JSON.stringify(chats)); if(current) localStorage.setItem('lh_current',current);}
+function me(){return users[current];}
+function fmt(n){return '$'+Number(n||0).toFixed(2);}
+function isSunday(){return new Date().getDay()===0;}
+function codeFor(email){return 'LH'+(email||'').replace(/[^a-z0-9]/gi,'').slice(0,4).toUpperCase()+'-'+Math.floor(100+Math.random()*900);}
+window.addEventListener('DOMContentLoaded',()=>{
+  let c=4; const cn=document.getElementById('countNum'),fb=document.getElementById('fillBar');
+  const iv=setInterval(()=>{c--; if(cn)cn.textContent=c; if(fb)fb.style.width=((4-c)/4*100)+'%'; if(c<=0){clearInterval(iv); const s=document.getElementById('splash'); if(s)s.style.display='none'; const a=document.getElementById('app'); if(a)a.classList.remove('hidden'); if(current&&me()) showAccount();}},1000);
+  const logo=document.getElementById('secretLogo'); if(logo) logo.addEventListener('click',()=>{taps++; if(taps>=5){taps=0; const b=document.getElementById('staffBox'); if(b){b.classList.remove('hidden'); b.scrollIntoView({behavior:'smooth'});}}});
+});
+function showTab(name,btn){
+  ['home','tasks','history','jobs','chat','account','refer','wallet'].forEach(t=>{const el=document.getElementById('tab-'+t); if(el) el.classList.toggle('hidden',t!==name);});
+  document.querySelectorAll('.topnav button').forEach(b=>b.classList.remove('active')); if(btn)btn.classList.add('active');
+  if(name==='history') renderHistory(); if(name==='tasks') renderTasks(); if(name==='jobs') renderJobs(); if(name==='home') renderHome(); if(name==='refer') renderHome(); if(name==='wallet') renderWallet(); if(name==='chat') renderChat();
 }
 function register(){
-  let e=document.getElementById('email').value.trim();
-  let p=document.getElementById('password').value.trim();
-  let m=document.getElementById('authMsg');
-  if(!e || !e.includes('@')){ m.textContent='Please enter a valid email to create account'; return; }
-  if(p.length<6){ m.textContent='Choose a password (min 6 characters)'; return; }
-  let nu=ensureFields({email:e, name:e.split('@')[0], code:makeCode(e), date:new Date().toLocaleDateString(), balance:0, refs:0});
-  saveUser(nu); showAccount(nu);
+  const name=document.getElementById('fullName').value.trim(),email=document.getElementById('email').value.trim().toLowerCase(),pass=document.getElementById('password').value,ref=document.getElementById('refInput').value.trim().toUpperCase();
+  const msg=document.getElementById('authMsg');
+  if(!name){msg.textContent='Enter your full name.';return;}
+  if(!email||!email.includes('@')){msg.textContent='Enter a valid email.';return;}
+  if(!pass||pass.length<6){msg.textContent='Password min 6.';return;}
+  if(users[email]){msg.textContent='Account exists - please Sign In.';return;}
+  const code=codeFor(email);
+  users[email]={name,email,pass,code,balance:0,deposit:0,depositPending:0,refs:0,joined:new Date().toLocaleDateString(),done:[],history:[],applied:[],withdrawals:[],referredBy:ref||''};
+  if(ref){ const referrer=Object.values(users).find(u=>u.code===ref); if(referrer&&referrer.email!==email){ referrer.refs=(referrer.refs||0)+1; referrer.balance=Number((referrer.balance+0.10).toFixed(2)); referrer.history.unshift({id:'REF',title:'Referral Bonus - '+name+' joined with your code',pay:0.10,date:new Date().toLocaleString(),status:'Paid'}); } }
+  current=email; save(); showAccount();
 }
-function logout(){ localStorage.removeItem('lh_user'); location.reload(); }
-function showTab(name,btn){
-  document.querySelectorAll('.topnav button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  ['home','tasks','history','jobs','account','refer'].forEach(k=>document.getElementById('tab-'+k).classList.add('hidden'));
-  document.getElementById('tab-'+name).classList.remove('hidden');
+function login(){const email=document.getElementById('email').value.trim().toLowerCase(),pass=document.getElementById('password').value; const msg=document.getElementById('authMsg'); const u=users[email]; if(!u||u.pass!==pass){msg.textContent='Wrong email or password.';return;} current=email; save(); showAccount();}
+function logout(){current=''; localStorage.removeItem('lh_current'); document.getElementById('accountScreen').classList.add('hidden'); document.getElementById('authScreen').classList.remove('hidden'); document.getElementById('staffBox').classList.add('hidden');}
+function showAccount(){document.getElementById('authScreen').classList.add('hidden'); document.getElementById('accountScreen').classList.remove('hidden'); renderHome(); renderTasks(); renderHistory(); renderJobs(); renderWallet(); renderChat();}
+function renderHome(){
+  const u=me(); if(!u)return;
+  const welcomeEarned=u.history.filter(h=>h.id.startsWith('W')).reduce((s,h)=>s+h.pay,0);
+  const referEarned=u.history.filter(h=>h.id==='REF').reduce((s,h)=>s+h.pay,0);
+  document.getElementById('helloName').textContent='Hello '+u.name;
+  document.getElementById('bal').textContent=fmt(u.balance); document.getElementById('refs').textContent=u.refs||0; document.getElementById('depStat').textContent=fmt(u.deposit);
+  document.getElementById('welcomeEarned').textContent=fmt(welcomeEarned)+' / $0.90';
+  document.getElementById('depositPill').textContent=fmt(u.deposit)+' / $5.00 to unlock LH tasks';
+  document.getElementById('accName').textContent=u.name; document.getElementById('accEmail').textContent=u.email; document.getElementById('accDate').textContent=u.joined; document.getElementById('accCode').textContent=u.code;
+  document.getElementById('accName2').textContent=u.name; document.getElementById('accEmail2').textContent=u.email; document.getElementById('accCode2').textContent=u.code; document.getElementById('accDep2').textContent=fmt(u.deposit);
+  document.getElementById('referCodeBig').textContent=u.code; document.getElementById('referCount').textContent=u.refs||0; document.getElementById('referEarned').textContent=fmt(referEarned);
+  document.getElementById('headerBadge').textContent='Hi, '+u.name.split(' ')[0];
 }
-function copyCode(){
-  let u=getUser(); if(!u) return;
-  navigator.clipboard.writeText(u.code).then(()=>{ document.getElementById('copyMsg').textContent='Copied! Share it with friends.' });
-}
-function fakeDeposit(){ let u=ensureFields(getUser()); if(!u) return; u.deposit=5; saveUser(u); showAccount(u); alert('Deposit $5 recorded. LH Tasks unlocked if Welcome done.'); }
+function recordDeposit(){const u=me(); if(!u)return; if(u.deposit>=5){alert('Deposit already $5 - LH unlocked.');return;} if(u.depositPending>=5){alert('Deposit already PENDING - wait for Owner approval.');return;} u.depositPending=5; u.history.unshift({id:'DEP',title:'Deposit $5 - PENDING - Awaiting Owner Approval',pay:0,date:new Date().toLocaleString(),status:'Pending'}); save(); renderHome(); renderHistory(); alert('Deposit $5 recorded as PENDING. Pay to Owner. Owner approves in Staff Side.');}
+function copyCode(){const u=me(); if(!u)return; if(navigator.clipboard) navigator.clipboard.writeText(u.code); document.getElementById('copyMsg').textContent='Copied: '+u.code;}
+function isUnlocked(){const u=me(); return u && u.done.filter(d=>d.startsWith('W')).length>=6 && u.deposit>=5;}
 function renderTasks(){
-  let u=ensureFields(getUser()); if(!u) return;
-  if(u.blocked){ alert('Account blocked: time cheat detected. Reward removed. Contact Owner to unblock.'); return; }
-  let wEarned=WELCOME.reduce((s,t)=>s+(u.tasks[t.id]==='viewed'?t.price:0),0);
-  document.getElementById('welcomeEarned').textContent=`${fmt(wEarned)} / $0.90`;
-  document.getElementById('depositPill').textContent=`${fmt(u.deposit)} / $5.00 to unlock LH tasks`;
-  document.getElementById('sundayBox').classList.toggle('hidden',!isSunday());
-  let welcomeDone=WELCOME.every(t=>u.tasks[t.id]==='viewed');
-  let unlocked=welcomeDone&&u.deposit>=5;
-  document.getElementById('welcomeList').innerHTML=WELCOME.map(t=>taskCard(t,u.tasks[t.id]||'new')).join('');
-  document.getElementById('lockedList').innerHTML=LOCKED.map(t=>{let st=u.tasks[t.id]||'locked';if(!unlocked&&st!=='viewed')st='locked';return taskCard(t,st)}).join('');
-  let hist=[...WELCOME,...LOCKED].map(t=>{let st=u.tasks[t.id]||(t.id.startsWith('LH')?'Locked':'Pending');let h=u.history.find(x=>x.id===t.id);return `<div class="row"><span>${t.name}</span><b>${h?fmt(h.amount):fmt(0)} - ${h?h.date:'-'} - ${st==='viewed'?'Viewed':st==='locked'?'Locked':'Pending'}</b></div>`}).join('');
-  document.getElementById('historyList').innerHTML=hist;
-  document.getElementById('bal').textContent=fmt(u.balance);
+  const u=me(); if(!u)return; const wl=document.getElementById('welcomeList'),ll=document.getElementById('lockedList'); const sb=document.getElementById('sundayBox'); if(sb) sb.classList.toggle('hidden',!isSunday());
+  wl.innerHTML=WELCOME_TASKS.map(t=>{const done=u.done.includes(t.id); return `<div class="task-card"><div style="display:flex;justify-content:space-between;gap:8px"><span class="task-title">${t.title}</span><span class="task-price">${fmt(t.pay)}</span></div><p class="sub">${done?'✅ DONE - Viewed':isSunday()?'Sunday Rest - Closed':'View International Business Ad 15s to earn'}</p>${done?'':`<button class="btn btn-green" ${isSunday()?'disabled':''} onclick="startTask('${t.id}')">View Ad - 15s</button>`}<div class="ad-box" id="ad-${t.id}">${t.ad}<small>Wait 15 seconds...</small><br><button class="btn btn-gold" id="btn-${t.id}" disabled onclick="confirmTask('${t.id}')">Confirm - I Viewed (15s)</button></div></div>`;}).join('');
+  const unlocked=isUnlocked();
+  ll.innerHTML=LOCKED_TASKS.map(t=>{const done=u.done.includes(t.id); let label='Locked'; if(done)label='✅ DONE - Viewed'; else if(!unlocked){ if(u.done.filter(d=>d.startsWith('W')).length<6)label='Locked - Finish Welcome 6 first'; else if(u.deposit<5)label='Locked - Deposit $5 needed / waiting approval'; } return `<div class="task-card"><div style="display:flex;justify-content:space-between;gap:8px"><span class="task-title">${t.title}</span><span class="task-price">${fmt(t.pay)}</span></div><p class="sub">${label}</p>${done||!unlocked||isSunday()?'':`<button class="btn btn-green" onclick="startTask('${t.id}')">View Ad - 15s</button>`}<div class="ad-box" id="ad-${t.id}">${t.ad}<small>Wait 15 seconds...</small><br><button class="btn btn-gold" id="btn-${t.id}" disabled onclick="confirmTask('${t.id}')">Confirm - I Viewed (15s)</button></div></div>`;}).join('');
 }
-function taskCard(t,status){
-  let btn='';
-  if(isSunday()) btn=`<button class="btn btn-locked" disabled>Sunday Rest - Tasks Closed</button>`;
-  else if(status==='viewed') btn=`<button class="btn btn-grey" disabled>Viewed [OK]</button>`;
-  else if(status==='confirm') btn=`<button class="btn btn-gold" onclick="confirmTask('${t.id}')">Confirm</button>`;
-  else if(status==='locked') btn=`<button class="btn btn-locked" disabled>[LOCKED] Locked</button>`;
-  else if(status==='watching') btn=`<button class="btn btn-gold" disabled id="count-${t.id}">Watching 15s...</button>`;
-  else btn=`<button class="btn btn-green" onclick="startWatch('${t.id}')">View</button>`;
-  return `<div class="task-card"><div class="row" style="border:0"><span class="task-title">${t.name}</span><span class="task-price">Earn ${fmt(t.price)}</span></div><div class="ad-box" id="ad-${t.id}">BUSINESS AD - ${t.name}<small>Watch full 15 seconds. Do not close. Do not change time.</small></div>${btn}</div>`;
+function startTask(id){if(isSunday()){alert('Sunday Rest - Tasks Closed');return;} const box=document.getElementById('ad-'+id); if(!box)return; document.querySelectorAll('.ad-box').forEach(b=>b.style.display='none'); box.style.display='block'; timerLeft=15; const btn=document.getElementById('btn-'+id); if(btn){btn.disabled=true; btn.textContent='Wait 15s...';} clearInterval(timer); timer=setInterval(()=>{timerLeft--; if(btn)btn.textContent='Wait '+timerLeft+'s...'; if(timerLeft<=0){clearInterval(timer); if(btn){btn.disabled=false; btn.textContent='Confirm - I Viewed';}}},1000); box.scrollIntoView({behavior:'smooth',block:'center'});}
+function confirmTask(id){const u=me(); if(!u)return; if(u.done.includes(id)){alert('Already done.');return;} const all=[...WELCOME_TASKS,...LOCKED_TASKS]; const t=all.find(x=>x.id===id); if(!t)return; u.done.push(id); u.balance=Number((u.balance+t.pay).toFixed(2)); u.history.unshift({id:t.id,title:t.title,pay:t.pay,date:new Date().toLocaleString(),status:'Viewed'}); save(); renderHome(); renderTasks(); renderHistory(); renderWallet(); alert('✅ '+fmt(t.pay)+' added! New Balance: '+fmt(u.balance));}
+function renderHistory(){const u=me(); if(!u)return; const el=document.getElementById('historyList'); if(!el)return; if(!u.history.length){el.innerHTML='<p class="sub">No history yet.</p>';return;} el.innerHTML=u.history.map(h=>`<div class="row"><span>${h.title}<br><small style="color:#888">${h.date}</small></span><b>${fmt(h.pay)}<br><small style="color:#0a7a42">${h.status}</small></b></div>`).join('');}
+function renderJobs(){const u=me(); if(!u)return; const el=document.getElementById('jobsList'); if(!el)return; el.innerHTML=jobs.map(j=>{const applied=u.applied.includes(j.id); return `<div class="task-card"><div style="display:flex;justify-content:space-between;gap:8px"><span class="task-title">${j.title}</span><span class="task-price">${j.pay}</span></div><p class="sub">${j.desc}</p>${applied?'<button class="btn btn-grey" disabled>✅ Applied - Saved</button>':`<button class="btn btn-green" onclick="applyJob('${j.id}')">Apply For This Job</button>`}</div>`;}).join('');}
+function applyJob(id){const u=me(); if(!u)return; if(u.applied.includes(id))return; u.applied.push(id); const j=jobs.find(x=>x.id===id); u.history.unshift({id:id,title:'JOB APPLIED - '+j.title,pay:0,date:new Date().toLocaleString(),status:'Applied'}); save(); renderJobs(); renderHistory(); alert('✅ Applied for: '+j.title+' - Saved in History. Owner will see your application.');}
+function renderWallet(){const u=me(); if(!u)return; const earned=u.history.filter(h=>h.pay>0).reduce((s,h)=>s+h.pay,0); document.getElementById('walBal').textContent=fmt(u.balance); document.getElementById('walDep').textContent=fmt(u.deposit); document.getElementById('walEarned').textContent=fmt(earned); const el=document.getElementById('wdList'); if(el){ if(!u.withdrawals.length) el.innerHTML='<p class="sub">No withdraw requests yet.</p>'; else el.innerHTML=u.withdrawals.map(w=>`<div class="row"><span>${fmt(w.amount)} to ${w.number}<br><small>${w.date}</small></span><b>${w.status}</b></div>`).join(''); }}
+function requestWithdraw(){const u=me(); if(!u)return; const amt=Number(document.getElementById('wdAmount').value); const num=document.getElementById('wdNumber').value.trim(); const msg=document.getElementById('wdMsg'); if(!amt||amt<1){msg.textContent='Min withdraw $1.';return;} if(amt>u.balance){msg.textContent='Not enough balance. Balance: '+fmt(u.balance);return;} if(!num||num.length<9){msg.textContent='Enter valid Mobile Money number.';return;} u.withdrawals.unshift({amount:amt,number:num,date:new Date().toLocaleString(),status:'Pending - Awaiting Owner'}); u.history.unshift({id:'WD',title:'Withdraw Request '+fmt(amt)+' to '+num,pay:0,date:new Date().toLocaleString(),status:'Pending'}); save(); renderWallet(); renderHistory(); msg.textContent='✅ Withdraw '+fmt(amt)+' requested. Owner will approve in Staff Side.'; document.getElementById('wdAmount').value='';}
+// CHAT - USER SENDS, OWNER REPLIES
+function renderChat(){
+  const u=me(); if(!u)return; const list=chats[u.email]||[]; const el=document.getElementById('chatList'); if(!el)return;
+  if(!list.length) el.innerHTML='<p class="sub">No messages yet. Ask anything - Owner replies here.</p>';
+  else el.innerHTML=list.map(m=> m.from==='user'?`<div class="chat-me">${m.text}<span class="chat-time">You - ${m.date}</span></div>`:`<div class="chat-owner"><b>Owner:</b> ${m.text}<span class="chat-time">${m.date}</span></div>`).join('');
+  el.scrollTop=el.scrollHeight;
 }
-function startWatch(id){
-  if(isSunday()){alert('Sunday Rest - Tasks Closed');return}
-  let u=ensureFields(getUser()); if(!u) return;
-  let startPerf=performance.now(); let startWall=Date.now();
-  u.tasks[id]='watching'; saveUser(u); renderTasks();
-  let ad=document.getElementById('ad-'+id); if(ad) ad.style.display='block';
-  let remaining=15; let el=document.getElementById('count-'+id);
-  let iv=setInterval(()=>{
-    remaining--;
-    let realElapsed=(performance.now()-startPerf)/1000;
-    let wallElapsed=(Date.now()-startWall)/1000;
-    if(Math.abs(wallElapsed-realElapsed)>3){clearInterval(iv);u.tasks[id]='new';u.blocked=true;u.balance=0;saveUser(u);renderTasks();alert('Cheat detected: date/time changed. Account blocked, reward removed. Contact Owner to unblock.');return}
-    if(el) el.innerText=`Watching ${remaining}s...`;
-    if(remaining<=0){clearInterval(iv);u.tasks[id]='confirm';saveUser(u);renderTasks();let ad2=document.getElementById('ad-'+id); if(ad2) ad2.style.display='block'}
-  },1000);
+function sendChat(){
+  const u=me(); if(!u)return; const inp=document.getElementById('chatInput'); const txt=inp.value.trim(); if(!txt) return;
+  if(!chats[u.email]) chats[u.email]=[];
+  chats[u.email].push({from:'user',text:txt,date:new Date().toLocaleString()});
+  save(); inp.value=''; renderChat();
+  // Auto reply so user is not left hanging, Owner will also reply manually
+  setTimeout(()=>{ chats[u.email].push({from:'owner',text:'Thanks for your message - Owner has seen it and will reply soon. For urgent: check Jobs / Wallet / Tasks tabs.',date:new Date().toLocaleString()}); save(); renderChat(); },1500);
 }
-function confirmTask(id){
-  let u=ensureFields(getUser()); if(!u) return;
-  let task=[...WELCOME,...LOCKED].find(t=>t.id===id); if(!task) return;
-  if(u.tasks[id]!=='confirm'){alert('Watch full 15s first');return}
-  u.tasks[id]='viewed'; u.balance=Number(u.balance)+task.price;
-  let date=new Date().toLocaleString();
-  u.history.push({id:task.id,name:task.name,amount:task.price,date,timeTaken:'15s',staffStatus:'Pending Check'});
-  saveUser(u); showAccount(u);
-  alert(`+${fmt(task.price)} added! New Balance: ${fmt(u.balance)}`);
+function ownerReply(email){
+  const inp=document.getElementById('reply-'+email.replace(/[^a-z0-9]/gi,''));
+  if(!inp) return; const txt=inp.value.trim(); if(!txt) return;
+  if(!chats[email]) chats[email]=[];
+  chats[email].push({from:'owner',text:txt,date:new Date().toLocaleString()}); save(); inp.value=''; renderStaff(staffRole); if(me()&&me().email===email) renderChat();
 }
-let taps=0,tapTimer=null;
-document.getElementById('secretLogo').addEventListener('click',()=>{
-  taps++; clearTimeout(tapTimer); tapTimer=setTimeout(()=>taps=0,1500);
-  if(taps>=5){taps=0; document.getElementById('staffBox').classList.remove('hidden'); document.getElementById('staffBox').scrollIntoView(); alert('Staff Door Opened');}
-});
-function closeStaff(){document.getElementById('staffBox').classList.add('hidden')}
-let staffRole=null;
-function staffLogin(){
-  let p=document.getElementById('staffPass').value; let r=document.getElementById('staffRole').value;
-  if(r==='agent'&&p!==AGENT_PASS){alert('Wrong Agent password');return}
-  if(r==='owner'&&p!==OWNER_PASS){alert('Wrong Owner password');return}
-  staffRole=r; document.getElementById('staffContent').classList.remove('hidden');
-  document.getElementById('staffWho').innerText=r==='owner'?'Logged in as OWNER - You can Approve + Unblock':'Logged in as AGENT - You can only CHECK, cannot Approve or Unblock';
-  renderStaff();
+function staffLogin(){const pass=document.getElementById('staffPass').value; staffRole=document.getElementById('staffRole').value; if(pass!=='LH2026'){alert('Wrong Staff Password');return;} document.getElementById('staffContent').classList.remove('hidden'); document.getElementById('staffWho').textContent='Logged in as '+staffRole.toUpperCase()+' - Owner must approve.'; renderStaff(staffRole);}
+function ownerPostJob(){
+  if(staffRole!=='owner'){alert('Only Owner can post vacancies.');return;}
+  const title=document.getElementById('jobTitle').value.trim(), pay=document.getElementById('jobPay').value.trim(), desc=document.getElementById('jobDesc').value.trim();
+  const msg=document.getElementById('jobMsg');
+  if(!title||!pay){msg.textContent='Enter Job Title + Pay.';return;}
+  const id='JOB-'+Date.now();
+  jobs.unshift({id,title,pay,desc:desc||'New vacancy posted by Owner - Apply now.'});
+  save(); document.getElementById('jobTitle').value=''; document.getElementById('jobPay').value=''; document.getElementById('jobDesc').value='';
+  msg.textContent='✅ Vacancy posted! All users can now see it in Jobs tab.';
+  if(me()) renderJobs();
 }
-function renderStaff(){
-  let u=getUser(); let html='';
-  let blockedHtml='';
-  if(u && u.blocked){
-    if(staffRole==='owner'){
-      blockedHtml=`<div style="background:#c00;color:#fff;padding:12px;border-radius:10px;margin:10px 0;font-weight:800">[!] This user is BLOCKED<br><button class="btn btn-gold" onclick="unblockUser()" style="margin-top:8px">UNBLOCK USER - Master Key Needed</button></div>`;
-    } else {
-      blockedHtml=`<div style="background:#c00;color:#fff;padding:12px;border-radius:10px;margin:10px 0;font-weight:800">[!] This user is BLOCKED - Only Owner can unblock</div>`;
-    }
-  } else if(u){
-    blockedHtml=`<div style="background:#0a7a42;color:#fff;padding:10px;border-radius:10px;margin:10px 0;font-size:13px">User: ${u.email} - Status: Active - Not Blocked</div>`;
+function renderStaff(role){
+  staffRole=role;
+  const chatEl=document.getElementById('staffChatList'); if(chatEl){
+    const emails=Object.keys(chats);
+    if(!emails.length) chatEl.innerHTML='<p class="sub" style="color:#ccc">No chats yet.</p>';
+    else chatEl.innerHTML=emails.map(email=>{
+      const u=users[email]; const name=u?u.name:email; const msgs=chats[email]||[];
+      const safe=email.replace(/[^a-z0-9]/gi,'');
+      return `<div class="task-card"><b>${name} - ${email}</b><p class="sub">${msgs.map(m=> (m.from==='user'?'User: ':'Owner: ')+m.text).join('<br>')}</p><input id="reply-${safe}" type="text" placeholder="Reply to ${name}..."><button class="btn btn-green" onclick="ownerReply('${email}')">Send Reply To User</button></div>`;
+    }).join('');
   }
-  document.getElementById('blockedBox').innerHTML=blockedHtml;
-  if(u) u.history.forEach((h,idx)=>{ html+=`<div class="task-card"><div class="row" style="border:0"><span class="task-title">${h.name}</span><span class="task-price">${fmt(h.amount)}</span></div><div style="font-size:12px">User: ${u.email} - Time: ${h.timeTaken} - Date: ${h.date} - Status: ${h.staffStatus||'Pending Check'}</div>${staffRole==='owner'?`<button class="btn btn-gold" onclick="approveTask(${idx})">Owner Approve</button>`:`<button class="btn btn-green" disabled>Agent: Check Only - Cannot Approve</button>`}</div>`});
-  document.getElementById('staffList').innerHTML=html||'<p>No completions yet on this device.</p>';
+  const el=document.getElementById('staffList'); if(!el)return; const allUsers=Object.values(users); if(!allUsers.length){el.innerHTML='<p>No users yet.</p>';return;}
+  el.innerHTML=allUsers.map(u=>{
+    const depBtn=u.depositPending>=5&&u.deposit<5?`<button class="btn btn-gold" ${role!=='owner'?'disabled':''} onclick="approveDeposit('${u.email}')">Approve $5 Deposit (Owner Only)</button>`:'';
+    const wdBtns=u.withdrawals.filter(w=>w.status.includes('Pending')).map((w,i)=>`<button class="btn btn-green" ${role!=='owner'?'disabled':''} onclick="approveWithdraw('${u.email}',${i})">Approve Withdraw ${fmt(w.amount)} to ${w.number} (Owner)</button>`).join('');
+    const hist=u.history.map(h=>h.title+' - '+fmt(h.pay)+' - '+h.date+' - '+h.status).join('<br>')||'No tasks yet';
+    return `<div class="task-card"><b>${u.name} - ${u.email}</b><p class="sub">Balance: ${fmt(u.balance)} | Deposit: ${fmt(u.deposit)} | Refs: ${u.refs} | Done: ${u.done.length} | Applied Jobs: ${u.applied.length}</p><p class="sub">${hist}</p>${depBtn}${wdBtns}</div>`;
+  }).join('');
 }
-function unblockUser(){
-  if(staffRole!=='owner'){alert('Only Owner can unblock. Agent cannot.');return}
-  let key=prompt('Enter MASTER KEY to unblock this user:');
-  if(key!==MASTER_KEY){alert('Wrong Master Key. Cannot unblock.');return}
-  let u=ensureFields(getUser()); if(!u) return;
-  u.blocked=false; saveUser(u); renderStaff(); renderTasks();
-  alert('User UNBLOCKED by Owner with Master Key. User can do tasks again.');
-}
-function approveTask(idx){
-  if(staffRole!=='owner'){alert('Agent cannot approve alone. Owner only.');return}
-  let u=ensureFields(getUser()); u.history[idx].staffStatus='Approved by Owner'; saveUser(u); renderStaff(); renderTasks(); alert('Approved by Owner');
-     }
+function approveDeposit(email){const u=users[email]; if(!u)return; u.deposit=5; u.depositPending=0; const idx=u.history.findIndex(h=>h.id==='DEP'&&h.status==='Pending'); if(idx>=0) u.history[idx].status='Approved - LH Unlocked'; else u.history.unshift({id:'DEP',title:'Deposit $5 - Approved',pay:0,date:new Date().toLocaleString(),status:'Approved'}); save(); alert('✅ Deposit approved for '+u.name); renderStaff('owner'); if(me()&&me().email===email) renderHome();}
+function approveWithdraw(email,idx){const u=users[email]; if(!u)return; const w=u.withdrawals[idx]; if(!w)return; if(w.amount>u.balance){alert('Not enough balance.');return;} u.balance=Number((u.balance-w.amount).toFixed(2)); w.status='Approved - Paid'; u.history.unshift({id:'WD-PAID',title:'Withdraw PAID '+fmt(w.amount)+' to '+w.number,pay:0,date:new Date().toLocaleString(),status:'Paid'}); save(); alert('✅ Withdraw approved for '+u.name); renderStaff('owner'); if(me()&&me().email===email){renderHome(); renderWallet();}}
+function closeStaff(){document.getElementById('staffBox').classList.add('hidden'); document.getElementById('staffContent').classList.add('hidden');}
