@@ -61,7 +61,6 @@ h2{font-size:22px;color:#0a7a42}
 </style>
 </head>
 <body>
-
 <div id="splash">
   <div class="logo"><img src="logo.png" alt="Loving Hands"></div>
   <h1>LOVING <span>HANDS</span></h1>
@@ -72,13 +71,11 @@ h2{font-size:22px;color:#0a7a42}
   <div class="bar"><div class="fill" id="fillBar"></div></div>
   <p style="margin-top:20px;font-size:12px;color:#aaa">Professional • Trusted • Secure</p>
 </div>
-
 <div id="app" class="hidden">
 <header>
   <div class="brand" id="secretLogo"><div class="mini"><img src="logo.png" alt="LH"></div><div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div></div>
   <span class="badge" id="headerBadge">Welcome</span>
 </header>
-
 <div id="authScreen">
   <div class="card" style="text-align:center">
     <h2>Welcome Back</h2>
@@ -100,7 +97,6 @@ h2{font-size:22px;color:#0a7a42}
     <div class="row"><span>✔ Trusted in Zimbabwe</span><span>Since 2024</span></div>
   </div>
 </div>
-
 <div id="accountScreen" class="hidden">
   <div class="topnav">
     <button class="active" onclick="showTab('home',this)">Home</button>
@@ -159,7 +155,6 @@ h2{font-size:22px;color:#0a7a42}
     </div>
   </div>
 </div>
-
 <div id="staffBox" class="hidden staff card">
   <h3 style="color:#fff">STAFF SIDE — Task Completions</h3>
   <p class="sub" style="color:#ccc">Agent checks • Owner gives final approval. Agent CANNOT approve alone.</p>
@@ -173,10 +168,8 @@ h2{font-size:22px;color:#0a7a42}
     <button class="btn btn-green" onclick="closeStaff()">Back to User Side</button>
   </div>
 </div>
-
 <p class="footer">© 2026 Loving Hands Staffing & Business Solutions • Harare, Zimbabwe<br>Need help? WhatsApp Support</p>
 </div>
-
 <script>
 const AGENT_PASS='Staff2026';
 const OWNER_PASS='Bandile2021';
@@ -309,4 +302,91 @@ function renderTasks(){
   document.getElementById('sundayBox').classList.toggle('hidden',!isSunday());
   let welcomeDone=WELCOME.every(t=>u.tasks[t.id]==='viewed');
   let unlocked=welcomeDone&&u.deposit>=5;
-  document.get
+  document.getElementById('welcomeList').innerHTML=WELCOME.map(t=>taskCard(t,u.tasks[t.id]||'new')).join('');
+  document.getElementById('lockedList').innerHTML=LOCKED.map(t=>{let st=u.tasks[t.id]||'locked';if(!unlocked&&st!=='viewed')st='locked';return taskCard(t,st)}).join('');
+  let hist=[...WELCOME,...LOCKED].map(t=>{let st=u.tasks[t.id]||(t.id.startsWith('LH')?'Locked':'Pending');let h=u.history.find(x=>x.id===t.id);return `<div class="row"><span>${t.name}</span><b>${h?fmt(h.amount):fmt(0)} • ${h?h.date:'-'} • ${st==='viewed'?'Viewed':st==='locked'?'Locked':'Pending'}</b></div>`}).join('');
+  document.getElementById('historyList').innerHTML=hist;
+  document.getElementById('bal').textContent=fmt(u.balance);
+}
+function taskCard(t,status){
+  let btn='';
+  if(isSunday()) btn=`<button class="btn btn-locked" disabled>Sunday Rest — Tasks Closed</button>`;
+  else if(status==='viewed') btn=`<button class="btn btn-grey" disabled>Viewed ✓</button>`;
+  else if(status==='confirm') btn=`<button class="btn btn-gold" onclick="confirmTask('${t.id}')">Confirm</button>`;
+  else if(status==='locked') btn=`<button class="btn btn-locked" disabled>🔒 Locked</button>`;
+  else if(status==='watching') btn=`<button class="btn btn-gold" disabled id="count-${t.id}">Watching 15s...</button>`;
+  else btn=`<button class="btn btn-green" onclick="startWatch('${t.id}')">View</button>`;
+  return `<div class="task-card"><div class="row" style="border:0"><span class="task-title">${t.name}</span><span class="task-price">Earn ${fmt(t.price)}</span></div><div class="ad-box" id="ad-${t.id}">BUSINESS AD — ${t.name}<small>Watch full 15 seconds. Do not close. Do not change time.</small></div>${btn}</div>`;
+}
+function startWatch(id){
+  if(isSunday()){alert('Sunday Rest — Tasks Closed');return}
+  let u=ensureFields(getUser()); if(!u) return;
+  let startPerf=performance.now(); let startWall=Date.now();
+  u.tasks[id]='watching'; saveUser(u); renderTasks();
+  let ad=document.getElementById('ad-'+id); if(ad) ad.style.display='block';
+  let remaining=15; let el=document.getElementById('count-'+id);
+  let iv=setInterval(()=>{
+    remaining--;
+    let realElapsed=(performance.now()-startPerf)/1000;
+    let wallElapsed=(Date.now()-startWall)/1000;
+    if(Math.abs(wallElapsed-realElapsed)>3){clearInterval(iv);u.tasks[id]='new';u.blocked=true;u.balance=0;saveUser(u);renderTasks();alert('Cheat detected: date/time changed. Account blocked, reward removed. Contact Owner to unblock.');return}
+    if(el) el.innerText=`Watching ${remaining}s...`;
+    if(remaining<=0){clearInterval(iv);u.tasks[id]='confirm';saveUser(u);renderTasks();let ad2=document.getElementById('ad-'+id); if(ad2) ad2.style.display='block'}
+  },1000);
+}
+function confirmTask(id){
+  let u=ensureFields(getUser()); if(!u) return;
+  let task=[...WELCOME,...LOCKED].find(t=>t.id===id); if(!task) return;
+  if(u.tasks[id]!=='confirm'){alert('Watch full 15s first');return}
+  u.tasks[id]='viewed'; u.balance=Number(u.balance)+task.price;
+  let date=new Date().toLocaleString();
+  u.history.push({id:task.id,name:task.name,amount:task.price,date,timeTaken:'15s',staffStatus:'Pending Check'});
+  saveUser(u); showAccount(u);
+  alert(`+${fmt(task.price)} added! New Balance: ${fmt(u.balance)}`);
+}
+let taps=0,tapTimer=null;
+document.getElementById('secretLogo').addEventListener('click',()=>{
+  taps++; clearTimeout(tapTimer); tapTimer=setTimeout(()=>taps=0,1500);
+  if(taps>=5){taps=0; document.getElementById('staffBox').classList.remove('hidden'); document.getElementById('staffBox').scrollIntoView(); alert('Staff Door Opened');}
+});
+function closeStaff(){document.getElementById('staffBox').classList.add('hidden')}
+let staffRole=null;
+function staffLogin(){
+  let p=document.getElementById('staffPass').value; let r=document.getElementById('staffRole').value;
+  if(r==='agent'&&p!==AGENT_PASS){alert('Wrong Agent password');return}
+  if(r==='owner'&&p!==OWNER_PASS){alert('Wrong Owner password');return}
+  staffRole=r; document.getElementById('staffContent').classList.remove('hidden');
+  document.getElementById('staffWho').innerText=r==='owner'?'Logged in as OWNER - You can Approve + Unblock':'Logged in as AGENT - You can only CHECK, cannot Approve or Unblock';
+  renderStaff();
+}
+function renderStaff(){
+  let u=getUser(); let html='';
+  let blockedHtml='';
+  if(u && u.blocked){
+    if(staffRole==='owner'){
+      blockedHtml=`<div style="background:#c00;color:#fff;padding:12px;border-radius:10px;margin:10px 0;font-weight:800">⚠️ This user is BLOCKED<br><button class="btn btn-gold" onclick="unblockUser()" style="margin-top:8px">UNBLOCK USER - Master Key Needed</button></div>`;
+    } else {
+      blockedHtml=`<div style="background:#c00;color:#fff;padding:12px;border-radius:10px;margin:10px 0;font-weight:800">⚠️ This user is BLOCKED - Only Owner can unblock</div>`;
+    }
+  } else if(u){
+    blockedHtml=`<div style="background:#0a7a42;color:#fff;padding:10px;border-radius:10px;margin:10px 0;font-size:13px">User: ${u.email} • Status: Active • Not Blocked</div>`;
+  }
+  document.getElementById('blockedBox').innerHTML=blockedHtml;
+  if(u) u.history.forEach((h,idx)=>{ html+=`<div class="task-card"><div class="row" style="border:0"><span class="task-title">${h.name}</span><span class="task-price">${fmt(h.amount)}</span></div><div style="font-size:12px">User: ${u.email} • Time: ${h.timeTaken} • Date: ${h.date} • Status: ${h.staffStatus||'Pending Check'}</div>${staffRole==='owner'?`<button class="btn btn-gold" onclick="approveTask(${idx})">Owner Approve</button>`:`<button class="btn btn-green" disabled>Agent: Check Only - Cannot Approve</button>`}</div>`});
+  document.getElementById('staffList').innerHTML=html||'<p>No completions yet on this device.</p>';
+}
+function unblockUser(){
+  if(staffRole!=='owner'){alert('Only Owner can unblock. Agent cannot.');return}
+  let key=prompt('Enter MASTER KEY to unblock this user:');
+  if(key!==MASTER_KEY){alert('Wrong Master Key. Cannot unblock.');return}
+  let u=ensureFields(getUser()); if(!u) return;
+  u.blocked=false; saveUser(u); renderStaff(); renderTasks();
+  alert('User UNBLOCKED by Owner with Master Key. User can do tasks again.');
+}
+function approveTask(idx){
+  if(staffRole!=='owner'){alert('Agent cannot approve alone. Owner only.');return}
+  let u=ensureFields(getUser()); u.history[idx].staffStatus='Approved by Owner'; saveUser(u); renderStaff(); renderTasks(); alert('Approved by Owner');
+}
+</script>
+</body>
+  </html>
