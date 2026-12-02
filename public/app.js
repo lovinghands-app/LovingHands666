@@ -86,4 +86,4 @@ function showTab(name,btn){
 function copyCode(){
   let u=getUser(); if(!u) return;
   navigator.clipboard.writeText(u.code).then(()=>{ document.getElementById('copyMsg').textContent='Copied! Share it with friends.' });
-    }
+}
