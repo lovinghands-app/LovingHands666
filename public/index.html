@@ -5,42 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>LOVING HANDS - Staffing & Business Solutions</title>
 <link rel="icon" href="logo.jpg">
-<link rel="stylesheet" href="styles.css?v=7">
-<style>
-  #splash .logo{border:none!important;box-shadow:none!important;background:none!important;padding:0!important}
-  #loadBar{transition:width .05s linear!important}
-  .count{font-size:42px;font-weight:900;color:#d4af37}
-</style>
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
-<!-- SPLASH WITH COUNTING -->
 <div id="splash">
   <div class="logo">
-    <img src="logo.jpg?v=7" onerror="this.onerror=null;this.src='logo.png'" alt="Loving Hands" style="width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto">
+    <img src="logo.jpg?v=9" onerror="this.onerror=null;this.src='logo.png'" alt="Loving Hands" style="width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto">
   </div>
   <h1>LOVING <span>HANDS</span></h1>
   <p>STAFFING & BUSINESS SOLUTIONS</p>
   <p style="margin-top:20px;font-size:12px;color:#aaa">Professional - Trusted - Secure</p>
   <div id="splashMsg" style="margin-top:20px;font-size:22px;font-weight:800">Welcome</div>
-  <div id="countNum" class="count">1</div>
+  <div id="countNum" class="count">4</div>
   <div class="load">Loading...</div>
   <div class="bar"><div id="loadBar" class="fill"></div></div>
-  <p id="loadPct" style="font-size:12px;color:#888;margin-top:8px">1%</p>
-  <button onclick="document.getElementById('splash').style.display='none';document.getElementById('app').classList.remove('hidden')" style="margin-top:15px;background:#d4af37;color:#000;border:none;padding:10px 20px;border-radius:20px;font-weight:800;cursor:pointer">Tap to Continue →</button>
+  <p id="loadPct" style="font-size:12px;color:#888;margin-top:8px">0%</p>
+  <button onclick="hideSplash()" style="margin-top:15px;background:#d4af37;color:#000;border:none;padding:12px 22px;border-radius:20px;font-weight:800;cursor:pointer">Tap to Continue →</button>
 </div>
 
-<!-- APP -->
+<script>
+function hideSplash(){
+  var s=document.getElementById('splash'); if(s) s.style.display='none';
+  var a=document.getElementById('app'); if(a) a.classList.remove('hidden');
+}
+(function(){
+  var n=4;
+  var c=document.getElementById('countNum');
+  var b=document.getElementById('loadBar');
+  var p=document.getElementById('loadPct');
+  var pcts={4:"25%",3:"50%",2:"75%",1:"100%"};
+  var widths={4:25,3:50,2:75,1:100};
+  var t=setInterval(function(){
+    if(c) c.textContent=n;
+    if(b) b.style.width=widths[n]+'%';
+    if(p) p.textContent=pcts[n];
+    n--;
+    if(n<1){ clearInterval(t); setTimeout(hideSplash,400); }
+  },1000);
+  setTimeout(hideSplash,5000);
+})();
+</script>
+
 <div id="app" class="hidden">
 <header>
   <div class="brand" id="secretLogo">
-    <div class="mini"><img src="logo.jpg?v=7" onerror="this.onerror=null;this.src='logo.png'" alt="LH"></div>
+    <div class="mini"><img src="logo.jpg?v=9" onerror="this.onerror=null;this.src='logo.png'" alt="LH"></div>
     <div><b>LOVING HANDS</b><br><small>Staffing & Business Solutions</small></div>
   </div>
   <span class="badge" id="headerBadge">Welcome</span>
 </header>
 
-<!-- AUTH -->
 <div id="authScreen">
   <div class="card" style="text-align:center">
     <h2>Welcome Back</h2>
@@ -70,7 +85,6 @@
   <div id="blockedScreen" class="card hidden" style="text-align:center;border:3px solid #c00"><h2 style="color:#c00">⛔ ACCOUNT BLOCKED</h2><p class="sub" id="blockedReason"></p><p style="font-size:13px;font-weight:700">Only OWNER can unlock.</p><button type="button" class="btn btn-outline" onclick="logout()">Back To Sign In</button></div>
 </div>
 
-<!-- ACCOUNT -->
 <div id="accountScreen" class="hidden">
   <div class="topnav">
     <button class="active" onclick="showTab('home',this)">Home</button>
@@ -84,7 +98,6 @@
     <button onclick="showTab('account',this)">My Account</button>
     <button onclick="showTab('refer',this)">Refer</button>
   </div>
-
   <div id="tab-home">
     <div class="card"><h2 id="helloName">Hello</h2>
       <div class="grid">
@@ -104,14 +117,12 @@
       <div class="row"><span>Referral Code</span><b id="accCode">-</b></div>
     </div>
   </div>
-
   <div id="tab-tasks" class="hidden">
     <div id="sundayBox" class="sunday hidden">Sunday Rest - Tasks Closed</div>
     <div class="card"><h3>Welcome Tasks - 6 ONLY - $0.15 Each = $0.90</h3><p class="sub">Business Ads ONLY. View 15s → Confirm → Viewed + $0.15</p><div id="welcomeList"></div></div>
     <div class="card"><h3>Locked Tasks - LH1 to LH10</h3><div id="lockedList"></div></div>
     <div class="card"><h3>Task History</h3><div id="taskHistoryList"></div></div>
   </div>
-
   <div id="tab-jobs" class="hidden">
     <div class="card"><h3>Jobs List</h3><div id="jobsList"></div></div>
     <div class="card"><h3>Upload CV - FREE</h3>
@@ -128,7 +139,6 @@
       <button type="button" class="btn btn-gold" onclick="userPostJob()">Submit Job For Approval</button><p id="userJobMsg"></p>
     </div>
   </div>
-
   <div id="tab-money" class="hidden">
     <div class="card"><h3>My Wallet - $ Only</h3>
       <div class="row"><span>Balance</span><b id="walBal">$0.00</b></div>
@@ -160,7 +170,6 @@
       <button type="button" class="btn btn-gold" onclick="buyAirtime()">Buy Airtime</button><p id="airMsg"></p>
     </div>
   </div>
-
   <div id="tab-invest" class="hidden">
     <div class="card"><h3>Invest - Locked</h3>
       <div class="label">Amount $</div><input id="invAmount" type="number" placeholder="e.g. 20">
@@ -168,11 +177,9 @@
       <button type="button" class="btn btn-green" onclick="investNow()">Invest Now</button><p id="invMsg"></p>
     </div>
   </div>
-
   <div id="tab-services" class="hidden"><div class="card"><h3>Services</h3><p class="sub">Cleaning, Gardening, Babysitting, Driving and more. Contact Support to book.</p></div></div>
   <div id="tab-history" class="hidden"><div class="card"><h3>History</h3><div id="historyList"><p>Your deposits, withdrawals and tasks will show here.</p></div></div></div>
   <div id="tab-chat" class="hidden"><div class="card"><h3>Support 💬 - Mrs Viljoen</h3><p class="sub">Message support here. We reply as soon as possible.</p><div id="chatList"></div><input id="chatInput" type="text" placeholder="Type your message..."><button type="button" class="btn btn-green" onclick="sendChat()">Send</button><p id="chatMsg"></p></div></div>
-
   <div id="tab-account" class="hidden">
     <div class="card"><h3>My Account Details</h3>
       <div class="row"><span>Name</span><b id="accName2">-</b></div>
@@ -183,56 +190,16 @@
     </div>
     <div class="card" style="text-align:center"><button type="button" class="btn btn-outline" onclick="logout()">Log Out</button></div>
   </div>
-
   <div id="tab-refer" class="hidden">
     <div class="card" style="text-align:center"><h3>Your Referral Code</h3><h2 id="referCodeBig" style="font-size:32px">-</h2>
     <button type="button" class="btn btn-green" onclick="copyCode()">Copy Code</button>
     <button type="button" class="btn btn-gold" onclick="copyLink()" style="margin-top:10px">Copy Link</button><p id="copyMsg"></p></div>
   </div>
-
 </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-<script src="app.js?v=7"></script>
-<script>
-// SPLASH COUNTING + FORCE HIDE - BOTH INSIDE BODY
-(function(){
-  if(window.__lhSplashStarted) return;
-  window.__lhSplashStarted = true;
-  let n = 1;
-  const c = document.getElementById("countNum");
-  const b = document.getElementById("loadBar");
-  const p = document.getElementById("loadPct");
-  const t = setInterval(()=>{
-    if(c) c.textContent = n;
-    if(b) b.style.width = n + "%";
-    if(p) p.textContent = n + "%";
-    n++;
-    if(n > 100){
-      clearInterval(t);
-      window.__lhSplashDone = true;
-      const s = document.getElementById("splash");
-      if(s) s.style.display = "none";
-      const a = document.getElementById("app");
-      if(a) a.classList.remove("hidden");
-      try{
-        const ref = new URLSearchParams(location.search).get("ref");
-        if(ref && document.getElementById("refInput")) document.getElementById("refInput").value = ref;
-      }catch(e){}
-    }
-  }, 30);
-  // FORCE HIDE after 4 sec even if counting breaks
-  setTimeout(function(){
-    const s = document.getElementById('splash');
-    if(s && s.style.display !== 'none'){
-      s.style.display = 'none';
-      const a = document.getElementById('app');
-      if(a) a.classList.remove('hidden');
-    }
-  }, 4000);
-})();
-</script>
+<script src="app.js?v=9"></script>
 </body>
-        </html>
+  </html>
