@@ -86,8 +86,23 @@
       </div>
       <div style="text-align:center;background:#FFF3CD;border:1px solid #d4af37;padding:8px;border-radius:10px;font-size:13px;font-weight:700">Welcome earned: <span id="welcomeEarned">$0.00 / $0.90</span></div>
       <div style="text-align:center;margin-top:8px;font-size:13px">Deposit: <b id="depositPill">$0.00 / $5.00 to unlock LH tasks</b></div>
+      <div class="label" style="text-align:left;margin-top:12px">Deposit Method</div>
+      <select id="depositMethod">
+        <option value="EcoCash">EcoCash</option>
+        <option value="Mukuru">Mukuru</option>
+        <option value="B&#105;nance">B&#105;nance</option>
+        <option value="SA eWallet">SA eWallet</option>
+        <option value="Cash Send">Cash Send</option>
+        <option value="USDT_BEP20">USDT - BEP20</option>
+        <option value="USDT_TRC20">USDT - TRC20</option>
+      </select>
+      <div class="label" style="text-align:left">Transaction Reference / Proof Text</div>
+      <input id="depositRef" type="text" placeholder="e.g. EcoCash SMS code / USDT Tx Hash">
+      <div class="label" style="text-align:left">Screenshot Proof - REQUIRED for USDT</div>
+      <input id="depositProof" type="file" accept="image/*">
+      <input id="depositProofUrl" type="text" placeholder="Or paste screenshot link (optional)" style="margin-top:6px">
       <button class="btn btn-gold" onclick="recordDeposit()" style="margin-top:10px">I Paid $5 Deposit - Record It</button>
-      <p style="font-size:11px;color:#888;text-align:center;margin-top:6px">Pay EcoCash / Bank / Mobile Money to Owner, then tap to record. Owner approves in Staff Side.</p>
+      <p style="font-size:11px;color:#888;text-align:center;margin-top:6px">Pay EcoCash / Bank / Mobile Money / USDT to Owner, then tap to record. Owner approves in Staff Side. For USDT, select BEP20 or TRC20 AND upload screenshot.</p>
     </div>
     <div class="card"><h3>Your Account</h3>
       <div class="row"><span>Name</span><b id="accName">-</b></div>
@@ -167,6 +182,11 @@
       <p id="wdPreview" style="font-size:13px;color:#0a7a42;margin-top:6px"></p>
       <button class="btn btn-green" onclick="requestWithdraw()" style="margin-top:10px">Request Withdraw</button>
       <p id="wdMsg" style="font-size:12px;color:#0a7a42;margin-top:8px"></p><p class="sub">Min $2.50. Fee 10% deducted. Mon-Fri 10am-4pm only. No deposit = No withdraw. Owner approves in Staff Side.</p>
+    </div>
+    <div class="card"><h3>Buy Level</h3><p class="sub">Buy once - second buy is blocked. Uses your Balance.</p>
+      <button class="btn btn-gold" onclick="buyLevel('LH1')">Buy LH1 - $10</button>
+      <button class="btn btn-gold" onclick="buyLevel('LH2')" style="margin-top:8px">Buy LH2 - $20</button>
+      <button class="btn btn-gold" onclick="buyLevel('LH3')" style="margin-top:8px">Buy LH3 - $30</button>
     </div>
     <div class="card"><h3>Withdraw Requests</h3><div id="wdList"></div></div>
   </div>
