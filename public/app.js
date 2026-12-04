@@ -45,7 +45,7 @@ async function register(){
   const code=codeFor(phone);
   let upline1='',upline2='',upline3='',referredBy='';
   if(ref){const rs=await db.collection("users").where("code","==",ref).get();if(!rs.empty){const rd=rs.docs[0];const rv=rd.data();referredBy=ref;upline1=rd.id;upline2=rv.upline1||'';upline3=rv.upline2||'';await db.collection("users").doc(rd.id).update({refs:(rv.refs||0)+1});}}
-  const user={name,phone,email,password:pass,code,balance:0,deposit:0,depositPending:0,employerPaid:0,employerPending:0,refs:0,joined:new Date().toLocaleDateString(),done:[],history:[],applied:[],withdrawals:[],referredBy:referredBy,upline1:upline1,upline2:upline2,upline3:upline3,blocked:false,createdAt:new Date().toISOString(),cv:null,agentNote:'',agentChecked:false};
+  const user={name,phone,email,password:pass,code,balance:0,deposit:0,depositPending:0,employerPaid:0,employerPending:0,refs:0,joined:new Date().toLocaleDateString(),done:[],history:[],applied:[],withdrawals:[],referredBy:referredBy,upline1:upline1,upline2:upline2,upline3:upline3,blocked:false,createdAt:new Date().toISOString(),cv:null,agentNote:'',agentChecked:false,referralPaid:false,currentLevel:'',levelsOwned:[]};
   await db.collection("users").doc(phone).set(user);
   currentPhone=phone;currentUser=user;await saveUser();showOk('Account created for '+phone+' - Welcome! Referral linked: '+(referredBy||'None'));showAccount();}catch(e){showErr('Error: '+e.message);}
 }
@@ -66,7 +66,50 @@ function renderHome(){
   if($id('referCodeBig'))$id('referCodeBig').textContent=u.code;if($id('referLinkText'))$id('referLinkText').textContent='Your link: '+buildReferLink(u.code);if($id('referCount'))$id('referCount').textContent=u.refs||0;if($id('referEarned'))$id('referEarned').textContent=fmt(rE);
   if($id('headerBadge'))$id('headerBadge').textContent='Hi, '+u.name.split(' ')[0];
 }
-async function recordDeposit(){const u=me();if(!u)return;if(u.deposit>=5){alert('Deposit already $5');return;}if(u.depositPending>=5){alert('Deposit already PENDING');return;}u.depositPending=5;u.history.unshift({id:'DEP',title:'Deposit $5 - PENDING - Awaiting Owner Approval',pay:0,date:new Date().toLocaleString(),status:'Pending'});await saveUser();if(db)await db.collection("deposits").add({phone:u.phone,name:u.name,amount:5,status:'pending',createdAt:new Date().toISOString()});renderHome();renderHistory();alert('Deposit $5 recorded as PENDING for '+u.phone);}
+async function recordDeposit(){
+  const u=me();if(!u)return;
+  if(u.deposit>=5){alert('Deposit already $5');return;}
+  if(u.depositPending>=5){alert('Deposit already PENDING');return;}
+  const methodEl=$id('depositMethod'); const method=methodEl?String(methodEl.value||'').trim():'EcoCash';
+  const proofEl=$id('depositProof'); const proofFile=proofEl?proofEl.files[0]:null;
+  const proofUrlEl=$id('depositProofUrl'); const proofUrl=proofUrlEl?String(proofUrlEl.value||'').trim():'';
+  const refEl=$id('depositRef'); const refText=refEl?String(refEl.value||'').trim():'';
+  const allowed=['EcoCash','Mukuru','Bi'+'nance','SA eWallet','Cash Send','USDT_BEP20','USDT_TRC20'];
+  if(!allowed.includes(method)){alert('Choose a deposit method.');return;}
+  if((method==='USDT_BEP20'||method==='USDT_TRC20') && !proofFile && !proofUrl){alert('For USDT, select BEP20 or TRC20 AND upload screenshot proof.');return;}
+  if(!refText && !proofFile && !proofUrl){alert('Enter payment proof / transaction reference.');return;}
+  const proofLabel = proofFile ? ('Screenshot: '+proofFile.name) : (proofUrl || refText || 'Proof submitted');
+  u.depositPending=5;u.history.unshift({id:'DEP',title:'Deposit $5 - PENDING - Awaiting Owner Approval - '+method+' - '+proofLabel,pay:0,date:new Date().toLocaleString(),status:'Pending'});
+  u.pendingDepositMethod=method; u.pendingProof=proofLabel;
+  await saveUser();
+  if(db)await db.collection("deposits").add({phone:u.phone,name:u.name,amount:5,method:method,proof:proofLabel,transactionReference:refText||proofLabel,status:'pending',createdAt:new Date().toISOString()});
+  renderHome();renderHistory();alert('Deposit $5 recorded as PENDING via '+method+' for '+u.phone);
+}
+async function buyLevel(levelId, price){
+  const u=me();if(!u)return;
+  const allowed={LH1:10,LH2:20,LH3:30};
+  if(!allowed[levelId]){alert('Invalid level');return;}
+  const cost = price!=null ? Number(price) : allowed[levelId];
+  if(!cost || cost<=0){alert('Invalid price');return;}
+  if((u.levelsOwned||[]).includes(levelId)){alert('Level already owned.');return;}
+  if(Number(u.balance||0) < cost){alert('Insufficient balance. Balance: '+fmt(u.balance));return;}
+  if(!confirm('Buy '+levelId+' for '+fmt(cost)+'?')) return;
+  try{
+    await db.runTransaction(async (t)=>{
+      const ref=db.collection("users").doc(currentPhone);
+      const snap=await t.get(ref); if(!snap.exists) throw new Error('User not found');
+      const d=snap.data();
+      if((d.levelsOwned||[]).includes(levelId)) throw new Error('Level already owned.');
+      if(Number(d.balance||0) < cost) throw new Error('Insufficient balance.');
+      const newBal=Number((Number(d.balance||0)-cost).toFixed(2));
+      const newOwned=[...(d.levelsOwned||[]), levelId];
+      const newHist=[{id:'LEVEL_BUY',title:'Level '+levelId+' bought - '+fmt(cost),pay:0,date:new Date().toLocaleString(),status:'Paid'},...(d.history||[])];
+      t.update(ref,{balance:newBal,currentLevel:levelId,levelsOwned:newOwned,history:newHist});
+    });
+    const doc=await db.collection("users").doc(currentPhone).get(); if(doc.exists){currentUser=doc.data();}
+    renderHome();renderWallet();alert('✅ '+levelId+' bought! New Balance: '+fmt(currentUser.balance));
+  }catch(e){alert('Failed: '+e.message);}
+}
 function copyCode(){const u=me();if(!u)return;const link=buildReferLink(u.code);if(navigator.clipboard)navigator.clipboard.writeText(link);if($id('copyMsg'))$id('copyMsg').textContent='Copied link: '+link;}
 function isUnlocked(){const u=me();return u&&(u.done||[]).filter(d=>d.startsWith('W')).length>=6&&u.deposit>=5;}
 function renderTasks(){
@@ -82,7 +125,7 @@ function renderJobs(){const u=me();if(!u)return;const el=$id('jobsList');if(!el)
 async function applyJob(id){const u=me();if(!u)return;if((u.applied||[]).includes(id))return;u.applied.push(id);const j=jobs.find(x=>x.id===id);u.history.unshift({id:id,title:'JOB APPLIED - '+j.title,pay:0,date:new Date().toLocaleString(),status:'Applied'});await saveUser();renderJobs();renderHistory();alert('✅ Applied for: '+j.title);}
 function renderAdverts(){const el=$id('advertsList');if(!el)return;if(!adverts.length){el.innerHTML='<p class="sub">No adverts yet. Owner will post daily. Default adverts in Tasks are always available.</p>';return;}el.innerHTML=adverts.map(a=>`<div class="task-card"><b>${a.title}</b><p class="sub">${a.text}</p></div>`).join('');}
 async function saveCV(){const u=me();if(!u)return;const skills=$id('cvSkills').value.trim();const exp=$id('cvExp').value.trim();const loc=$id('cvLocation').value.trim();const file=$id('cvFile').value.trim();if(!skills){$id('cvMsg').textContent='Enter your skills first';return;}u.cv={skills,exp,loc,file:file||'No file',date:new Date().toLocaleString()};await saveUser();$id('cvMsg').textContent='✅ CV Saved FREE in Firebase! Employers can now see you.';renderCV();}
-function renderCV(){const u=me();if(!u)return;const el=$id('cvShow');if(!el)return;if(!u.cv){el.innerHTML='<p class="sub">No CV yet - fill above and Save.</p>';return;}el.innerHTML=`<div class="task-card"><b>${u.name} - ${u.cv.skills}</b><p class="sub">Experience: ${u.cv.exp}<br>Location: ${u.cv.loc}<br>File: ${u.cv.file}<br>Saved: ${u.cv.date}</p></div>`;if($id('cvSkills'))$id('cvSkills').value=u.cv.skills;if($id('cvExp'))$id('cvExp').value=u.cv.exp;if($id('cvLocation'))$id('cvLocation').value=u.cv.loc;if($id('cvFile'))$id('cvFile').value=u.cv.file==='No file'?'':u.cv.file;}
+function renderCV(){const u=me();if(!u)return;const el=$id('cvShow');if(!el)return;if(!u.cv){el.innerHTML='<p class="sub">No CV yet - fill above and Save.</p>';return;}el.innerHTML=`<div class="task-card"><b>${u.name} - ${u.cv.skills}</b><p class="sub">Experience: ${u.cv.exp}<br>Location: ${u.cv.loc}<br>File: ${u.cv.file}<br>Saved: ${u.cv.date}</p></div>`;if($id('cvSkills'))$id('cvSkills').value=u.cv.skills;if($id('cvExp'))$id('cvExp').value=u.cv.exp;if($id('cvLocation'))$id('cvLocation').value=u.cv.loc;if($id('cvFile'))$id('cvFile').value=u.cv.file;}
 async function recordEmployerPay(){const u=me();if(!u)return;if(u.employerPaid>=5){$id('empMsg').textContent='Already paid $5 - you can see all contacts.';return;}if(u.employerPending>=5){$id('empMsg').textContent='Employer $5 already PENDING - wait for Owner.';return;}u.employerPending=5;u.history.unshift({id:'EMP',title:'Employer $5 - PENDING - Awaiting Owner Approval',pay:0,date:new Date().toLocaleString(),status:'Pending'});await saveUser();if(db)await db.collection("employerPayments").add({phone:u.phone,name:u.name,amount:5,status:'pending',createdAt:new Date().toISOString()});$id('empMsg').textContent='✅ Employer $5 recorded as PENDING. Owner approves in Staff.';renderEmployer();}
 async function renderEmployer(){const u=me();if(!u)return;const el=$id('employerList');if(!el)return;if(!db){el.innerHTML='<p>Loading...</p>';return;}try{const snap=await db.collection("users").get();const workers=snap.docs.map(d=>d.data()).filter(w=>w.cv);if(!workers.length){el.innerHTML='<p class="sub">No workers with CV yet.</p>';return;}const canSee=u.employerPaid>=5;el.innerHTML=workers.map(w=>`<div class="task-card"><b>${w.name} - ${w.cv.skills}</b><p class="sub">Exp: ${w.cv.exp} | Location: ${w.cv.loc}</p><p class="sub">${canSee?'📞 Contact: '+w.phone:'🔒 Contact Hidden - Pay $5 Employer Fee to see phone'}</p></div>`).join('');}catch(e){el.innerHTML='<p>Error loading workers</p>';}}
 function renderWallet(){const u=me();if(!u)return;const earned=(u.history||[]).filter(h=>h.pay>0).reduce((s,h)=>s+h.pay,0);if($id('walBal'))$id('walBal').textContent=fmt(u.balance);if($id('walDep'))$id('walDep').textContent=fmt(u.deposit);if($id('walEarned'))$id('walEarned').textContent=fmt(earned);const el=$id('wdList');if(el){if(!(u.withdrawals||[]).length)el.innerHTML='<p class="sub">No withdraw requests yet.</p>';else el.innerHTML=u.withdrawals.map(w=>`<div class="row"><span>${fmt(w.amount)} to ${w.number} - Fee ${fmt(w.fee||0)} - Net ${fmt(w.net||w.amount)}<br><small>${w.date}</small></span><b>${w.status}</b></div>`).join('');}}
@@ -117,11 +160,13 @@ async function agentCheck(phone){if(!db)return;const safe=phone.replace(/\D/g,''
 async function payReferralOnDeposit(depositorPhone,depositAmount){
   if(!db)return;try{
     const doc=await db.collection("users").doc(depositorPhone).get();if(!doc.exists)return;const u=doc.data();
+    if(u.referralPaid){console.log('Referral already paid for '+depositorPhone+', skipping');return;}
     const levels=[{phone:u.upline1,pct:0.07,label:'LH1 7%'},{phone:u.upline2,pct:0.03,label:'LH2 3%'},{phone:u.upline3,pct:0.01,label:'LH3 1%'}];
     for(const lv of levels){if(!lv.phone)continue;const udoc=await db.collection("users").doc(lv.phone).get();if(!udoc.exists)continue;const uu=udoc.data();const earn=Number((depositAmount*lv.pct).toFixed(2));uu.balance=Number(((uu.balance||0)+earn).toFixed(2));uu.history=[{id:'REF-DEPOSIT',title:'Referral '+lv.label+' - '+u.name+' deposited '+fmt(depositAmount),pay:earn,date:new Date().toLocaleString(),status:'Paid - Deposit Referral'},...(uu.history||[])];await db.collection("users").doc(lv.phone).set(uu);if(me()&&me().phone===lv.phone){currentUser=uu;}}
+    await db.collection("users").doc(depositorPhone).update({referralPaid:true});
   }catch(e){console.log('Referral pay error',e);}
 }
-async function approveDeposit(phone){if(!db)return;const doc=await db.collection("users").doc(phone).get();if(!doc.exists)return;const u=doc.data();if(u.deposit>=5){alert('Already approved');return;}u.deposit=5;u.depositPending=0;const idx=(u.history||[]).findIndex(h=>h.id==='DEP'&&h.status==='Pending');if(idx>=0)u.history[idx].status='Approved - LH Unlocked';else u.history.unshift({id:'DEP',title:'Deposit $5 - Approved',pay:0,date:new Date().toLocaleString(),status:'Approved'});await db.collection("users").doc(phone).set(u);await payReferralOnDeposit(phone,5);if(me()&&me().phone===phone){currentUser=u;renderHome();}alert('✅ Deposit approved for '+u.name+'. Referral 7%/3%/1% paid to uplines from $5 deposit.');renderStaff('owner');}
+async function approveDeposit(phone){if(!db)return;const doc=await db.collection("users").doc(phone).get();if(!doc.exists)return;const u=doc.data();if(u.deposit>=5){alert('Already approved');return;}u.deposit=5;u.depositPending=0;const idx=(u.history||[]).findIndex(h=>h.id==='DEP'&&h.status==='Pending');if(idx>=0)u.history[idx].status='Approved - LH Unlocked';else u.history.unshift({id:'DEP',title:'Deposit $5 - Approved',pay:0,date:new Date().toLocaleString(),status:'Approved'});await db.collection("users").doc(phone).set(u);await payReferralOnDeposit(phone,5);if(me()&&me().phone===phone){currentUser=u;renderHome();}alert('✅ Deposit approved for '+u.name+'. Referral 7%/3%/1% paid to uplines from $5 deposit - FIRST DEPOSIT ONLY.');renderStaff('owner');}
 async function approveEmployer(phone){if(!db)return;const doc=await db.collection("users").doc(phone).get();if(!doc.exists)return;const u=doc.data();u.employerPaid=5;u.employerPending=0;u.history.unshift({id:'EMP-PAID',title:'Employer $5 - Approved - Can see contacts',pay:0,date:new Date().toLocaleString(),status:'Approved'});await db.collection("users").doc(phone).set(u);if(me()&&me().phone===phone){currentUser=u;renderEmployer();}alert('✅ Employer $5 approved for '+u.name);renderStaff('owner');}
 async function approveWithdraw(phone,idx){if(!db)return;const doc=await db.collection("users").doc(phone).get();if(!doc.exists)return;const u=doc.data();const w=u.withdrawals[idx];if(!w)return;if(w.amount>u.balance){alert('Not enough balance.');return;}u.balance=Number((u.balance-w.amount).toFixed(2));w.status='Approved - Paid Net '+fmt(w.net||w.amount);u.history.unshift({id:'WD-PAID',title:'Withdraw PAID '+fmt(w.amount)+' - Fee '+fmt(w.fee||0)+' - Net '+fmt(w.net||w.amount)+' to '+w.number,pay:0,date:new Date().toLocaleString(),status:'Paid'});await db.collection("users").doc(phone).set(u);if(me()&&me().phone===phone){currentUser=u;renderHome();renderWallet();}alert('✅ Withdraw approved for '+u.name+' - Net paid '+fmt(w.net||w.amount));renderStaff('owner');}
 function closeStaff(){$id('staffBox').classList.add('hidden');$id('staffContent').classList.add('hidden');}
