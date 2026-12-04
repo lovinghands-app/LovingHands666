@@ -1,62 +1,230 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Loving Hands — Staffing &amp; Business Solutions</title>
-  <link rel="icon" href="/logo.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="/styles.css?v=splash-countdown-2">
-  <script src="/app.js?v=splash-countdown-2" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LOVING HANDS - Staffing & Business Solutions</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <section id="splash" aria-label="Welcome to Loving Hands">
-    <div class="splash-content">
-      <div class="splash-logo"><img src="/logo.jpg" alt="Loving Hands logo"></div>
-      <h1><span class="loving">LOVING</span> <span class="hands">HANDS</span></h1>
-      <p class="splash-subtitle">STAFFING &amp; BUSINESS SOLUTIONS</p>
-      <p id="splashMsg">Welcome - Africa &amp; World</p>
-      <div class="count" id="countNum" aria-live="polite">4</div>
-      <p class="load" id="loadText">Loading... 0%</p>
-      <div class="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fillBar"></div></div>
-      <p class="tagline">Professional - Trusted - Secure</p>
+<div id="splash">
+  <div class="logo"><img src="logo.png" alt="Loving Hands"></div>
+  <h1>LOVING <span>HANDS</span></h1>
+  <p>STAFFING & BUSINESS SOLUTIONS</p>
+  <div id="splashMsg">Welcome - Africa & World</div>
+  <div class="count" id="countNum">4</div>
+  <div class="load" id="loadText">Loading... 0%</div>
+  <div class="bar"><div class="fill" id="fillBar"></div></div>
+  <p style="margin-top:20px;font-size:12px;color:#aaa">Professional - Trusted - Secure</p>
+</div>
+<div id="app" class="hidden">
+<header>
+  <div class="brand" id="secretLogo"><div class="mini"><img src="logo.png" alt="LH"></div><div><b>LOVING HANDS</b><br><small>Africa & World - Staffing</small></div></div>
+  <span class="badge" id="headerBadge">Welcome</span>
+</header>
+<div id="authScreen">
+  <div class="card" style="text-align:center">
+    <h2>Welcome Back</h2>
+    <p class="sub">Phone + Password. If a friend invited you, their code auto-fills from link - they earn from your deposit.</p>
+    <div class="label" style="text-align:left">Full Name (for new account)</div>
+    <input id="fullName" type="text" placeholder="Your full name">
+    <div class="label" style="text-align:left">Phone WITH Country Code</div>
+    <input id="phone" type="tel" placeholder="+27798951613">
+    <div class="label" style="text-align:left">Email (Optional)</div>
+    <input id="emailOpt" type="email" placeholder="Optional">
+    <div class="label" style="text-align:left">Password (min 6)</div>
+    <input id="password" type="password" placeholder="Enter password (min 6)">
+    <div class="label" style="text-align:left">Referral Code (Auto-fills from ?ref= link)</div>
+    <input id="refInput" type="text" placeholder="e.g. LH1613-123">
+    <p style="font-size:11px;color:#888;text-align:left">Referral earns from Deposits ONLY: LH1 7% / LH2 3% / LH3 1%</p>
+    <button class="btn btn-green" onclick="login()" style="margin-top:10px">Sign In Securely</button>
+    <button class="btn btn-gold" onclick="register()" style="margin-top:10px">Create New Account</button>
+    <button class="btn btn-outline" onclick="toggleForgot()" style="margin-top:10px">Forgot Password?</button>
+    <div id="forgotBox" class="hidden" style="margin-top:10px;border:1px solid #ddd;border-radius:10px;padding:12px">
+      <div class="label" style="text-align:left">Phone to Reset</div>
+      <input id="forgotPhone" type="tel" placeholder="+27798951613">
+      <div class="label" style="text-align:left">New Password (min 6)</div>
+      <input id="forgotPass" type="password" placeholder="New password">
+      <button class="btn btn-green" onclick="resetPassword()">Reset Password - Save</button>
+      <p id="forgotMsg" style="font-size:12px;color:#0a7a42;margin-top:8px"></p>
     </div>
-  </section>
-
-  <div id="app" class="hidden">
-    <header class="site-header">
-      <div class="brand"><div class="brand-logo"><img src="/logo.jpg" alt=""></div><div><strong>LOVING HANDS</strong><small>Staffing &amp; Business Solutions</small></div></div>
-      <div class="header-actions"><span id="headerBadge" class="badge">Signed out</span><button id="logoutButton" class="btn btn-outline btn-small hidden" type="button">Sign out</button></div>
-    </header>
-    <main>
-      <section id="authScreen" class="auth-layout">
-        <div class="card auth-card"><h2>Sign in</h2><p class="sub">Use your international-format phone number and password.</p>
-          <form id="loginForm" novalidate><label for="loginPhone">Phone number</label><input id="loginPhone" name="phone" type="tel" autocomplete="username" inputmode="tel" placeholder="+27798951613" required><label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required><button class="btn btn-green" type="submit">Sign in securely</button></form>
-          <p id="authMessage" class="message" role="status" aria-live="polite"></p>
-        </div>
-        <details class="card"><summary>Create an account</summary><p class="sub">Registration uses the PostgreSQL API. Passwords are hashed on the server.</p>
-          <form id="registerForm" novalidate><label for="registerName">Full name</label><input id="registerName" name="name" autocomplete="name" maxlength="120" required><label for="registerPhone">Phone number (international format)</label><input id="registerPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+27798951613" required><label for="registerPassword">Password (at least 12 characters)</label><input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="12" required><label for="recoveryPin">Recovery PIN (4 digits; keep it private)</label><input id="recoveryPin" name="recoveryPin" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" required><label for="referralCode">Referral code (optional)</label><input id="referralCode" name="referralCode" autocomplete="off"><button class="btn btn-gold" type="submit">Create account</button></form>
-          <p class="notice">The current backend does not verify an email OTP during registration. Its OTP endpoint is separate and is not connected to account creation, so this page does not claim email verification is enforced.</p>
-        </details>
-        <details class="card"><summary>Recover password</summary><p class="sub">Reset with the phone number and recovery PIN for your account.</p>
-          <form id="recoverForm" novalidate><label for="recoverPhone">Phone number</label><input id="recoverPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><label for="recoverPin">Recovery PIN</label><input id="recoverPin" name="recoveryPin" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" required><label for="newPassword">New password (at least 12 characters)</label><input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="12" required><button class="btn btn-outline" type="submit">Reset password</button></form>
-          <p id="recoverMessage" class="message" role="status" aria-live="polite"></p>
-        </details>
-      </section>
-      <section id="dashboard" class="hidden" aria-labelledby="welcomeHeading">
-        <div class="dashboard-heading"><div><h1 id="welcomeHeading">Your account</h1><p class="sub">Account and wallet information from the PostgreSQL service.</p></div><button id="refreshButton" class="btn btn-outline btn-small" type="button">Refresh</button></div>
-        <p id="dashboardMessage" class="message" role="status" aria-live="polite"></p>
-        <section class="grid stats" aria-label="Account summary"><article class="card stat"><span>Wallet balance</span><strong id="balanceValue">$0.00</strong></article><article class="card stat"><span>Deposit eligibility</span><strong id="depositValue">Not yet eligible</strong></article></section>
-        <section class="card"><h2>Account details</h2><dl class="details-grid"><div><dt>Name</dt><dd id="profileName">—</dd></div><div><dt>Phone</dt><dd id="profilePhone">—</dd></div><div><dt>Email on account</dt><dd id="profileEmail">—</dd></div><div><dt>Role</dt><dd id="profileRole">—</dd></div><div><dt>Referral code</dt><dd id="profileReferral">—</dd></div></dl><p id="passwordChangeNotice" class="notice hidden">Your account requires a password change. Contact the account owner/support for the supported reset process.</p></section>
-        <section class="grid wallet-grid">
-          <article class="card"><h2>Submit a deposit request</h2><p class="sub">Minimum $5.00. A request is not credited until it passes the server's review and approval process.</p><form id="depositForm" novalidate><label for="depositAmount">Amount (USD)</label><input id="depositAmount" name="amount" type="number" min="5" max="100000" step="0.01" inputmode="decimal" required><label for="depositMethod">Method</label><select id="depositMethod" name="method" required><option value="EcoCash">EcoCash</option><option value="Mukuru">Mukuru</option><option value="Binance">Binance</option><option value="SA eWallet">SA eWallet</option><option value="Cash Send">Cash Send</option></select><label for="transactionReference">Transaction reference</label><input id="transactionReference" name="transactionReference" minlength="3" maxlength="120" autocomplete="off" required><button class="btn btn-green" type="submit">Submit deposit request</button></form><p id="depositMessage" class="message" role="status" aria-live="polite"></p></article>
-          <article class="card"><h2>Request a withdrawal</h2><p class="sub">Server rules apply: $2.50 minimum, 10% fee, weekdays 10:00–16:00 Africa/Harare, and an approved deposit is required. The request API does not collect payout account details.</p><form id="withdrawalForm" novalidate><label for="withdrawalAmount">Amount (USD)</label><input id="withdrawalAmount" name="amount" type="number" min="2.50" max="100000" step="0.01" inputmode="decimal" required><label for="withdrawalMethod">Payout method</label><select id="withdrawalMethod" name="method" required><option value="EcoCash">EcoCash</option><option value="Mukuru">Mukuru</option><option value="Bank">Bank</option><option value="SA eWallet">SA eWallet</option><option value="Cash Send">Cash Send</option></select><button class="btn btn-green" type="submit">Submit withdrawal request</button></form><p id="withdrawalMessage" class="message" role="status" aria-live="polite"></p></article>
-        </section>
-        <section class="card"><h2>Recent wallet activity and requests</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Activity</th><th>Amount</th><th>Status / reference</th></tr></thead><tbody id="walletRows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></section>
-        <section id="staffPanel" class="card hidden"><h2>Staff request review</h2><p class="sub">Actions shown here are limited to the authenticated staff role and existing server endpoints.</p><p id="staffMessage" class="message" role="status" aria-live="polite"></p><div class="table-wrap"><table><thead><tr><th>Type</th><th>Customer</th><th>Amount</th><th>Method / reference</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div><details id="auditDetails" class="audit-details hidden"><summary>Owner audit log</summary><div class="table-wrap"><table><thead><tr><th>Date</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead><tbody id="auditRows"></tbody></table></div></details></section>
-      </section>
-    </main>
-    <footer>© 2026 Loving Hands Staffing &amp; Business Solutions</footer>
+    <p style="font-size:12px;color:#888;margin-top:12px">By continuing you agree to our Terms & Privacy Policy. One Phone = One Account.</p>
+    <p id="authMsg" style="color:#c00;font-size:13px;margin-top:8px"></p>
+    <p id="authOk" style="color:#0a7a42;font-size:13px;margin-top:8px;font-weight:700"></p>
   </div>
+  <div class="card">
+    <h3 style="color:#0a7a42">Why Loving Hands?</h3>
+    <div class="row"><span>✅ Verified Jobs - Africa & World</span><span>Daily</span></div>
+    <div class="row"><span>✅ Referral - 7% / 3% / 1% from Deposits</span><span>3 Levels</span></div>
+    <div class="row"><span>✅ Business Adverts - International</span><span>Daily</span></div>
+    <div class="row"><span>✅ Trusted - Africa First</span><span>Since 2024</span></div>
+  </div>
+</div>
+<div id="accountScreen" class="hidden">
+  <div class="topnav">
+    <button class="active" onclick="showTab('home',this)">Home</button>
+    <button onclick="showTab('tasks',this)">Tasks</button>
+    <button onclick="showTab('adverts',this)">Adverts</button>
+    <button onclick="showTab('jobs',this)">Jobs</button>
+    <button onclick="showTab('cv',this)">My CV</button>
+    <button onclick="showTab('employer',this)">Employer $5</button>
+    <button onclick="showTab('chat',this)">Chat 💬 <span id="chatBadge" class="pill" style="display:none">NEW</span></button>
+    <button onclick="showTab('history',this)">History</button>
+    <button onclick="showTab('account',this)">My Account</button>
+    <button onclick="showTab('refer',this)">Refer</button>
+    <button onclick="showTab('wallet',this)">Wallet</button>
+  </div>
+  <div id="tab-home">
+    <div class="card">
+      <h2 id="helloName">Hello</h2>
+      <p class="sub">Your Loving Hands dashboard - Africa & World</p>
+      <div class="grid">
+        <div class="stat"><b id="bal">$0.00</b><span>Balance</span></div>
+        <div class="stat"><b id="refs">0</b><span>Referrals</span></div>
+        <div class="stat"><b id="depStat">$0.00</b><span>Deposit</span></div>
+        <div class="stat"><b>Active</b><span>Status</span></div>
+      </div>
+      <div style="text-align:center;background:#FFF3CD;border:1px solid #d4af37;padding:8px;border-radius:10px;font-size:13px;font-weight:700">Welcome earned: <span id="welcomeEarned">$0.00 / $0.90</span></div>
+      <div style="text-align:center;margin-top:8px;font-size:13px">Deposit: <b id="depositPill">$0.00 / $5.00 to unlock LH tasks</b></div>
+      <div class="label" style="text-align:left;margin-top:12px">Deposit Method</div>
+      <select id="depositMethod">
+        <option value="EcoCash">EcoCash</option>
+        <option value="Mukuru">Mukuru</option>
+        <option value="B&#105;nance">B&#105;nance</option>
+        <option value="SA eWallet">SA eWallet</option>
+        <option value="Cash Send">Cash Send</option>
+        <option value="USDT_BEP20">USDT - BEP20</option>
+        <option value="USDT_TRC20">USDT - TRC20</option>
+      </select>
+      <div class="label" style="text-align:left">Transaction Reference / Proof Text</div>
+      <input id="depositRef" type="text" placeholder="e.g. EcoCash SMS code / USDT Tx Hash">
+      <div class="label" style="text-align:left">Screenshot Proof - REQUIRED for USDT</div>
+      <input id="depositProof" type="file" accept="image/*">
+      <input id="depositProofUrl" type="text" placeholder="Or paste screenshot link (optional)" style="margin-top:6px">
+      <button class="btn btn-gold" onclick="recordDeposit()" style="margin-top:10px">I Paid $5 Deposit - Record It</button>
+      <p style="font-size:11px;color:#888;text-align:center;margin-top:6px">Pay EcoCash / Bank / Mobile Money / USDT to Owner, then tap to record. Owner approves in Staff Side. For USDT, select BEP20 or TRC20 AND upload screenshot.</p>
+    </div>
+    <div class="card"><h3>Your Account</h3>
+      <div class="row"><span>Name</span><b id="accName">-</b></div>
+      <div class="row"><span>Phone</span><b id="accPhone">-</b></div>
+      <div class="row"><span>Email</span><b id="accEmail">-</b></div>
+      <div class="row"><span>Member Since</span><b id="accDate">-</b></div>
+      <div class="row"><span>Referral Code</span><b id="accCode" style="color:#0a7a42">-</b></div>
+    </div>
+  </div>
+  <div id="tab-tasks" class="hidden">
+    <div id="sundayBox" class="sunday hidden">Sunday Rest - Tasks Closed - Come back Monday. Jobs, Chat & History still open.</div>
+    <div class="card"><h3>Welcome Tasks - 6 Only</h3><p class="sub">View Ad 15 seconds - Confirm - Earn. After 6 done, Welcome closes forever.</p><div id="welcomeList"></div></div>
+    <div class="card"><h3>Locked Tasks - LH1 to LH10</h3><p class="sub">Unlock after Welcome 6 done + Deposit $5 approved.</p><div id="lockedList"></div></div>
+  </div>
+  <div id="tab-adverts" class="hidden">
+    <div class="card"><h3>Business Adverts - Africa & World</h3><p class="sub">Owner posts daily. Numbers in adverts are Strictly Rejected - no phone numbers shown.</p><div id="advertsList"></div></div>
+  </div>
+  <div id="tab-jobs" class="hidden">
+    <div class="card"><h3>Jobs List - Africa & World - NOT Tasks</h3><p class="sub">Jobs = Apply for job. Tasks = View Business Ad to earn.</p><div id="jobsList"></div>
+    <div class="row"><span>Workers upload CV</span><b>FREE</b></div><div class="row"><span>Employers pay to see worker contact</span><b>$5</b></div><div class="row"><span>Numbers in adverts</span><b>Strictly Rejected</b></div></div>
+  </div>
+  <div id="tab-cv" class="hidden">
+    <div class="card"><h3>My CV - FREE Upload</h3><p class="sub">Upload once. Employers pay $5 to see your contact. Your CV is saved in Firebase.</p>
+      <div class="label">Your Skills - e.g. Maid, Cleaning, Driving</div><input id="cvSkills" type="text" placeholder="Maid, Cleaning, Babysitting">
+      <div class="label">Experience - e.g. 3 years Maid in Nairobi</div><input id="cvExp" type="text" placeholder="Experience">
+      <div class="label">Location - e.g. Nairobi, Kenya</div><input id="cvLocation" type="text" placeholder="City, Country">
+      <div class="label">CV File Name (optional) - e.g. my-cv.pdf</div><input id="cvFile" type="text" placeholder="my-cv.pdf">
+      <button class="btn btn-green" onclick="saveCV()">Save My CV - FREE</button>
+      <p id="cvMsg" style="font-size:12px;color:#0a7a42;margin-top:8px"></p>
+      <div id="cvShow"></div>
+    </div>
+  </div>
+  <div id="tab-employer" class="hidden">
+    <div class="card"><h3>Employer - See Worker Contact - $5</h3><p class="sub">Pay $5 to Owner, record it, Owner approves, then you can see worker phone. One payment = see all workers.</p>
+      <button class="btn btn-gold" onclick="recordEmployerPay()">I Paid $5 Employer Fee - Record It</button>
+      <p id="empMsg" style="font-size:12px;color:#0a7a42;margin-top:8px"></p>
+      <div id="employerList"></div>
+    </div>
+  </div>
+  <div id="tab-chat" class="hidden">
+    <div class="card"><h3>Chat With Loving Hands 💬</h3><p class="sub">Ask anything - Jobs, Tasks, Deposit, Withdraw, Referral. Owner replies here.</p>
+      <div id="chatList" style="max-height:300px;overflow-y:auto"></div>
+      <input id="chatInput" type="text" placeholder="Type your question here...">
+      <button class="btn btn-green" onclick="sendChat()">Send Message</button>
+    </div>
+  </div>
+  <div id="tab-history" class="hidden"><div class="card"><h3>Task History</h3><div id="historyList"></div></div></div>
+  <div id="tab-account" class="hidden">
+    <div class="card"><h3>My Account Details</h3>
+      <div class="row"><span>Name</span><b id="accName2">-</b></div>
+      <div class="row"><span>Phone</span><b id="accPhone2">-</b></div>
+      <div class="row"><span>Email</span><b id="accEmail2">-</b></div>
+      <div class="row"><span>Referral Code</span><b id="accCode2">-</b></div>
+      <div class="row"><span>Deposit</span><b id="accDep2">-</b></div>
+      <div class="row"><span>Status</span><span class="badge">Active</span></div>
+      <button class="btn btn-outline" onclick="logout()" style="margin-top:14px">Log Out</button>
+    </div>
+  </div>
+  <div id="tab-refer" class="hidden">
+    <div class="card" style="text-align:center"><h3>Invite & Earn From Deposits</h3><p class="sub">Share your link. You earn when they deposit: LH1 7% / LH2 3% / LH3 1%</p>
+      <div style="background:#f0f8f3;padding:14px;border-radius:12px;font-size:22px;font-weight:900;color:#0a7a42;letter-spacing:2px" id="referCodeBig">-</div>
+      <p style="font-size:12px;color:#888;margin-top:8px;word-break:break-all" id="referLinkText">-</p>
+      <button class="btn btn-green" onclick="copyCode()" style="margin-top:12px">Copy Referral Link</button>
+      <p id="copyMsg" style="font-size:12px;color:#0a7a42;margin-top:8px"></p>
+      <p class="sub">My referrals: <b id="referCount">0</b> | Referral Earned: <b id="referEarned">$0.00</b></p>
+      <p class="sub">Example: Downline deposits $100 → You get $7.00 (LH1)</p>
+    </div>
+  </div>
+  <div id="tab-wallet" class="hidden">
+    <div class="card"><h3>My Wallet</h3>
+      <div class="row"><span>Balance</span><b id="walBal">$0.00</b></div>
+      <div class="row"><span>Deposit Paid</span><b id="walDep">$0.00</b></div>
+      <div class="row"><span>Total Earned</span><b id="walEarned">$0.00</b></div>
+      <div class="row"><span>Withdraw Rules</span><b>Min $2.50 - Fee 10% - Mon-Fri 10am-4pm - Deposit $5 Required</b></div>
+      <div class="label">Withdraw Amount ($)</div><input id="wdAmount" type="number" placeholder="e.g. 10" min="2.5" step="0.01">
+      <div class="label">Mobile Money Number for Withdraw</div><input id="wdNumber" type="tel" placeholder="077... / +254...">
+      <p id="wdPreview" style="font-size:13px;color:#0a7a42;margin-top:6px"></p>
+      <button class="btn btn-green" onclick="requestWithdraw()" style="margin-top:10px">Request Withdraw</button>
+      <p id="wdMsg" style="font-size:12px;color:#0a7a42;margin-top:8px"></p><p class="sub">Min $2.50. Fee 10% deducted. Mon-Fri 10am-4pm only. No deposit = No withdraw. Owner approves in Staff Side.</p>
+    </div>
+    <div class="card"><h3>Buy Level</h3><p class="sub">Buy once - second buy is blocked. Uses your Balance.</p>
+      <button class="btn btn-gold" onclick="buyLevel('LH1')">Buy LH1 - $10</button>
+      <button class="btn btn-gold" onclick="buyLevel('LH2')" style="margin-top:8px">Buy LH2 - $20</button>
+      <button class="btn btn-gold" onclick="buyLevel('LH3')" style="margin-top:8px">Buy LH3 - $30</button>
+    </div>
+    <div class="card"><h3>Withdraw Requests</h3><div id="wdList"></div></div>
+  </div>
+</div>
+<div id="staffBox" class="hidden staff card">
+  <h3 style="color:#fff">STAFF SIDE - OWNER CONTROL</h3>
+  <p class="sub" style="color:#ccc">Agent checks + notes - Owner approves. Agent CANNOT approve alone.</p>
+  <input id="staffPass" type="password" placeholder="Staff Password">
+  <select id="staffRole"><option value="agent">Login as Agent</option><option value="owner">Login as Owner</option></select>
+  <button class="btn btn-gold" onclick="staffLogin()">Enter Staff</button>
+  <div id="staffContent" class="hidden">
+    <p id="staffWho" style="margin-top:10px"></p>
+    <div class="card" style="background:#222;border-color:#d4af37;margin:10px 0">
+      <h3 style="color:#d4af37">OWNER - Post New Vacancy</h3>
+      <input id="jobTitle" type="text" placeholder="Job Title - e.g. Maid - Nairobi, Kenya">
+      <input id="jobPay" type="text" placeholder="Pay - e.g. $180 / month">
+      <input id="jobDesc" type="text" placeholder="Description - NO phone numbers - they will be rejected">
+      <button class="btn btn-gold" onclick="ownerPostJob()">Post Vacancy</button><p id="jobMsg" style="font-size:12px;color:#d4af37;margin-top:8px"></p>
+    </div>
+    <div class="card" style="background:#222;border-color:#d4af37;margin:10px 0">
+      <h3 style="color:#d4af37">OWNER - Post Business Advert</h3>
+      <input id="adTitle" type="text" placeholder="Advert Title - e.g. Nairobi Cleaning Co.">
+      <input id="adText" type="text" placeholder="Advert Text - NO phone numbers">
+      <button class="btn btn-gold" onclick="ownerPostAdvert()">Post Advert - Show To All</button><p id="adMsg" style="font-size:12px;color:#d4af37;margin-top:8px"></p>
+    </div>
+    <div class="card" style="background:#222;border-color:#d4af37;margin:10px 0"><h3 style="color:#d4af37">OWNER - Reply To Chats</h3><div id="staffChatList"></div></div>
+    <div id="staffList"></div>
+    <button class="btn btn-green" onclick="closeStaff()">Back to User Side</button>
+  </div>
+</div>
+<p class="footer">© 2026 Loving Hands Staffing & Business Solutions - Africa & World<br>Need help? Chat in App</p>
+</div>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script>
+function hideSplash(){ var s=document.getElementById('splash'); if(s) s.style.display='none'; var a=document.getElementById('app'); if(a) a.classList.remove('hidden'); }
+(function(){ var n=4; var c=document.getElementById('countNum'); var b=document.getElementById('fillBar'); var t=document.getElementById('loadText'); var widths={4:25,3:50,2:75,1:100}; var iv=setInterval(function(){ if(c) c.textContent=n; if(b) b.style.width=widths[n]+'%'; if(t) t.textContent='Loading... '+widths[n]+'%'; n--; if(n<1){ clearInterval(iv); setTimeout(hideSplash,400); } },1000); setTimeout(hideSplash,5000); })();
+</script>
+<script src="app.js"></script>
 </body>
-</html>
+  </html>
